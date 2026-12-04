@@ -203,7 +203,8 @@ export function settlePiPayment(paymentId: string, txid?: string): Promise<Settl
         alreadyCompleted: false,
       };
     }
-    if (txid && txid !== actualTxid) {
+    // txid는 16진 문자열이라 대소문자 차이로 결제를 막지 않는다.
+    if (txid && txid.toLowerCase() !== actualTxid.toLowerCase()) {
       return { ok: false, error: "txid_mismatch", status: 400 };
     }
     const tx = asRecord(payment.transaction);
