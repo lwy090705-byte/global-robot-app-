@@ -175,7 +175,15 @@ function AppShell() {
       <div className="shell">
         <header className="hero">
           <div className="heroMedia" aria-hidden="true">
-            <img src="/images/hero-robot-bg.jpg" alt="" width={1672} height={941} />
+            <img
+              src="/images/hero-robot-bg.jpg"
+              alt=""
+              width={1672}
+              height={941}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
             <span className="heroVeil" />
           </div>
 
