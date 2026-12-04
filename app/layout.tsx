@@ -22,9 +22,15 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const PI_SDK_SRC = "https://sdk.minepi.com/pi-sdk.js";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
+      <head>
+        {/* Pi SDK — App Studio 인증(Pi.init / Pi.authenticate)에 필요. PiProvider가 로드를 기다린다. */}
+        <script id="pi-sdk" src={PI_SDK_SRC} async />
+      </head>
       <body>{children}</body>
     </html>
   );

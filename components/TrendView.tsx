@@ -67,8 +67,9 @@ export default function TrendView({ lang, piPrice }: Props) {
   const official = ROBOTS.filter((r) => r.price.status === "official").length;
   const piEnv = usePiEnv();
 
-  const piEnvLabel =
-    piEnv.status === "ready"
+  const piEnvLabel = piEnv.user
+    ? `${copy.piSignedIn} · @${piEnv.user.username}`
+    : piEnv.status === "ready"
       ? copy.piSdkReady
       : piEnv.status === "browser"
         ? copy.piSdkBrowser
@@ -138,6 +139,18 @@ export default function TrendView({ lang, piPrice }: Props) {
         <span className="led" />
         <span>{piEnvLabel}</span>
       </div>
+      {piEnv.status === "ready" && !piEnv.user ? (
+        <div style={{ marginTop: 8 }}>
+          <button type="button" className="btn" onClick={piEnv.login} disabled={piEnv.signingIn}>
+            {piEnv.signingIn ? copy.piSigningIn : copy.piSignIn}
+          </button>
+          {piEnv.authError ? (
+            <p className="lead" style={{ margin: "6px 0 0", fontSize: 11 }}>
+              {piEnv.authError}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       <div className="noteBox" style={{ marginTop: 8 }}>
         {copy.piSdkNote}
       </div>

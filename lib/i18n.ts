@@ -145,6 +145,9 @@ type Dict = {
   piSdkBrowser: string;
   piSdkChecking: string;
   piSdkNote: string;
+  piSignedIn: string;
+  piSignIn: string;
+  piSigningIn: string;
   priceReference: string;
 };
 
@@ -223,9 +226,13 @@ export const T: Record<Locale, Dict> = {
     piUnavailable: "Pi 시세를 불러오지 못해 환산가를 표시하지 않습니다.",
     piNote: "Pi 환산가는 공개 거래소 시세로 계산한 참고값이며 결제 금액이 아닙니다.",
     piSdkReady: "Pi Browser 감지 · Pi SDK 준비됨",
-    piSdkBrowser: "일반 브라우저 · Pi 결제는 Pi Browser에서",
+    piSdkBrowser: "일반 브라우저 · Pi 로그인은 Pi Browser에서",
     piSdkChecking: "Pi 환경 확인 중…",
-    piSdkNote: "Pi SDK는 Pi Browser에서만 로드되며, 일반 브라우저에서는 아무 것도 실행하지 않습니다.",
+    piSdkNote:
+      "Pi SDK는 Pi Browser에서 Pi 계정으로 로그인할 때만 쓰입니다. 로그인 정보는 서버에서 App Studio로 검증하며, 일반 브라우저에서는 로봇 정보만 보입니다.",
+    piSignedIn: "Pi 로그인됨",
+    piSignIn: "Pi로 로그인",
+    piSigningIn: "Pi 로그인 중…",
     priceReference: "참고 환산",
   },
   en: {
@@ -301,9 +308,13 @@ export const T: Record<Locale, Dict> = {
     piUnavailable: "Pi price is unavailable, so no conversion is shown.",
     piNote: "The Pi figure is a reference conversion from a public exchange rate, not a payment amount.",
     piSdkReady: "Pi Browser detected · Pi SDK ready",
-    piSdkBrowser: "Standard browser · Pi payments run in Pi Browser",
+    piSdkBrowser: "Standard browser · Pi sign-in runs in Pi Browser",
     piSdkChecking: "Checking Pi environment…",
-    piSdkNote: "The Pi SDK loads only inside Pi Browser; nothing runs in a standard browser.",
+    piSdkNote:
+      "The Pi SDK is used only to sign in with a Pi account inside Pi Browser. Sign-in is verified server-side with App Studio; a standard browser sees robot info only.",
+    piSignedIn: "Signed in with Pi",
+    piSignIn: "Sign in with Pi",
+    piSigningIn: "Signing in…",
     priceReference: "Reference",
   },
 };
