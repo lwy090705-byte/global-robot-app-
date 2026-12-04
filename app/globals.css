@@ -920,8 +920,9 @@ table.cmp .rm {
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  background: linear-gradient(180deg, rgba(9, 26, 54, 0.98), rgba(9, 26, 54, 0.86));
+  background: #0a2447;
   border-bottom: 1px solid rgba(78, 178, 255, 0.18);
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.8);
 }
 
 .sheetHead .t {
