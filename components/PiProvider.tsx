@@ -1,11 +1,32 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  emptyEntitlements,
+  findProduct,
+  mergeEntitlements,
+  type Entitlements,
+  type ProductId,
+} from "@/lib/piProducts";
 
 export type PiEnvStatus = "checking" | "browser" | "ready" | "error";
 
 /** App Studio가 검증해 준 사용자 정보. 브라우저가 준 uid/username은 쓰지 않는다. */
 export type PiUser = { uid: string; username: string };
+
+export type PiPayOutcome =
+  | { status: "paid"; productId: ProductId; entitlements: Entitlements }
+  | { status: "cancelled" }
+  | { status: "failed"; reason: string }
+  | { status: "unavailable"; reason: "pi_browser_only" | "payment_unavailable" };
 
 type PiEnv = {
   /** checking: 아직 판별 전, browser: 일반 브라우저, ready: Pi Browser에서 SDK 초기화 완료, error: 로드 실패 */
@@ -15,6 +36,14 @@ type PiEnv = {
   signingIn: boolean;
   authError: string | null;
   login: () => void;
+  /** 서명 쿠키로 발급된 결제 권한 */
+  entitlements: Entitlements;
+  /** 쿠키 확인(/api/pi/entitlements)이 끝났는지 */
+  entitlementsReady: boolean;
+  payingProductId: ProductId | null;
+  paymentError: string | null;
+  payProduct: (productId: ProductId) => Promise<PiPayOutcome>;
+  clearPaymentError: () => void;
 };
 
 const PiEnvContext = createContext<PiEnv>({
@@ -23,6 +52,12 @@ const PiEnvContext = createContext<PiEnv>({
   signingIn: false,
   authError: null,
   login: () => {},
+  entitlements: emptyEntitlements(),
+  entitlementsReady: false,
+  payingProductId: null,
+  paymentError: null,
+  payProduct: async () => ({ status: "unavailable", reason: "pi_browser_only" }),
+  clearPaymentError: () => {},
 });
 
 const SDK_WAIT_MS = 8000;
@@ -69,9 +104,36 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-/** 진행 중인 결제가 남아 있을 때 Pi가 호출한다. 이 앱은 아직 결제가 없어 기록만 남긴다. */
-function onIncompletePaymentFound(payment: unknown) {
-  console.warn("[Pi] incomplete payment found", payment);
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : null;
+}
+
+/** 서버 응답의 entitlements만 골라 읽는다. 없거나 이상하면 null. */
+function readEntitlements(value: unknown): Entitlements | null {
+  const record = asRecord(value);
+  if (!record) return null;
+  return {
+    supporter: record.supporter === true,
+    report: record.report === true,
+    premium: record.premium === true,
+  };
+}
+
+type ApiResult = { ok: boolean; status: number; data: Record<string, unknown> | null };
+
+async function postJson(path: string, body: unknown): Promise<ApiResult> {
+  try {
+    const response = await fetch(path, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+      cache: "no-store",
+    });
+    const data = asRecord(await response.json().catch(() => null));
+    return { ok: response.ok, status: response.status, data };
+  } catch {
+    return { ok: false, status: 0, data: null };
+  }
 }
 
 /** accessToken만 서버로 보내고, 검증된 user를 돌려받는다. */
@@ -84,7 +146,7 @@ async function exchangeAccessToken(accessToken: string): Promise<PiUser> {
   const data: unknown = await res.json().catch(() => null);
   const payload = typeof data === "object" && data !== null ? (data as Record<string, unknown>) : null;
   const user = payload ? payload.user : null;
-  const record = typeof user === "object" && user !== null ? (user as Record<string, unknown>) : null;
+  const record = asRecord(user);
   const uid = record && typeof record.uid === "string" ? record.uid : "";
   const username = record && typeof record.username === "string" ? record.username : "";
   if (!res.ok || !uid || !username) throw new Error("pi_login_failed");
@@ -92,22 +154,60 @@ async function exchangeAccessToken(accessToken: string): Promise<PiUser> {
 }
 
 /**
- * Pi Browser에서 Pi SDK를 초기화하고 Pi.authenticate로 accessToken을 받아
- * 서버(/api/pi/login)에서 App Studio 검증을 거친 username만 화면에 쓴다.
- * 일반 브라우저에서는 SDK를 초기화만 조용히 시도하고 로그인은 하지 않는다.
+ * Pi Browser에서 Pi SDK를 초기화하고 Pi.authenticate(username + payments 스코프)로
+ * accessToken을 받아 서버(/api/pi/login)에서 App Studio 검증을 거친 username만 화면에 쓴다.
+ *
+ * 결제는 Pi.createPayment → 서버 승인/완료(/api/pi/payments/*)로만 처리하며,
+ * 금액·상품 검증은 서버가 Pi Platform API로 다시 조회해 수행한다.
  */
 export function PiProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<PiEnvStatus>("checking");
   const [user, setUser] = useState<PiUser | null>(null);
   const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [entitlements, setEntitlements] = useState<Entitlements>(emptyEntitlements);
+  const [entitlementsReady, setEntitlementsReady] = useState(false);
+  const [payingProductId, setPayingProductId] = useState<ProductId | null>(null);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const alive = useRef(true);
+  const paying = useRef(false);
 
   useEffect(() => {
     alive.current = true;
     return () => {
       alive.current = false;
     };
+  }, []);
+
+  /** 서명 쿠키에 담긴 결제 권한을 화면 상태로 가져온다. */
+  const refreshEntitlements = useCallback(async () => {
+    try {
+      const response = await fetch("/api/pi/entitlements", { cache: "no-store" });
+      const data = asRecord(await response.json().catch(() => null));
+      const next = data ? readEntitlements(data.entitlements) : null;
+      if (next && alive.current) setEntitlements((prev) => mergeEntitlements(prev, next));
+    } catch {
+      /* 권한 확인 실패는 결제 화면만 잠글 뿐 앱 사용에는 영향이 없다 */
+    } finally {
+      if (alive.current) setEntitlementsReady(true);
+    }
+  }, []);
+
+  /** 지갑에서 결제를 마쳤는데 앱이 완료를 못 한 경우를 서버에서 구제한다. */
+  const handleIncompletePayment = useCallback(async (payment: unknown) => {
+    const record = asRecord(payment);
+    const paymentId =
+      record && typeof record.identifier === "string"
+        ? record.identifier
+        : record && typeof record.paymentId === "string"
+          ? record.paymentId
+          : "";
+    if (!paymentId) return;
+    const result = await postJson("/api/pi/payments/incomplete", { paymentId });
+    const next = result.data ? readEntitlements(result.data.entitlements) : null;
+    if (result.ok && next && alive.current) {
+      setEntitlements((prev) => mergeEntitlements(prev, next));
+    }
   }, []);
 
   const runAuth = useCallback(async () => {
@@ -120,7 +220,13 @@ export function PiProvider({ children }: { children: ReactNode }) {
     setSigningIn(true);
     setAuthError(null);
     try {
-      const auth = await withTimeout(pi.authenticate(["username"], onIncompletePaymentFound), AUTH_TIMEOUT_MS);
+      // payments 스코프는 Pi 결제(createPayment)에 필요하다.
+      const auth = await withTimeout(
+        pi.authenticate(["username", "payments"], (payment) => {
+          void handleIncompletePayment(payment);
+        }),
+        AUTH_TIMEOUT_MS,
+      );
       // 브라우저가 준 user(uid/username)는 신뢰하지 않고 accessToken만 쓴다.
       const accessToken = auth && typeof auth.accessToken === "string" ? auth.accessToken : "";
       if (!accessToken) throw new Error("pi_no_access_token");
@@ -131,7 +237,91 @@ export function PiProvider({ children }: { children: ReactNode }) {
     } finally {
       if (alive.current) setSigningIn(false);
     }
-  }, []);
+  }, [handleIncompletePayment]);
+
+  /** 상품 금액·메모는 서버 카탈로그(lib/piProducts.ts)에서만 가져온다. */
+  const payProduct = useCallback(
+    async (productId: ProductId): Promise<PiPayOutcome> => {
+      const product = findProduct(productId);
+      if (!product) return { status: "failed", reason: "unknown_product" };
+
+      const pi = typeof window !== "undefined" ? window.Pi : undefined;
+      if (status !== "ready" || !pi || typeof pi.createPayment !== "function") {
+        return { status: "unavailable", reason: "pi_browser_only" };
+      }
+      if (paying.current) return { status: "failed", reason: "payment_in_progress" };
+
+      paying.current = true;
+      setPayingProductId(product.id);
+      setPaymentError(null);
+
+      return new Promise<PiPayOutcome>((resolve) => {
+        let settled = false;
+        const finish = (outcome: PiPayOutcome) => {
+          if (settled) return;
+          settled = true;
+          paying.current = false;
+          if (alive.current) {
+            setPayingProductId(null);
+            if (outcome.status === "paid") {
+              setEntitlements((prev) => mergeEntitlements(prev, outcome.entitlements));
+              setEntitlementsReady(true);
+            }
+            if (outcome.status === "failed") setPaymentError(outcome.reason);
+          }
+          resolve(outcome);
+        };
+
+        try {
+          pi.createPayment!(
+            {
+              amount: product.amount,
+              memo: product.memo,
+              metadata: { productId: product.id },
+            },
+            {
+              onReadyForServerApproval: (paymentId: string) => {
+                // 서버가 Pi에서 결제를 다시 조회해 검증하고 승인한다.
+                void postJson("/api/pi/payments/approve", { paymentId, productId: product.id });
+              },
+              onReadyForServerCompletion: (paymentId: string, txid: string) => {
+                void (async () => {
+                  const result = await postJson("/api/pi/payments/complete", { paymentId, txid });
+                  const next = result.data ? readEntitlements(result.data.entitlements) : null;
+                  if (result.ok && next) {
+                    finish({ status: "paid", productId: product.id, entitlements: next });
+                    return;
+                  }
+                  const error =
+                    result.data && typeof result.data.error === "string" ? result.data.error : "";
+                  if (error === "pi_api_key_not_configured" || error === "entitlement_secret_not_configured") {
+                    finish({ status: "unavailable", reason: "payment_unavailable" });
+                    return;
+                  }
+                  finish({ status: "failed", reason: error || "complete_failed" });
+                })();
+              },
+              onCancel: () => finish({ status: "cancelled" }),
+              onError: (error?: Error) =>
+                finish({ status: "failed", reason: error?.message || "payment_error" }),
+            },
+          );
+        } catch (error) {
+          finish({
+            status: "failed",
+            reason: error instanceof Error ? error.message : "payment_error",
+          });
+        }
+      });
+    },
+    [status],
+  );
+
+  const clearPaymentError = useCallback(() => setPaymentError(null), []);
+
+  useEffect(() => {
+    void refreshEntitlements();
+  }, [refreshEntitlements]);
 
   useEffect(() => {
     let cancelled = false;
@@ -181,7 +371,21 @@ export function PiProvider({ children }: { children: ReactNode }) {
   }, [runAuth]);
 
   return (
-    <PiEnvContext.Provider value={{ status, user, signingIn, authError, login }}>
+    <PiEnvContext.Provider
+      value={{
+        status,
+        user,
+        signingIn,
+        authError,
+        login,
+        entitlements,
+        entitlementsReady,
+        payingProductId,
+        paymentError,
+        payProduct,
+        clearPaymentError,
+      }}
+    >
       {children}
     </PiEnvContext.Provider>
   );

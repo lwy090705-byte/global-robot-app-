@@ -1,6 +1,7 @@
 "use client";
 
 import { CATS, STATUS, keyLabel, t, tx } from "@/lib/i18n";
+import { PI_COPY } from "@/lib/piI18n";
 import { photoOf } from "@/lib/photos";
 import { formatPiAmount, piConversion } from "@/lib/robots";
 import type { PiPriceState } from "@/lib/piPrice";
@@ -17,11 +18,23 @@ type Props = {
   robots: Robot[];
   lang: Locale;
   piPrice: PiPriceState;
+  premium: boolean;
+  limit: number;
+  onOpenStore: () => void;
   onRemove: (id: string) => void;
   onGoHome: () => void;
 };
 
-export default function CompareView({ robots, lang, piPrice, onRemove, onGoHome }: Props) {
+export default function CompareView({
+  robots,
+  lang,
+  piPrice,
+  premium,
+  limit,
+  onOpenStore,
+  onRemove,
+  onGoHome,
+}: Props) {
   const copy = t(lang);
 
   if (robots.length === 0) {
@@ -53,12 +66,31 @@ export default function CompareView({ robots, lang, piPrice, onRemove, onGoHome 
 
   return (
     <div className="panel">
-      <h2>{copy.cmpTitle}</h2>
-      <p className="lead">{copy.cmpLead}</p>
+      <h2>
+        {copy.cmpTitle}
+        {premium ? <span className="ownedTag" style={{ marginLeft: 8 }}>✦ {tx(PI_COPY.premiumBadge, lang)}</span> : null}
+      </h2>
+      <p className="lead">
+        {premium ? tx(PI_COPY.cmpPremiumOn, lang) : copy.cmpLead}
+      </p>
+      <div className="cmpMeta">
+        <span>
+          {robots.length} / {limit}
+          {robots.length > 2 ? <em className="cmpSwipe"> · {tx(PI_COPY.cmpSwipe, lang)}</em> : null}
+        </span>
+        {!premium ? (
+          <button type="button" className="ghostBtn small" onClick={onOpenStore}>
+            ✦ {tx(PI_COPY.cmpPremiumHint, lang)}
+          </button>
+        ) : null}
+      </div>
       {robots.length < 2 ? <div className="cmpHint">＋ {copy.cmpNeed}</div> : null}
 
       <div className="cmpWrap">
-        <table className="cmp">
+        <table
+          className="cmp"
+          style={robots.length > 2 ? { minWidth: robots.length * 148 + 80 } : undefined}
+        >
           <thead>
             <tr>
               <th aria-hidden="true" />

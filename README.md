@@ -26,18 +26,60 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4
 - **카테고리**: 휴머노이드 · 가정용 · 산업용 · 반려 · 특수
 - **하단 4탭**: 홈 · 비교 · 트렌드 · 찜 (찜·비교는 localStorage에 저장)
 - **상세 모달**: 가격 근거·출처, 전체 스펙, 공식 시연 영상, 사진 출처/라이선스
-- **2종 비교**: 담은 두 로봇의 가격·스펙을 같은 줄에서 비교
+- **2종 비교**: 담은 두 로봇의 가격·스펙을 같은 줄에서 비교 (프리미엄 패스는 4종)
 - **KO/EN 전환**
+- **Pi 스토어**: 후원 1 π · 맞춤 추천 리포트 0.5 π · 프리미엄 패스 2 π (아래 참고)
 - **Pi 시세 환산**: `/api/pi-price`가 OKX(우선)·CoinGecko(대체)에서 Pi/USD를 받아 5분 캐시.
   실패하면 환산가를 표시하지 않습니다(추정값 없음).
 
 ## Pi 연동
 
 `components/PiProvider.tsx`가 **Pi Browser에서만** `https://sdk.minepi.com/pi-sdk.js`를
-불러오고 `window.Pi.init({ version: "2.0", sandbox })`를 호출합니다.
-일반 브라우저에서는 스크립트를 요청조차 하지 않으므로 앱은 그대로 동작합니다.
-`develop.pinet.com`에서 앱을 등록한 뒤에는 이 컨텍스트의 상태(`ready`)를 기준으로
-로그인·결제를 붙이면 됩니다. 테스트넷은 `NEXT_PUBLIC_PI_SANDBOX=true`로 전환합니다.
+불러오고 `window.Pi.init({ version: "2.0" })`를 호출합니다(sandbox 옵션 없음).
+일반 브라우저에서는 앱은 그대로 동작하고 결제 자리에 "Pi Browser에서 결제 가능" 안내만 뜹니다.
+
+### 결제 상품 (`lib/piProducts.ts` — 서버 기준 카탈로그)
+
+| 상품 | 금액 | 메모 | 발급 권한 |
+| --- | --- | --- | --- |
+| `supporter_1pi` | 1 π | Global Robot Hub 후원 (1 Pi) | `supporter` (후원자 배지·감사 메시지) |
+| `custom_report_05pi` | 0.5 π | Global Robot Hub 맞춤 추천 리포트 (0.5 Pi) | `report` (TOP 3 추천·도입 체크리스트) |
+| `premium_pass_2pi` | 2 π | Global Robot Hub 프리미엄 패스 (2 Pi) | `premium` + `report` (비교 4종·무제한 찜·배지) |
+
+결제는 Pi SDK `Pi.createPayment({ amount, memo, metadata: { productId } })`로 시작하고,
+`Pi.authenticate(["username", "payments"], onIncompletePaymentFound)`로 `payments` 스코프를 받습니다.
+
+### 서버 검증 (`app/api/pi/payments/*`)
+
+모든 검증은 서버가 Pi Platform API(`https://api.minepi.com`, `Authorization: Key $PI_NETWORK_API_KEY`)에서
+결제를 **다시 조회**해 수행합니다. 클라이언트가 보낸 금액은 쓰지 않습니다.
+
+- `POST /api/pi/payments/approve` — `direction=user_to_app`, `metadata.productId`(카탈로그 존재),
+  `amount`(카탈로그와 일치)를 확인한 뒤 `/v2/payments/{id}/approve` 호출.
+- `POST /api/pi/payments/complete` — 같은 검증 + `txid` 일치 확인 후 `/complete`.
+  성공하면 HMAC 서명 쿠키(`gr_pi_entitlements_v1`, httpOnly·Secure·SameSite=None, 180일)로 권한 발급.
+  이미 완료된 `paymentId`는 Pi에 다시 완료를 보내지 않고 같은 권한을 재서명합니다(멱등).
+- `POST /api/pi/payments/incomplete` — `onIncompletePaymentFound`가 준 paymentId를 승인/완료 처리.
+- `GET /api/pi/entitlements` — 현재 브라우저의 권한(서명 검증 후)을 돌려줍니다.
+
+`PI_NETWORK_API_KEY`가 없으면 세 결제 라우트는 `503 { ok: false, error: "pi_api_key_not_configured" }`를
+돌려주며 키 값을 응답·로그에 남기지 않습니다. 서명 키는 `PI_ENTITLEMENT_SECRET`(16자 이상)이 있으면
+그것을, 없으면 API 키에서 파생한 값을 씁니다.
+
+```bash
+# Vercel 프로젝트 환경변수
+PI_NETWORK_API_KEY=...        # Pi Developer Portal의 App API Key (필수)
+PI_ENTITLEMENT_SECRET=...     # 선택. 직접 정한 16자 이상 무작위 문자열
+```
+
+> 실제 결제가 되려면 Pi Developer Portal에서 앱에 지갑이 연결돼 있어야 하고,
+> 위 환경변수가 Vercel에 설정돼 있어야 합니다. 설정 전에는 결제 라우트가 503으로 안전하게 거절합니다.
+
+### 무료/프리미엄
+
+- 비교: 무료 2종 → 프리미엄 4종 (모바일은 표를 옆으로 밀어 봅니다)
+- 찜: 무료 5개 → 프리미엄 무제한 (기존에 담아 둔 찜은 지우지 않습니다)
+- 맞춤 리포트: 0.5 π 단품 또는 프리미엄 패스에 포함
 
 ## 공식 시연 영상
 

@@ -6,6 +6,19 @@ type PiAuthResult = {
   user?: { uid?: string; username?: string };
 };
 
+type PiPaymentData = {
+  amount: number;
+  memo: string;
+  metadata?: Record<string, unknown>;
+};
+
+type PiPaymentCallbacks = {
+  onReadyForServerApproval?: (paymentId: string) => void;
+  onReadyForServerCompletion?: (paymentId: string, txid: string) => void;
+  onCancel?: (paymentId: string) => void;
+  onError?: (error: Error, payment?: unknown) => void;
+};
+
 declare global {
   interface Window {
     /** Pi SDK — sdk.minepi.com/pi-sdk.js 가 주입한다 */
@@ -15,7 +28,7 @@ declare global {
         scopes: string[],
         onIncompletePaymentFound?: (payment: unknown) => void,
       ) => Promise<PiAuthResult>;
-      createPayment?: (payment: unknown, callbacks: unknown) => void;
+      createPayment?: (payment: PiPaymentData, callbacks: PiPaymentCallbacks) => void;
     };
   }
 }

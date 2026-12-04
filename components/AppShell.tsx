@@ -5,7 +5,8 @@ import RobotCard from "./RobotCard";
 import DetailSheet from "./DetailSheet";
 import CompareView from "./CompareView";
 import TrendView from "./TrendView";
-import { PiProvider } from "./PiProvider";
+import { PiProvider, usePiEnv } from "./PiProvider";
+import { PI_COPY } from "@/lib/piI18n";
 import {
   CalendarIcon,
   CoinIcon,
@@ -37,6 +38,12 @@ const FAV_KEY = "gr_favs_v1";
 const CMP_KEY = "gr_cmp_v1";
 const VIEW_KEY = "gr_view";
 
+/** 무료 찜 한도. 프리미엄 패스는 무제한. */
+const FREE_FAV_LIMIT = 5;
+/** 무료 비교는 2종, 프리미엄 패스는 4종. */
+const CMP_FREE_LIMIT = 2;
+const CMP_PREMIUM_LIMIT = 4;
+
 function readList(key: string): string[] {
   try {
     const raw = localStorage.getItem(key);
@@ -49,6 +56,9 @@ function readList(key: string): string[] {
 }
 
 function AppShell() {
+  const pi = usePiEnv();
+  const premium = pi.entitlements.premium;
+  const cmpLimit = premium ? CMP_PREMIUM_LIMIT : CMP_FREE_LIMIT;
   const [lang, setLang] = useState<Locale>("ko");
   const [view, setView] = useState<View>("home");
   const [query, setQuery] = useState("");
@@ -69,7 +79,7 @@ function AppShell() {
     const storedLang = localStorage.getItem(LANG_KEY);
     if (storedLang === "en" || storedLang === "ko") setLang(storedLang);
     setFavs(readList(FAV_KEY));
-    setCompare(readList(CMP_KEY).slice(0, 2));
+    setCompare(readList(CMP_KEY).slice(0, CMP_PREMIUM_LIMIT));
     const storedView = sessionStorage.getItem(VIEW_KEY);
     if (storedView === "home" || storedView === "compare" || storedView === "trend" || storedView === "fav") {
       setView(storedView);
@@ -92,6 +102,12 @@ function AppShell() {
     if (!ready) return;
     localStorage.setItem(CMP_KEY, JSON.stringify(compare));
   }, [compare, ready]);
+
+  /* 프리미엄 패스가 없으면 비교함을 무료 한도(2종)로 되돌린다 — 저장된 찜은 지우지 않는다. */
+  useEffect(() => {
+    if (!pi.entitlementsReady || premium) return;
+    setCompare((prev) => (prev.length > CMP_FREE_LIMIT ? prev.slice(0, CMP_FREE_LIMIT) : prev));
+  }, [pi.entitlementsReady, premium]);
 
   useEffect(() => {
     if (!ready) return;
@@ -124,11 +140,15 @@ function AppShell() {
     (id: string) => {
       setFavs((prev) => {
         const has = prev.includes(id);
+        if (!has && !premium && prev.length >= FREE_FAV_LIMIT) {
+          showToast(PI_COPY.favLimit[lang]);
+          return prev;
+        }
         showToast(has ? copy.favRemoved : copy.favAdded);
         return has ? prev.filter((x) => x !== id) : [...prev, id];
       });
     },
-    [copy.favAdded, copy.favRemoved, showToast],
+    [copy.favAdded, copy.favRemoved, lang, premium, showToast],
   );
 
   const toggleCompare = useCallback(
@@ -138,15 +158,15 @@ function AppShell() {
           showToast(copy.cmpRemoved);
           return prev.filter((x) => x !== id);
         }
-        if (prev.length >= 2) {
-          showToast(copy.cmpLimit);
+        if (prev.length >= cmpLimit) {
+          showToast(premium ? PI_COPY.cmpLimitPremium[lang] : copy.cmpLimit);
           return prev;
         }
         showToast(copy.cmpAdded);
         return [...prev, id];
       });
     },
-    [copy.cmpAdded, copy.cmpLimit, copy.cmpRemoved, showToast],
+    [cmpLimit, copy.cmpAdded, copy.cmpLimit, copy.cmpRemoved, lang, premium, showToast],
   );
 
   const filtered = useMemo(() => {
@@ -371,6 +391,9 @@ function AppShell() {
               robots={compareRobots}
               lang={lang}
               piPrice={piPrice}
+              premium={premium}
+              limit={cmpLimit}
+              onOpenStore={() => setView("trend")}
               onRemove={(id) => setCompare((prev) => prev.filter((x) => x !== id))}
               onGoHome={goHome}
             />
