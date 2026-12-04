@@ -1,0 +1,318 @@
+import type { CategoryId, Locale, PriceStatus } from "./types";
+
+export const CATS: Record<CategoryId | "all", { ko: string; en: string }> = {
+  all: { ko: "전체", en: "All" },
+  humanoid: { ko: "휴머노이드", en: "Humanoid" },
+  home: { ko: "가정용", en: "Home" },
+  industrial: { ko: "산업용", en: "Industrial" },
+  companion: { ko: "반려", en: "Companion" },
+  special: { ko: "특수", en: "Special" },
+};
+
+export const STATUS: Record<PriceStatus, { ko: string; en: string }> = {
+  official: { ko: "공식 판매가", en: "Official price" },
+  target: { ko: "발표 목표가", en: "Target price" },
+  quote: { ko: "유통사 견적", en: "Distributor quote" },
+  undisclosed: { ko: "미공개 · B2B", en: "Undisclosed · B2B" },
+  discontinued: { ko: "판매 종료", en: "Discontinued" },
+};
+
+export const KEYLABEL: Record<string, [string, string]> = {
+  height: ["키", "Height"],
+  weight: ["무게", "Weight"],
+  dof: ["관절", "Degrees of freedom"],
+  payload: ["적재 하중", "Payload"],
+  battery: ["배터리", "Battery"],
+  runtime: ["사용 시간", "Runtime"],
+  charge: ["충전", "Charging"],
+  reach: ["리치", "Reach"],
+  ip: ["방수·방진", "Ingress protection"],
+  temp: ["작동 온도", "Operating temp."],
+  sensor: ["센서", "Sensors"],
+  speed: ["속도", "Speed"],
+  size: ["크기", "Size"],
+  display: ["화면", "Display"],
+  camera: ["카메라", "Cameras"],
+  suction: ["흡입력", "Suction"],
+  arm: ["로봇팔", "Robotic arm"],
+  dock: ["도크", "Dock"],
+  nav: ["주행", "Navigation"],
+  mop: ["물걸레", "Mopping"],
+  bag: ["먼지봉투", "Dust bag"],
+  hands: ["손", "Hands"],
+  hand: ["손", "Hand"],
+  ai: ["AI", "AI"],
+  lift: ["리프트", "Lift"],
+  carry: ["운반", "Carry"],
+  torque: ["토크", "Torque"],
+  warranty: ["보증", "Warranty"],
+  rate: ["처리 속도", "Throughput"],
+  vision: ["비전", "Vision"],
+  compute: ["컴퓨팅", "Compute"],
+  release: ["출시", "Release"],
+  stair: ["계단", "Stairs"],
+  terrain: ["지형", "Terrain"],
+  lidar: ["라이다", "LiDAR"],
+  eyes: ["눈", "Eyes"],
+  net: ["통신", "Network"],
+  plan: ["요금제", "Plan"],
+  coding: ["코딩", "Coding"],
+  os: ["OS", "OS"],
+  move: ["이동 방식", "Movement"],
+  repeat: ["반복정밀도", "Repeatability"],
+  safety: ["안전", "Safety"],
+  cert: ["인증", "Certification"],
+  range: ["주행 거리", "Range"],
+  status: ["현재 상태", "Status"],
+  modes: ["조작 모드", "Modes"],
+};
+
+export function keyLabel(key: string, lang: Locale): string {
+  const pair = KEYLABEL[key];
+  return pair ? (lang === "ko" ? pair[0] : pair[1]) : key;
+}
+
+type Dict = {
+  title: string;
+  sub: string;
+  search: string;
+  budget: string;
+  cat: string;
+  all: string;
+  u2000: string;
+  u20000: string;
+  b2b: string;
+  home: string;
+  compare: string;
+  trend: string;
+  fav: string;
+  favTab: string;
+  detail: string;
+  addCmp: string;
+  inCmp: string;
+  favOn: string;
+  favCta: string;
+  faved: string;
+  specs: string;
+  source: string;
+  official: string;
+  photoCredit: string;
+  close: string;
+  kicker: string;
+  cmpEmptyT: string;
+  cmpEmptyP: string;
+  cmpTitle: string;
+  cmpLead: string;
+  cmpNeed: string;
+  goHome: string;
+  cmpLimit: string;
+  favAdded: string;
+  favRemoved: string;
+  cmpAdded: string;
+  cmpRemoved: string;
+  favEmptyT: string;
+  favEmptyP: string;
+  trendTitle: string;
+  trendLead: string;
+  statRobots: string;
+  statCats: string;
+  statOfficial: string;
+  legendTitle: string;
+  noteTitle: string;
+  note: string;
+  rowPrice: string;
+  rowStatus: string;
+  rowMaker: string;
+  rowCat: string;
+  remove: string;
+  noResultT: string;
+  noResultP: string;
+  reset: string;
+  lOfficial: string;
+  lTarget: string;
+  lQuote: string;
+  lUndisclosed: string;
+  lDiscontinued: string;
+  videoTitle: string;
+  videoBy: string;
+  watchOnYoutube: string;
+  videoVerified: string;
+  piReference: string;
+  piRateLine: string;
+  piUnavailable: string;
+  piNote: string;
+  piSdkReady: string;
+  piSdkBrowser: string;
+  piSdkChecking: string;
+  piSdkNote: string;
+  priceReference: string;
+};
+
+export const T: Record<Locale, Dict> = {
+  ko: {
+    title: "전세계 로봇",
+    sub: "세계 최고의 로봇을 한눈에",
+    search: "로봇 · 제조사 검색",
+    budget: "예산",
+    cat: "카테고리",
+    all: "전체",
+    u2000: "$2,000 이하",
+    u20000: "$20,000 이하",
+    b2b: "미공개·B2B",
+    home: "홈",
+    compare: "비교",
+    trend: "트렌드",
+    fav: "찜",
+    favTab: "찜",
+    detail: "자세히 보기",
+    addCmp: "비교 담기",
+    inCmp: "비교함에 있음",
+    favOn: "찜한 로봇",
+    favCta: "찜하기",
+    faved: "찜 완료",
+    specs: "주요 스펙",
+    source: "출처",
+    official: "공식 페이지 열기",
+    photoCredit: "사진 출처",
+    close: "닫기",
+    kicker: "로봇 상세",
+    cmpEmptyT: "비교함이 비어 있어요",
+    cmpEmptyP:
+      "카드나 상세 화면의 ⇄ 버튼으로 로봇을 2개까지 담으면 스펙과 가격을 나란히 볼 수 있어요.",
+    cmpTitle: "스펙 비교",
+    cmpLead: "담은 로봇 2개의 가격·스펙을 같은 줄에서 비교합니다.",
+    cmpNeed: "한 대 더 담으면 비교가 완성됩니다.",
+    goHome: "로봇 둘러보기",
+    cmpLimit: "비교는 2개까지 담을 수 있어요.",
+    favAdded: "찜 목록에 담았어요",
+    favRemoved: "찜에서 뺐어요",
+    cmpAdded: "비교함에 담았어요",
+    cmpRemoved: "비교함에서 뺐어요",
+    favEmptyT: "아직 찜한 로봇이 없어요",
+    favEmptyP:
+      "마음에 드는 로봇의 ☆ 버튼을 누르면 여기에 모여요. 나중에 다시 비교할 때 꺼내 보세요.",
+    trendTitle: "2026 로봇 시장, 이렇게 읽으면 됩니다",
+    trendLead:
+      "가격 숫자보다 중요한 건 '이 가격이 어떤 성격인지'입니다. 아래 4가지와 가격 표기 규칙만 기억하면 시안 속 숫자에 속지 않습니다.",
+    statRobots: "수록 로봇",
+    statCats: "카테고리",
+    statOfficial: "공식가 확인",
+    legendTitle: "가격 표기 규칙",
+    noteTitle: "데이터 기준일",
+    note:
+      "가격·스펙은 2026년 12월 4일 제조사 공식 페이지와 공식 발표로 확인한 값입니다. 가격은 판매처·환율·프로모션에 따라 바뀌니 구매 전 공식 페이지에서 다시 확인하세요. 엔·유로 가격의 달러 환산은 예산 필터용 참고값입니다.",
+    rowPrice: "가격",
+    rowStatus: "가격 상태",
+    rowMaker: "제조사",
+    rowCat: "카테고리",
+    remove: "빼기",
+    noResultT: "검색 결과가 없어요",
+    noResultP: "다른 이름이나 제조사로 찾아보세요.",
+    reset: "필터 초기화",
+    lOfficial: "지금 살 수 있는 제조사 공식 가격이에요.",
+    lTarget: "판매가가 아니라 회사가 말한 목표가예요.",
+    lQuote: "제조사 가격은 비공개, 공식 유통사 견적이에요.",
+    lUndisclosed: "가격을 공개하지 않고 견적으로만 판매해요.",
+    lDiscontinued: "신품 판매가 끝난 제품이에요.",
+    videoTitle: "공식 시연 영상",
+    videoBy: "공식 채널",
+    watchOnYoutube: "유튜브에서 보기",
+    videoVerified: "제조사 공식 채널 영상 · 2026-12-04 확인",
+    piReference: "약 {amount} π · 참고용",
+    piRateLine: "현재 Pi 시세 ${rate} 기준 · 5분마다 갱신",
+    piUnavailable: "Pi 시세를 불러오지 못해 환산가를 표시하지 않습니다.",
+    piNote: "Pi 환산가는 공개 거래소 시세로 계산한 참고값이며 결제 금액이 아닙니다.",
+    piSdkReady: "Pi Browser 감지 · Pi SDK 준비됨",
+    piSdkBrowser: "일반 브라우저 · Pi 결제는 Pi Browser에서",
+    piSdkChecking: "Pi 환경 확인 중…",
+    piSdkNote: "Pi SDK는 Pi Browser에서만 로드되며, 일반 브라우저에서는 아무 것도 실행하지 않습니다.",
+    priceReference: "참고 환산",
+  },
+  en: {
+    title: "Global Robots",
+    sub: "The world's best robots, at a glance",
+    search: "Search robot or maker",
+    budget: "Budget",
+    cat: "Category",
+    all: "All",
+    u2000: "Under $2,000",
+    u20000: "Under $20,000",
+    b2b: "Undisclosed · B2B",
+    home: "Home",
+    compare: "Compare",
+    trend: "Trend",
+    fav: "Saved",
+    favTab: "Saved",
+    detail: "Details",
+    addCmp: "Compare",
+    inCmp: "In compare",
+    favOn: "Saved robots",
+    favCta: "Save",
+    faved: "Saved",
+    specs: "Key specs",
+    source: "Source",
+    official: "Open official page",
+    photoCredit: "Photo",
+    close: "Close",
+    kicker: "Robot detail",
+    cmpEmptyT: "Nothing to compare yet",
+    cmpEmptyP:
+      "Tap ⇄ on a card or in the detail view to add up to two robots and see their specs and prices side by side.",
+    cmpTitle: "Spec comparison",
+    cmpLead: "Prices and specs of your two robots, row by row.",
+    cmpNeed: "Add one more robot to complete the comparison.",
+    goHome: "Browse robots",
+    cmpLimit: "You can compare two robots at a time.",
+    favAdded: "Saved to your list",
+    favRemoved: "Removed from saved",
+    cmpAdded: "Added to compare",
+    cmpRemoved: "Removed from compare",
+    favEmptyT: "No saved robots yet",
+    favEmptyP: "Tap ☆ on a robot you like and it will wait for you here.",
+    trendTitle: "How to read the 2026 robot market",
+    trendLead:
+      "What matters more than the number is what kind of number it is. These four shifts and the price-label rules will keep you from being fooled by mock-up prices.",
+    statRobots: "Robots",
+    statCats: "Categories",
+    statOfficial: "Official prices",
+    legendTitle: "How prices are labelled",
+    noteTitle: "Data as of",
+    note:
+      "Prices and specs were checked on Dec 4, 2026 against makers' official pages and announcements. Prices move with sellers, currency and promotions, so confirm on the official page before buying. USD figures for yen and euro prices are rough conversions used only for filtering.",
+    rowPrice: "Price",
+    rowStatus: "Price status",
+    rowMaker: "Maker",
+    rowCat: "Category",
+    remove: "Remove",
+    noResultT: "No robots found",
+    noResultP: "Try another name or maker.",
+    reset: "Reset filters",
+    lOfficial: "A maker's own price you can buy at today.",
+    lTarget: "Not a sale price — a target the company has stated.",
+    lQuote: "No maker list price; a quote from an official distributor.",
+    lUndisclosed: "Price not published; sold by quote.",
+    lDiscontinued: "No longer sold new.",
+    videoTitle: "Official demo video",
+    videoBy: "Official channel",
+    watchOnYoutube: "Watch on YouTube",
+    videoVerified: "Maker's official channel · checked Dec 4, 2026",
+    piReference: "≈ {amount} π · for reference",
+    piRateLine: "at Pi ${rate} · refreshed every 5 min",
+    piUnavailable: "Pi price is unavailable, so no conversion is shown.",
+    piNote: "The Pi figure is a reference conversion from a public exchange rate, not a payment amount.",
+    piSdkReady: "Pi Browser detected · Pi SDK ready",
+    piSdkBrowser: "Standard browser · Pi payments run in Pi Browser",
+    piSdkChecking: "Checking Pi environment…",
+    piSdkNote: "The Pi SDK loads only inside Pi Browser; nothing runs in a standard browser.",
+    priceReference: "Reference",
+  },
+};
+
+export function t(lang: Locale): Dict {
+  return T[lang];
+}
+
+export function tx(value: string | { ko: string; en: string } | null | undefined, lang: Locale): string {
+  if (value == null) return "";
+  return typeof value === "object" ? value[lang] || value.ko : value;
+}

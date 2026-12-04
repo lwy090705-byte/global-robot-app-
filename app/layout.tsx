@@ -1,0 +1,31 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Global Robot · 전세계 로봇",
+  description:
+    "20종 로봇의 공식 스펙·가격을 한눈에. 제조사 공식 가격과 견적·목표가를 구분해 보여 주고, 현재 Pi 시세로 환산가를 참고 표시합니다.",
+  applicationName: "Global Robot",
+  keywords: ["robot", "로봇", "humanoid", "휴머노이드", "Pi Network", "Global Robot"],
+  openGraph: {
+    title: "Global Robot · 전세계 로봇",
+    description: "세계 최고의 로봇 20종을 스펙·가격으로 비교하세요.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#04102a",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ko">
+      <body>{children}</body>
+    </html>
+  );
+}
