@@ -14,7 +14,8 @@ const CONTENT_SECURITY_POLICY = [
   "font-src 'self' data:",
   "connect-src 'self' https://socialchain.app https://api.minepi.com",
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
-  "frame-ancestors 'self' https://*.pinet.com https://*.minepi.com",
+  // PiNet·Pi Browser(iframe)와 App Studio 미리보기에서만 프레임 허용. 와일드카드 "*" 호스트는 쓰지 않는다.
+  "frame-ancestors 'self' https://*.pinet.com https://*.minepi.com https://*.piappengine.com",
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
