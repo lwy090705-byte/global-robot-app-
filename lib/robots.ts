@@ -72,3 +72,13 @@ export function formatUsdRate(rate: number): string {
   if (rate >= 0.01) return rate.toFixed(4);
   return rate.toFixed(6);
 }
+
+/**
+ * 화면에 Pi 환산가를 붙일지 결정한다.
+ * 제조사 공식가·발표 목표가에만 붙인다. 유통사 견적은 유로/엔 → 달러 참고 환산을
+ * 다시 Pi로 바꾸는 이중 환산이 되어 숫자가 오해를 부를 수 있으므로 표시하지 않는다.
+ */
+export function piConversion(robot: Robot, piUsd: number | null): number | null {
+  if (robot.price.status !== "official" && robot.price.status !== "target") return null;
+  return usdToPi(robot.price.usd, piUsd);
+}

@@ -2,7 +2,7 @@
 
 import { CATS, STATUS, keyLabel, t, tx } from "@/lib/i18n";
 import { photoOf } from "@/lib/photos";
-import { formatPiAmount, usdToPi } from "@/lib/robots";
+import { formatPiAmount, piConversion } from "@/lib/robots";
 import type { PiPriceState } from "@/lib/piPrice";
 import type { Locale, Robot } from "@/lib/types";
 
@@ -91,7 +91,7 @@ export default function CompareView({ robots, lang, piPrice, onRemove, onGoHome 
             <tr>
               <th>{copy.rowPrice}</th>
               {robots.map((r) => {
-                const pi = usdToPi(r.price.usd, piPrice.usd);
+                const pi = piConversion(r, piPrice.usd);
                 return (
                   <td key={r.id}>
                     <span className={`price ${r.price.status}`}>

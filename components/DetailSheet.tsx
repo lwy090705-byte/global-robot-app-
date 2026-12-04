@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { CATS, STATUS, keyLabel, t, tx } from "@/lib/i18n";
 import { photoOf } from "@/lib/photos";
-import { DATA_UPDATED, formatPiAmount, formatUsdRate, usdToPi } from "@/lib/robots";
+import { DATA_UPDATED, formatPiAmount, formatUsdRate, piConversion } from "@/lib/robots";
 import type { PiPriceState } from "@/lib/piPrice";
 import { youtubeEmbedUrl, youtubeWatchUrl, videoOf } from "@/lib/videos";
 import type { Locale, Robot } from "@/lib/types";
@@ -33,7 +33,7 @@ export default function DetailSheet({
   const copy = t(lang);
   const photo = photoOf(robot.id);
   const video = videoOf(robot.id);
-  const pi = usdToPi(robot.price.usd, piPrice.usd);
+  const pi = piConversion(robot, piPrice.usd);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

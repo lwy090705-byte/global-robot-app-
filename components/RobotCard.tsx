@@ -1,7 +1,7 @@
 "use client";
 
 import { photoOf } from "@/lib/photos";
-import { formatPiAmount, usdToPi } from "@/lib/robots";
+import { formatPiAmount, piConversion } from "@/lib/robots";
 import { STATUS, t, tx } from "@/lib/i18n";import type { Locale, Robot } from "@/lib/types";
 import { CheckIcon, CompareIcon } from "./icons";
 
@@ -28,7 +28,7 @@ export default function RobotCard({
 }: Props) {
   const copy = t(lang);
   const photo = photoOf(robot.id);
-  const pi = usdToPi(robot.price.usd, piUsd);
+  const pi = piConversion(robot, piUsd);
 
   return (
     <article
