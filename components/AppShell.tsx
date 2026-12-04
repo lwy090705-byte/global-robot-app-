@@ -6,7 +6,17 @@ import DetailSheet from "./DetailSheet";
 import CompareView from "./CompareView";
 import TrendView from "./TrendView";
 import { PiProvider } from "./PiProvider";
-import { CompareIcon, GlobeMark, HomeIcon, SearchIcon, StarIcon, TrendIcon } from "./icons";
+import {
+  CalendarIcon,
+  CoinIcon,
+  CompareIcon,
+  GlobeMark,
+  GridIcon,
+  HomeIcon,
+  SearchIcon,
+  StarIcon,
+  TrendIcon,
+} from "./icons";
 import { CATS, t } from "@/lib/i18n";
 import {
   BUDGETS,
@@ -155,61 +165,85 @@ function AppShell() {
 
   const goHome = () => setView("home");
 
+  const onSearch = (value: string) => {
+    setQuery(value);
+    if (value && view !== "home") setView("home");
+  };
+
   return (
     <>
       <div className="shell">
-        <header className="top">
-          <div className="brand">
-            <div className="mark" aria-hidden="true">
-              <GlobeMark />
-            </div>
-            <div className="titles">
-              <div className="kicker">Global Robot</div>
-              <h1 className="appTitle">{copy.title}</h1>
-              <p className="sub">{copy.sub}</p>
-            </div>
+        <header className="hero">
+          <div className="heroMedia" aria-hidden="true">
+            <img src="/images/hero-robot-bg.jpg" alt="" width={1672} height={941} />
+            <span className="heroVeil" />
           </div>
-          <div className="lang" role="group" aria-label="Language">
-            {(["ko", "en"] as Locale[]).map((code) => (
-              <button
-                key={code}
-                type="button"
-                className={lang === code ? "on" : ""}
-                onClick={() => setLang(code)}
-                aria-pressed={lang === code}
-              >
-                {code.toUpperCase()}
-              </button>
-            ))}
+
+          <div className="heroInner">
+            <div className="lang" role="group" aria-label="Language">
+              {(["ko", "en"] as Locale[]).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  className={lang === code ? "on" : ""}
+                  onClick={() => setLang(code)}
+                  aria-pressed={lang === code}
+                >
+                  {code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+
+            <div className="heroCopy">
+              <div className="heroBrand">
+                <span className="heroMark" aria-hidden="true">
+                  <GlobeMark />
+                </span>
+                <div className="wordmark" aria-hidden="true">
+                  <span>GLOBAL</span>
+                  <span>ROBOT</span>
+                </div>
+              </div>
+              <h1 className="heroTitle">{copy.title}</h1>
+              <p className="heroSub">{copy.sub}</p>
+              <div className="heroNav">
+                <i aria-hidden="true" />
+                <span>{copy.heroNav}</span>
+                <i aria-hidden="true" />
+              </div>
+            </div>
           </div>
         </header>
 
-        {view === "home" ? (
-          <section className="controls" aria-label={copy.search}>
-            <div className="s1">
-              <div className="search">
-                <SearchIcon />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={copy.search}
-                  aria-label={copy.search}
-                  autoComplete="off"
-                />
-                <button
-                  type="button"
-                  className={`clear ${query ? "show" : ""}`}
-                  onClick={() => setQuery("")}
-                  aria-label={copy.reset}
-                >
-                  ×
-                </button>
-              </div>
-            </div>
+        <section className="searchBar" aria-label={copy.search}>
+          <div className="search">
+            <SearchIcon />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => onSearch(e.target.value)}
+              placeholder={copy.search}
+              aria-label={copy.search}
+              autoComplete="off"
+            />
+            <button
+              type="button"
+              className={`clear ${query ? "show" : ""}`}
+              onClick={() => setQuery("")}
+              aria-label={copy.reset}
+            >
+              ×
+            </button>
+          </div>
+        </section>
 
-            <div>
-              <div className="filterLabel">{copy.budget}</div>
+        {view === "home" ? (
+          <section className="controls" aria-label={`${copy.budget} · ${copy.cat}`}>
+            <div className="fblock">
+              <div className="filterLabel">
+                <CoinIcon />
+                {copy.budget}
+              </div>
               <div className="chips">
                 {BUDGETS.map((id) => {
                   const label =
@@ -230,8 +264,11 @@ function AppShell() {
               </div>
             </div>
 
-            <div>
-              <div className="filterLabel">{copy.cat}</div>
+            <div className="fblock">
+              <div className="filterLabel">
+                <GridIcon />
+                {copy.cat}
+              </div>
               <div className="chips">
                 {(["all", "humanoid", "home", "industrial", "companion", "special"] as Array<CategoryId | "all">).map(
                   (id) => {
@@ -255,16 +292,17 @@ function AppShell() {
           </section>
         ) : null}
 
-        <div className="metaRow">
-          <div className="result" aria-live="polite">
+        {view === "home" ? (
+          <div className="metaRow">
+            <div className="result" aria-live="polite">
             {view === "home" ? (
               lang === "ko" ? (
                 <>
-                  <b>{filtered.length}</b>종 표시 · 전체 {ROBOTS.length}종
+                  <b>{filtered.length}</b>종 표시 · 검색 <b>{ROBOTS.length}</b>종
                 </>
               ) : (
                 <>
-                  Showing <b>{filtered.length}</b> of {ROBOTS.length}
+                  Showing <b>{filtered.length}</b> of <b>{ROBOTS.length}</b>
                 </>
               )
             ) : view === "fav" ? (
@@ -272,9 +310,13 @@ function AppShell() {
                 {copy.favOn} · {saved.length}
               </>
             ) : null}
+            </div>
+            <div className="stamp">
+              <CalendarIcon />
+              {DATA_UPDATED.replaceAll("-", ".")}
+            </div>
           </div>
-          <div className="stamp">{DATA_UPDATED.replaceAll("-", ".")}</div>
-        </div>
+        ) : null}
 
         <main>
           {view === "home" ? (
@@ -331,11 +373,11 @@ function AppShell() {
           {view === "fav" ? (
             saved.length ? (
               <>
-                <div className="panel" style={{ marginBottom: 12, padding: "13px 14px" }}>
-                  <h2 style={{ fontSize: 15 }}>
+                <div className="panel slim">
+                  <h2>
                     {copy.favOn} · {saved.length}
                   </h2>
-                  <p className="lead" style={{ margin: 0 }}>
+                  <p className="lead">
                     {lang === "ko"
                       ? "⋆ 버튼으로 담은 로봇입니다. 비교함에 담아 스펙을 나란히 볼 수도 있어요."
                       : "Robots you starred. Add two of them to compare side by side."}
@@ -373,8 +415,8 @@ function AppShell() {
         </main>
       </div>
 
-      <nav className="tabs" aria-label="Main">
-        <div className="tabsIn">
+      <nav className="dock" aria-label="Main">
+        <div className="dockIn">
           {(
             [
               { id: "home" as View, label: copy.home, icon: <HomeIcon />, count: 0 },
@@ -386,7 +428,7 @@ function AppShell() {
             <button
               key={tab.id}
               type="button"
-              className={`tab ${view === tab.id ? "on" : ""}`}
+              className={`dockTab ${view === tab.id ? "on" : ""}`}
               onClick={() => setView(tab.id)}
               aria-current={view === tab.id ? "page" : "false"}
             >

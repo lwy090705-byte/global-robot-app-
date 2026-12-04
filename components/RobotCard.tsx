@@ -1,9 +1,11 @@
 "use client";
 
 import { photoOf } from "@/lib/photos";
+import { keyLabel, STATUS, t, tx } from "@/lib/i18n";
 import { formatPiAmount, piConversion } from "@/lib/robots";
-import { STATUS, t, tx } from "@/lib/i18n";import type { Locale, Robot } from "@/lib/types";
-import { CheckIcon, CompareIcon } from "./icons";
+import type { Locale, Robot } from "@/lib/types";
+import { ChevronRightIcon, CompareIcon } from "./icons";
+import { SpecIcon, pickSpecs } from "./specIcons";
 
 type Props = {
   robot: Robot;
@@ -29,6 +31,7 @@ export default function RobotCard({
   const copy = t(lang);
   const photo = photoOf(robot.id);
   const pi = piConversion(robot, piUsd);
+  const specs = pickSpecs(robot);
 
   return (
     <article
@@ -56,27 +59,38 @@ export default function RobotCard({
             height={400}
           />
         ) : null}
-        {fav ? <span className="favMark" aria-hidden="true">★</span> : null}
+        <span className="artShade" aria-hidden="true" />
+        {fav ? (
+          <span className="favMark" aria-hidden="true">
+            ★
+          </span>
+        ) : null}
       </div>
 
       <div className="body">
         <div className="maker">{robot.maker}</div>
         <h3 className="name">{robot.name}</h3>
-        <div className="tagline">{tx(robot.tag, lang)}</div>
+        <p className="tagline">{tx(robot.tag, lang)}</p>
 
         <ul className="hl">
-          {robot.highlights.map((h) => (
-            <li key={h.ko}>
-              <CheckIcon />
-              <span>{tx(h, lang)}</span>
+          {specs.map(([key, value]) => (
+            <li key={key}>
+              <SpecIcon k={key} />
+              <span className="k">{keyLabel(key, lang)}</span>
+              <span className="v">{tx(value, lang)}</span>
             </li>
           ))}
         </ul>
 
         <div className="priceRow">
-          <span className={`price ${robot.price.status}`} title={STATUS[robot.price.status][lang]}>
-            <span className="dot" />
-            {tx(robot.price.badge, lang)}
+          <span
+            className={`price ${robot.price.status}`}
+            title={STATUS[robot.price.status][lang]}
+          >
+            <span className="coin" aria-hidden="true">
+              <CoinGlyph />
+            </span>
+            <span className="amt">{tx(robot.price.amount, lang)}</span>
           </span>
           {pi != null ? (
             <span className="piRef">{copy.piReference.replace("{amount}", formatPiAmount(pi))}</span>
@@ -86,17 +100,18 @@ export default function RobotCard({
         <div className="actions">
           <button
             type="button"
-            className="btn"
+            className="btn primary"
             onClick={(e) => {
               e.stopPropagation();
               onOpen(robot.id);
             }}
           >
             {copy.detail}
+            <ChevronRightIcon />
           </button>
           <button
             type="button"
-            className={`btn ghost ${inCompare ? "on" : ""}`}
+            className={`btn icon ${inCompare ? "on" : ""}`}
             aria-label={inCompare ? copy.inCmp : copy.addCmp}
             aria-pressed={inCompare}
             title={inCompare ? copy.inCmp : copy.addCmp}
@@ -109,7 +124,7 @@ export default function RobotCard({
           </button>
           <button
             type="button"
-            className={`btn ghost ${fav ? "on" : ""}`}
+            className={`btn icon ${fav ? "on gold" : ""}`}
             aria-label={fav ? copy.faved : copy.fav}
             aria-pressed={fav}
             title={fav ? copy.faved : copy.fav}
@@ -118,12 +133,36 @@ export default function RobotCard({
               onToggleFav(robot.id);
             }}
           >
-            <span style={{ color: fav ? "#ffe27a" : "#bfe0ff", fontSize: 13, lineHeight: 1 }}>
-              {fav ? "★" : "☆"}
-            </span>
+            <StarGlyph filled={fav} />
           </button>
         </div>
       </div>
     </article>
+  );
+}
+
+/** 카드 안에서 쓰는 작은 채움 아이콘 (12~14px에서도 또렷하게) */
+function CoinGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+      <ellipse cx="8" cy="4.4" rx="5" ry="2.3" />
+      <path d="M3 4.4v3.4c0 1.3 2.2 2.3 5 2.3s5-1 5-2.3V4.4" />
+      <path d="M3 7.8v3.4c0 1.3 2.2 2.3 5 2.3s5-1 5-2.3V7.8" />
+    </svg>
+  );
+}
+
+function StarGlyph({ filled }: { filled: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill={filled ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3.6 14.6 9l5.9.8-4.3 4.1 1 5.9-5.2-2.9-5.2 2.9 1-5.9L3.5 9.8 9.4 9Z" />
+    </svg>
   );
 }

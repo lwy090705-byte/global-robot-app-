@@ -75,6 +75,7 @@ export function keyLabel(key: string, lang: Locale): string {
 type Dict = {
   title: string;
   sub: string;
+  heroNav: string;
   search: string;
   budget: string;
   cat: string;
@@ -153,8 +154,9 @@ type Dict = {
 
 export const T: Record<Locale, Dict> = {
   ko: {
-    title: "전세계 로봇",
-    sub: "세계 최고의 로봇을 한눈에",
+    title: "글로벌 로봇",
+    sub: "전 세계 로봇의 모든 것",
+    heroNav: "소개 · 기능 · 가격 비교",
     search: "로봇 · 제조사 검색",
     budget: "예산",
     cat: "카테고리",
@@ -237,7 +239,8 @@ export const T: Record<Locale, Dict> = {
   },
   en: {
     title: "Global Robots",
-    sub: "The world's best robots, at a glance",
+    sub: "Every robot in the world, in one place",
+    heroNav: "About · Features · Price compare",
     search: "Search robot or maker",
     budget: "Budget",
     cat: "Category",

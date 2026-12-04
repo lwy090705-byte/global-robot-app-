@@ -94,12 +94,10 @@ export default function CompareView({ robots, lang, piPrice, onRemove, onGoHome 
                 const pi = piConversion(r, piPrice.usd);
                 return (
                   <td key={r.id}>
-                    <span className={`price ${r.price.status}`}>
-                      <span className="dot" />
-                      {tx(r.price.badge, lang)}
-                    </span>
-                    <div style={{ marginTop: 5, fontSize: 11.5, fontWeight: 700 }}>
-                      {tx(r.price.amount, lang)}
+                    <div className={`cmpPrice ${r.price.status}`}>{tx(r.price.amount, lang)}</div>
+                    <div className="cmpStatus">
+                      <span className={`dot ${r.price.status}`} />
+                      {STATUS[r.price.status][lang]}
                     </div>
                     {pi != null ? (
                       <div className="piRef" style={{ marginTop: 3 }}>
@@ -109,12 +107,6 @@ export default function CompareView({ robots, lang, piPrice, onRemove, onGoHome 
                   </td>
                 );
               })}
-            </tr>
-            <tr>
-              <th>{copy.rowStatus}</th>
-              {robots.map((r) => (
-                <td key={r.id}>{STATUS[r.price.status][lang]}</td>
-              ))}
             </tr>
             <tr>
               <th>{copy.rowMaker}</th>
