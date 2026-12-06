@@ -91,8 +91,11 @@ function AppShell() {
 
   /* ── 저장된 설정·찜·비교 복원 ── */
   useEffect(() => {
+    // 공유된 ?lang= 주소로 들어오면 그 언어를 먼저 따른다(약관·개인정보 화면과 같은 규칙).
+    const fromQuery = new URLSearchParams(window.location.search).get("lang");
     const storedLang = localStorage.getItem(LANG_KEY);
-    if (isLocale(storedLang)) setLang(storedLang);
+    if (isLocale(fromQuery)) setLang(fromQuery);
+    else if (isLocale(storedLang)) setLang(storedLang);
     else {
       // 저장된 선택이 없으면 브라우저 언어가 12개국어 안에 있으면 그 언어로 시작한다.
       const browser = (navigator.languages?.[0] || navigator.language || "").slice(0, 2).toLowerCase();

@@ -23,6 +23,8 @@ const CONTENT_SECURITY_POLICY = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // 로컬 검증용 빌드 산출물 위치를 바꿀 때만 GR_DIST 를 쓴다 (배포는 기본값 .next).
+  distDir: process.env.GR_DIST || ".next",
   poweredByHeader: false,
   images: {
     // 프로토타입에서 내려온 600×400 JPEG를 그대로 서빙한다.

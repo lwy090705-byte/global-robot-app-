@@ -33,3 +33,6 @@ next-env.d.ts
 
 # build artifacts kept outside the build
 /.next-stale*/
+
+# local build output for verification (GR_DIST)
+/.nextbuild/

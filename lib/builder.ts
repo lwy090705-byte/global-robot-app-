@@ -230,6 +230,23 @@ export function autoName(parts: Parts, level: number, lang: Locale): string {
   });
 }
 
+/**
+ * 조립 결과 한 줄 특징 — 고른 파츠와 계산된 스펙을 한 문장으로 요약한다.
+ * 화면 카드와 복사 카드가 같은 문장을 쓰도록 여기서만 만든다.
+ */
+export function designSummary(parts: Parts, specs: Specs, lang: Locale): string {
+  const copy = rc(lang);
+  return fill(copy.bSummaryTpl ?? "", {
+    purpose: partLabel(partOf("purpose", parts.purpose), lang),
+    mobility: partLabel(partOf("mobility", parts.mobility), lang),
+    arm: partLabel(partOf("arm", parts.arm), lang),
+    finish: partLabel(partOf("finish", parts.finish), lang),
+    power: specs.power,
+    payload: specs.payload,
+    runtime: specs.runtime,
+  });
+}
+
 export function designJson(design: Design, specs: Specs, lang: Locale): string {
   const copy = rc(lang);
   return JSON.stringify(
@@ -265,6 +282,7 @@ export function designCard(design: Design, specs: Specs, lang: Locale, level: nu
   return [
     `⚡ ${design.name}`,
     `GLOBAL ROBOT · ${fill(copy.bAutoName, { lv: level, purpose: part("purpose") })}`,
+    designSummary(design.parts, specs, lang),
     "",
     `${copy.bPurpose}  ${part("purpose")}`,
     `${copy.bHead}  ${part("head")}`,

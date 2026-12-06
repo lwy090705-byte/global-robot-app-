@@ -13,6 +13,8 @@ import { GlobeMark } from "./icons";
  */
 
 const SEEN_KEY = "gr_intro_seen_v1";
+/** localStorage가 막힌 브라우저를 위한 백업 — sessionStorage 에도 같은 날짜를 남긴다. */
+const SEEN_BACKUP_KEY = "gr_intro_seen_v1";
 const CUT_MS = 200;
 const CUT_COUNT = 10;
 const LOGO_MS = CUT_MS * CUT_COUNT; // 2,000ms
@@ -40,11 +42,49 @@ function todayKey() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-function markSeen() {
+/** 오늘 이미 떴는지 — localStorage 와 sessionStorage 둘 다 확인한다. */
+function seenToday(): boolean {
+  const today = todayKey();
   try {
-    localStorage.setItem(SEEN_KEY, todayKey());
+    if (localStorage.getItem(SEEN_KEY) === today) return true;
+  } catch {
+    /* 저장이 막혀도 아래 백업을 본다. */
+  }
+  try {
+    if (sessionStorage.getItem(SEEN_BACKUP_KEY) === today) return true;
+  } catch {
+    /* 둘 다 막히면 처음으로 본다. */
+  }
+  return false;
+}
+
+/**
+ * 오프닝이 화면에 뜨는 순간 호출한다 — 닫기·건너뛰기·끝나기를 기다리지 않는다.
+ * 중간에 새로고침하거나 홈으로 이동해도 같은 날 다시 뜨지 않는다.
+ */
+function markSeen() {
+  const today = todayKey();
+  try {
+    localStorage.setItem(SEEN_KEY, today);
   } catch {
     /* 사생활 보호 모드 등 저장이 막혀도 오프닝 자체는 그대로 진행한다. */
+  }
+  try {
+    sessionStorage.setItem(SEEN_BACKUP_KEY, today);
+  } catch {
+    /* 위와 같다. */
+  }
+}
+
+/** ?intro=1 로 들어온 테스트 URL을 정리해, 새로고침해도 강제 재생이 남지 않게 한다. */
+function clearForcedParam() {
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("intro") !== "1") return;
+    url.searchParams.delete("intro");
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  } catch {
+    /* 주소 정리에 실패해도 오프닝 동작에는 영향이 없다. */
   }
 }
 
@@ -63,23 +103,25 @@ export default function IntroSplash({ lang }: { lang: Locale }) {
     timers.current.forEach((id) => window.clearTimeout(id));
     timers.current = [];
     markSeen();
+    clearForcedParam();
     setActive(false);
   }, []);
 
   /* 첫 진입 판단 — 오늘 이미 봤거나 움직임 줄이기가 켜져 있으면 바로 홈을 보여 준다. */
   useEffect(() => {
+    const forced = new URLSearchParams(window.location.search).get("intro") === "1";
+    if (forced) {
+      // 테스트용 강제 재생은 오늘 기록을 건드리지 않고 한 번만 보여 준다.
+      setActive(true);
+      return;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       markSeen();
       return;
     }
-    const forced = new URLSearchParams(window.location.search).get("intro") === "1";
-    let seenToday = false;
-    try {
-      seenToday = localStorage.getItem(SEEN_KEY) === todayKey();
-    } catch {
-      seenToday = false;
-    }
-    if (seenToday && !forced) return;
+    if (seenToday()) return;
+    // 화면에 뜨는 즉시 오늘 날짜를 남긴다 — 중간 새로고침·이동에도 다시 뜨지 않는다.
+    markSeen();
     setActive(true);
   }, []);
 

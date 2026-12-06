@@ -12,23 +12,24 @@
 
 /* ─────────────────────────────── tokens ─────────────────────────────── */
 :root {
-  --bg0: #01050e;
-  --bg1: #030e20;
-  --navy: #061a33;
-  --navy2: #041023;
-  --glass: rgba(7, 25, 50, 0.72);
-  --glass2: rgba(5, 17, 38, 0.88);
-  --line: rgba(84, 170, 255, 0.24);
-  --line2: rgba(120, 225, 255, 0.55);
-  --cyan: #4fe6ff;
-  --cyan2: #93f4ff;
-  --blue: #2b7bff;
-  --gold: #ffd77e;
-  --green: #4ff0b0;
-  --gray: #93a8c7;
-  --text: #e9f4ff;
-  --dim: #a3bcd9;
-  --dim2: #7189a8;
+  /* 어두운 블랙네이비 대신 사파이어~인디고 톤 — 한 단계 밝게 */
+  --bg0: #081c3a;
+  --bg1: #0c2a57;
+  --navy: #123a6b;
+  --navy2: #0b2550;
+  --glass: rgba(40, 84, 148, 0.45);
+  --glass2: rgba(24, 58, 110, 0.66);
+  --line: rgba(140, 205, 255, 0.3);
+  --line2: rgba(160, 235, 255, 0.62);
+  --cyan: #5ceaff;
+  --cyan2: #a5f6ff;
+  --blue: #3f8bff;
+  --gold: #ffdf9a;
+  --green: #5cf3b9;
+  --gray: #a5bad6;
+  --text: #f2f9ff;
+  --dim: #c8dbf1;
+  --dim2: #a1b8d5;
   --r: 18px;
   --dock-h: 76px;
 }
@@ -45,9 +46,10 @@ body {
 }
 
 html {
-  background: #01050e;
+  background: #081c3a;
   color-scheme: dark;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -56,15 +58,16 @@ body {
     "Noto Sans KR", "Noto Sans", "Liberation Sans", Arial, Helvetica, system-ui, sans-serif;
   color: var(--text);
   background:
-    radial-gradient(1200px 700px at 82% -6%, rgba(38, 112, 235, 0.32), transparent 62%),
-    radial-gradient(900px 520px at 4% 4%, rgba(72, 168, 255, 0.16), transparent 62%),
-    radial-gradient(900px 700px at 50% 106%, rgba(46, 210, 255, 0.12), transparent 64%),
-    linear-gradient(180deg, #01050e 0%, #04112a 42%, #020913 100%);
+    radial-gradient(1200px 700px at 82% -6%, rgba(92, 142, 255, 0.42), transparent 62%),
+    radial-gradient(900px 520px at 4% 4%, rgba(104, 196, 255, 0.3), transparent 62%),
+    radial-gradient(900px 700px at 50% 106%, rgba(96, 224, 255, 0.2), transparent 64%),
+    linear-gradient(180deg, #0a2046 0%, #123a72 42%, #0a2450 100%);
   background-attachment: fixed;
   min-height: 100vh;
   padding-bottom: calc(var(--dock-h) + 26px + env(safe-area-inset-bottom));
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-wrap: break-word;
 }
 
 body::before {
@@ -88,6 +91,8 @@ body::before {
   max-width: 1440px;
   margin: 0 auto;
   padding: env(safe-area-inset-top) 14px 30px;
+  /* 어떤 화면 폭에서도 가로로 삐져나가 잘리지 않게 한다. */
+  overflow-x: clip;
 }
 
 /* ─────────────────────────────── hero ─────────────────────────────── */
@@ -102,8 +107,8 @@ body::before {
   display: flex;
   align-items: flex-end;
   isolation: isolate;
-  /* 검색창(z-index 6)보다 위에 있어야 언어 메뉴가 그 위로 펼쳐진다. */
-  z-index: 8;
+  /* 검색창(z-index 6)보다 아래에 두어, 히어로 밑으로 겹쳐 올라온 검색창이 가려지지 않게 한다. */
+  z-index: 2;
 }
 
 /* 언어 메뉴가 히어로 아래 검색창 위로 펼쳐지도록, 메뉴가 열린 동안만 히어로의 잘림을 푼다.
@@ -1028,7 +1033,7 @@ table.cmp .rm {
 /* ───────────────────────────── trend ───────────────────────────── */
 .statRow {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 14px;
 }
@@ -1565,6 +1570,7 @@ table.cmp .rm {
 .dockTab {
   position: relative;
   flex: 1;
+  min-width: 0;
   appearance: none;
   background: transparent;
   border: 0;
@@ -1594,6 +1600,10 @@ table.cmp .rm {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.01em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dockTab.on {
@@ -5315,4 +5325,405 @@ table.cmp .rm {
     width: 58px;
     height: 58px;
   }
+}
+
+/* ═══════════════════════ 밝은 사파이어 글래스 톤 ═══════════════════════
+   짙은 블랙네이비 표면을 사파이어~인디고 + 프로스트 글래스로 한두 단계 밝힌다.
+   구조·간격은 그대로 두고 표면색·테두리·보조 글자 명도만 올린다. */
+
+body::before {
+  background-image:
+    linear-gradient(rgba(120, 190, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 190, 255, 0.07) 1px, transparent 1px);
+}
+
+.heroVeil {
+  background:
+    linear-gradient(90deg, rgba(8, 24, 52, 0.9) 0%, rgba(9, 28, 60, 0.72) 32%, rgba(10, 30, 64, 0.2) 58%, rgba(10, 30, 64, 0) 86%),
+    linear-gradient(180deg, rgba(9, 26, 54, 0.5) 0%, rgba(9, 26, 54, 0.02) 26%, rgba(10, 30, 62, 0.12) 58%, rgba(12, 38, 76, 0.86) 100%);
+}
+
+.card {
+  border-color: rgba(150, 210, 255, 0.3);
+  background:
+    linear-gradient(180deg, rgba(44, 84, 140, 0.55) 0%, rgba(28, 62, 112, 0.55) 58%, rgba(20, 48, 92, 0.6) 100%);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 14px 32px rgba(6, 20, 44, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.card::after {
+  box-shadow: inset 0 0 0 1px rgba(190, 235, 255, 0.1), inset 0 -30px 40px -30px rgba(8, 26, 54, 0.6);
+}
+
+.art {
+  background:
+    radial-gradient(70% 90% at 50% 24%, rgba(70, 140, 235, 0.42), transparent 72%),
+    linear-gradient(180deg, rgba(40, 82, 140, 0.5), rgba(22, 52, 96, 0.2));
+}
+
+.artShade {
+  background:
+    linear-gradient(180deg, rgba(14, 36, 70, 0.18) 0%, rgba(16, 40, 76, 0) 26%, rgba(20, 48, 90, 0.22) 62%, rgba(26, 58, 104, 0.86) 90%, rgba(30, 66, 116, 0.95) 100%);
+}
+
+.body {
+  background: linear-gradient(180deg, rgba(46, 88, 146, 0.4), rgba(24, 54, 100, 0.28));
+}
+
+.hl li .k {
+  color: #a7c2e0;
+}
+
+.search {
+  background: linear-gradient(180deg, rgba(38, 78, 138, 0.92), rgba(22, 50, 96, 0.94));
+  border-color: rgba(150, 228, 255, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(18, 44, 84, 0.7),
+    0 12px 30px rgba(6, 22, 48, 0.45),
+    0 0 30px rgba(90, 200, 255, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.search input::placeholder {
+  color: #a9c6e4;
+}
+
+.chip {
+  background: linear-gradient(180deg, rgba(44, 86, 146, 0.85), rgba(28, 60, 108, 0.9));
+  border-color: rgba(150, 210, 255, 0.34);
+  box-shadow: 0 2px 10px rgba(8, 24, 50, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.stamp {
+  background: rgba(34, 70, 124, 0.6);
+  border-color: rgba(150, 210, 255, 0.34);
+}
+
+.panel {
+  border-color: rgba(150, 210, 255, 0.3);
+  background: linear-gradient(180deg, rgba(40, 80, 136, 0.55), rgba(22, 52, 98, 0.6));
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 14px 34px rgba(6, 20, 44, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.cmpWrap {
+  background: rgba(30, 66, 118, 0.45);
+  border-color: rgba(150, 210, 255, 0.28);
+}
+
+.stat {
+  border-color: rgba(150, 210, 255, 0.3);
+  background: linear-gradient(180deg, rgba(42, 84, 142, 0.55), rgba(26, 58, 106, 0.6));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.tcard {
+  border-color: rgba(150, 210, 255, 0.26);
+  background: linear-gradient(180deg, rgba(40, 80, 136, 0.5), rgba(22, 52, 98, 0.55));
+}
+
+.tcard p,
+.legend .row {
+  color: #cfe2f7;
+}
+
+.noteBox {
+  border-color: rgba(150, 210, 255, 0.36);
+  background: rgba(52, 108, 178, 0.22);
+}
+
+.stamp,
+.result {
+  color: #c4daf2;
+}
+
+.dock {
+  background: linear-gradient(180deg, rgba(38, 78, 136, 0.9), rgba(20, 48, 92, 0.95));
+  border-color: rgba(150, 210, 255, 0.36);
+  box-shadow:
+    0 14px 40px rgba(6, 18, 40, 0.5),
+    0 0 30px rgba(80, 180, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dockTab {
+  color: #b3cbe6;
+}
+
+.sheet {
+  background: linear-gradient(180deg, #1b4079 0%, #163a6c 46%, #0f2a54 100%);
+}
+
+.sheetHead {
+  background: linear-gradient(180deg, #1d447e, #173a6c);
+  border-bottom-color: rgba(150, 220, 255, 0.28);
+}
+
+.overlay {
+  background: rgba(6, 18, 40, 0.62);
+}
+
+.mrkStrip {
+  border-color: rgba(160, 225, 255, 0.36);
+  background:
+    radial-gradient(120% 140% at 12% -20%, rgba(88, 148, 240, 0.42), transparent 60%),
+    linear-gradient(180deg, rgba(40, 80, 138, 0.88), rgba(22, 52, 98, 0.92));
+}
+
+.mrkAct {
+  background: linear-gradient(180deg, rgba(52, 98, 160, 0.65), rgba(30, 66, 118, 0.72));
+  border-color: rgba(150, 225, 255, 0.34);
+  color: #e2f2ff;
+}
+
+.roiCard {
+  border-color: rgba(160, 225, 255, 0.38);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(92, 150, 255, 0.3), transparent 60%),
+    linear-gradient(160deg, rgba(44, 88, 150, 0.6), rgba(24, 56, 104, 0.7));
+}
+
+.piStore {
+  border-color: rgba(160, 225, 255, 0.38);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(92, 160, 255, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(42, 84, 142, 0.6), rgba(22, 52, 98, 0.68));
+}
+
+.legalBar {
+  background: linear-gradient(180deg, rgba(20, 50, 96, 0.94) 30%, rgba(20, 50, 96, 0.5) 75%, transparent);
+}
+
+.legalSec li,
+.legalSec p,
+.legalLead {
+  color: #cfe0f5;
+}
+
+/* ── 밝은 톤에서 설계실 표면 ── */
+.bldStage {
+  border-color: rgba(160, 225, 255, 0.36);
+  background: radial-gradient(80% 70% at 50% 18%, rgba(74, 138, 214, 0.4), rgba(22, 52, 96, 0.85));
+}
+
+.bldSpec {
+  background: rgba(30, 66, 116, 0.72);
+}
+
+.bldOpt {
+  background: rgba(38, 76, 132, 0.62);
+  border-color: rgba(150, 215, 255, 0.28);
+  color: #e2f0ff;
+}
+
+.bldOpt.lock {
+  opacity: 0.78;
+}
+
+.bldLevelNote {
+  background: rgba(58, 112, 180, 0.36);
+  border-color: rgba(160, 225, 255, 0.3);
+}
+
+.bldHangar {
+  background: linear-gradient(180deg, rgba(40, 80, 136, 0.5), rgba(22, 52, 98, 0.58));
+}
+
+/* ── 설계실 3단계 안내 · 조립 결과 ── */
+.bldIntro {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #d5e6fa;
+}
+
+.bldLockHint {
+  margin: 9px 0 0;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: #ffd992;
+}
+
+.bldStep {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(160, 220, 255, 0.2);
+}
+
+.bldStepHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 4px;
+}
+
+.bldStepNo {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #062038;
+  background: linear-gradient(180deg, #b7f7ff, #46c8ff);
+  box-shadow: 0 0 14px rgba(110, 225, 255, 0.6);
+}
+
+.bldStepHead b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #f2fbff;
+  letter-spacing: -0.01em;
+}
+
+.bldStepHead div span {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: #b8d3ee;
+}
+
+.bldOpt .lbl {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bldOpt .need {
+  display: block;
+  font-style: normal;
+  font-size: 8px;
+  font-weight: 800;
+  color: #ffd18a;
+  letter-spacing: -0.01em;
+}
+
+.bldResult {
+  border-top: 1px solid rgba(160, 225, 255, 0.3);
+  background: rgba(24, 58, 108, 0.55);
+}
+
+.bldResultHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 12px 0;
+}
+
+.bldResultKicker {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #8fe6ff;
+}
+
+.bldResultHead b {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #ffffff;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.bldSummary {
+  margin: 7px 12px 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #e6f4ff;
+  font-weight: 600;
+}
+
+.bldResultLead {
+  margin: 4px 12px 10px;
+  font-size: 9px;
+  color: #a9c6e4;
+}
+
+.bldResult .bldSpecs {
+  border-top: 1px solid rgba(160, 225, 255, 0.22);
+}
+
+/* ── 약관 언어 선택기 (12개국어) ── */
+.legalLangWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 225, 255, 0.45);
+  background: rgba(38, 78, 136, 0.9);
+  box-shadow: 0 0 16px rgba(90, 200, 255, 0.25);
+}
+
+.legalLangIcon {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.legalLangWrap select,
+select.legalLang {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  color: #eaf7ff;
+  padding: 4px 14px 4px 0;
+  max-width: 190px;
+  cursor: pointer;
+}
+
+.legalLangWrap select option {
+  background: #142f59;
+  color: #eaf7ff;
+}
+
+.legalLangCaret {
+  position: absolute;
+  right: 9px;
+  font-size: 9px;
+  color: #9fe2ff;
+  pointer-events: none;
+}
+
+@media (max-width: 430px) {
+  .hero {
+    min-height: 306px;
+  }
+
+  .heroInner {
+    padding: 12px 16px 24px;
+  }
+
+  .legalLangWrap select {
+    max-width: 150px;
+  }
+}
+
+/* 뉴스 카드도 같은 밝은 톤으로 */
+.newsCurated {
+  border-color: rgba(255, 220, 150, 0.4);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(255, 200, 110, 0.2), transparent 60%),
+    linear-gradient(180deg, rgba(46, 76, 128, 0.6), rgba(28, 56, 100, 0.68));
+}
+
+.newsItem {
+  border-color: rgba(150, 210, 255, 0.26);
+  background: linear-gradient(180deg, rgba(42, 80, 136, 0.5), rgba(24, 54, 100, 0.58));
+}
+
+.newsItem p {
+  color: #cfe2f7;
 }

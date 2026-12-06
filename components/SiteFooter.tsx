@@ -10,9 +10,9 @@ export default function SiteFooter({ lang }: { lang: Locale }) {
   return (
     <footer className="siteFoot">
       <nav className="siteFootLinks" aria-label="Legal">
-        <Link href="/terms">{copy.ftTerms}</Link>
+        <Link href={`/terms?lang=${lang}`}>{copy.ftTerms}</Link>
         <span aria-hidden="true">·</span>
-        <Link href="/privacy">{copy.ftPrivacy}</Link>
+        <Link href={`/privacy?lang=${lang}`}>{copy.ftPrivacy}</Link>
       </nav>
       <p className="siteFootNote">{copy.ftNote}</p>
       <p className="siteFootNote">{copy.ftPi}</p>

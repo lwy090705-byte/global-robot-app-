@@ -2,31 +2,57 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CONTACT_URL, PRIVACY, TERMS, type LegalLang } from "@/lib/legal";
+import { CONTACT_URL, LEGAL_UI, PRIVACY, TERMS, type LegalLang } from "@/lib/legal";
+import { rc } from "@/lib/rankI18n";
+import { LOCALE_CODES, LOCALE_NAMES, LOCALES, isLocale, type Locale } from "@/lib/types";
 
 type Props = { kind: "terms" | "privacy" };
 
-/** 이용약관·개인정보처리방침 화면. 한국어/English 두 벌을 제공하고, 그 밖의 언어는 영문본을 쓴다. */
+const LANG_KEY = "gr_lang";
+
+/** 주소의 ?lang= → 저장된 언어 → 브라우저 언어 순서로 화면 언어를 정한다. */
+function pickLang(): LegalLang {
+  if (typeof window === "undefined") return "en";
+  try {
+    const fromQuery = new URLSearchParams(window.location.search).get("lang");
+    if (isLocale(fromQuery)) return fromQuery;
+    const stored = window.localStorage.getItem(LANG_KEY);
+    if (isLocale(stored)) return stored;
+  } catch {
+    /* 저장소가 막혀도 브라우저 언어로 넘어간다. */
+  }
+  const browser = (navigator.languages?.[0] || navigator.language || "").slice(0, 2).toLowerCase();
+  return isLocale(browser) ? browser : "en";
+}
+
+/** 이용약관·개인정보처리방침 화면. 12개국어 본문을 언어 선택기로 바꿔 본다. */
 export default function LegalPage({ kind }: Props) {
-  const [lang, setLang] = useState<LegalLang>("ko");
+  const [lang, setLang] = useState<LegalLang>("en");
 
   useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem("gr_lang");
-      if (stored === "ko") {
-        setLang("ko");
-        return;
-      }
-      const browser = (navigator.languages?.[0] || navigator.language || "").slice(0, 2).toLowerCase();
-      setLang(browser === "ko" ? "ko" : "en");
-    } catch {
-      setLang("en");
-    }
+    setLang(pickLang());
   }, []);
 
+  const changeLang = (next: Locale) => {
+    setLang(next);
+    try {
+      window.localStorage.setItem(LANG_KEY, next);
+    } catch {
+      /* 저장 실패는 화면 전환에 영향을 주지 않는다. */
+    }
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", next);
+      window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+    } catch {
+      /* 주소 갱신 실패는 무시한다. */
+    }
+  };
+
   const doc = (kind === "terms" ? TERMS : PRIVACY)[lang];
-  const other = lang === "ko" ? "en" : "ko";
-  const otherLabel = other === "ko" ? "한국어" : "English";
+  const ui = LEGAL_UI;
+  const chrome = rc(lang);
+  const langName = LOCALE_NAMES[lang];
 
   return (
     <main className="legal">
@@ -34,27 +60,41 @@ export default function LegalPage({ kind }: Props) {
         <Link className="legalBack" href="/">
           ← Global Robot
         </Link>
-        <button
-          type="button"
-          className="legalLang"
-          onClick={() => setLang(other)}
-          aria-label={`${otherLabel}`}
-        >
-          {other === "ko" ? "KO" : "EN"}
-        </button>
+        <label className="legalLangWrap">
+          <span className="srOnly">{ui.language[lang]}</span>
+          <span className="legalLangIcon" aria-hidden="true">
+            🌐
+          </span>
+          <select
+            className="legalLang"
+            value={lang}
+            onChange={(e) => {
+              const next = e.target.value;
+              if (isLocale(next)) changeLang(next);
+            }}
+            aria-label={ui.language[lang]}
+          >
+            {LOCALES.map((code) => (
+              <option key={code} value={code}>
+                {LOCALE_CODES[code]} · {LOCALE_NAMES[code]}
+              </option>
+            ))}
+          </select>
+          <span className="legalLangCaret" aria-hidden="true">
+            ▾
+          </span>
+        </label>
       </div>
 
       <header className="legalHead">
         <span className="legalKicker">GLOBAL ROBOT HUB</span>
         <h1>{doc.title}</h1>
         <p className="legalMeta">
-          {lang === "ko" ? "시행일" : "Effective"} {doc.updated}
+          {ui.effective[lang]} {doc.updated}
         </p>
-        {lang === "ko" ? (
-          <p className="legalMeta dim">English version available with the EN button.</p>
-        ) : (
-          <p className="legalMeta dim">한국어본은 KO 버튼에서 볼 수 있습니다.</p>
-        )}
+        <p className="legalMeta dim">
+          {langName} · {ui.notice[lang]}
+        </p>
       </header>
 
       <div className="legalBody">
@@ -83,8 +123,8 @@ export default function LegalPage({ kind }: Props) {
         <p className="legalFoot">{doc.footer}</p>
 
         <div className="legalLinks">
-          <Link href="/terms">이용약관 · Terms</Link>
-          <Link href="/privacy">개인정보처리방침 · Privacy</Link>
+          <Link href={`/terms?lang=${lang}`}>{chrome.ftTerms}</Link>
+          <Link href={`/privacy?lang=${lang}`}>{chrome.ftPrivacy}</Link>
           <a href={CONTACT_URL} target="_blank" rel="noreferrer noopener">
             GitHub Issues
           </a>
