@@ -154,14 +154,16 @@ export default function RobotBlueprint({ parts, accent }: Props) {
         {/* ── 하체 ── */}
         {mob === "wheel" ? (
           <>
-            <path d="M142 178v12M178 178v12" stroke={frame} strokeWidth="1.3" />
-            <circle cx="146" cy="212" r="19" />
-            <circle cx="174" cy="212" r="19" />
-            <circle cx="146" cy="212" r="6" fill={`${accent}22`} />
-            <circle cx="174" cy="212" r="6" fill={`${accent}22`} />
+            <path d="M146 178v16M174 178v16" stroke={frame} strokeWidth="1.3" />
+            <path d="M138 196h44" stroke={frame} strokeWidth="1.1" opacity="0.7" />
+            <circle cx="138" cy="214" r="18" />
+            <circle cx="182" cy="214" r="18" />
+            <circle cx="138" cy="214" r="5.5" fill={`${accent}22`} />
+            <circle cx="182" cy="214" r="5.5" fill={`${accent}22`} />
+            <circle cx="160" cy="234" r="6" stroke={frame} strokeWidth="1" opacity="0.8" />
             <g stroke={frame} strokeWidth="0.9" opacity="0.7">
-              <path d="M146 193v-4M146 231v4M127 212h-4M165 212h4M133 199l-3-2M159 199l3-2M133 225l-3 2M159 225l3 2" />
-              <path d="M174 193v-4M174 231v4M155 212h-3M193 212h4M161 199l-3-2M187 199l3-2M161 225l-3 2M187 225l3 2" />
+              <path d="M138 192v-4M138 236v4M116 214h-4M160 214h-4M126 202l-3-2M150 202l3-2M126 226l-3 2M150 226l3 2" />
+              <path d="M182 192v-4M182 236v4M184 214h-4M204 214h4M170 202l-3-2M194 202l3-2M170 226l-3 2M194 226l3 2" />
             </g>
           </>
         ) : mob === "quad" ? (
