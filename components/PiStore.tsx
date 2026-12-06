@@ -55,7 +55,9 @@ export default function PiStore({ lang }: { lang: Locale }) {
     pi.paymentError === "entitlement_secret_not_configured" ||
     pi.paymentError === "payment_unavailable"
       ? tx(copy.payUnavailable, lang)
-      : tx(copy.payFailed, lang);
+      : pi.paymentError === "pi_auth_required" || pi.paymentError === "pi_auth_denied"
+        ? tx(copy.payAuthNeeded, lang)
+        : tx(copy.payFailed, lang);
 
   const renderPay = (productId: ProductId, label: string) => {
     if (paying === productId) {
@@ -175,7 +177,12 @@ export default function PiStore({ lang }: { lang: Locale }) {
         <div className="payMsg good">{tx(copy.payDone, lang)}</div>
       ) : null}
       {message === "cancelled" ? <div className="payMsg">{tx(copy.payCancelled, lang)}</div> : null}
-      {message === "failed" ? <div className="payMsg bad">{failureText}</div> : null}
+      {message === "failed" ? (
+        <div className="payMsg bad">
+          {failureText}
+          {pi.paymentError ? <code className="payCode">{pi.paymentError}</code> : null}
+        </div>
+      ) : null}
       {pi.status === "checking" ? <div className="piOnlyNote">{tx(copy.sdkChecking, lang)}</div> : null}
 
       <div className="noteBox">{tx(copy.storeNote, lang)}</div>

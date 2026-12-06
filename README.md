@@ -35,8 +35,16 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4
 ## Pi 연동
 
 `components/PiProvider.tsx`가 **Pi Browser에서만** `https://sdk.minepi.com/pi-sdk.js`를
-불러오고 `window.Pi.init({ version: "2.0" })`를 호출합니다(sandbox 옵션 없음).
-일반 브라우저에서는 앱은 그대로 동작하고 결제 자리에 "Pi Browser에서 결제 가능" 안내만 뜹니다.
+불러오고 `window.Pi.init({ version: "2.0", sandbox })`를 호출합니다.
+
+- `sandbox`는 `NEXT_PUBLIC_PI_SANDBOX !== "false"` — 지금은 `develop.pinet.com`에 등록한 **Pi Testnet** 앱이라 기본이 테스트넷입니다.
+  메인넷 앱으로 옮길 때 Vercel 환경변수 `NEXT_PUBLIC_PI_SANDBOX=false`만 넣으면 됩니다.
+- 현재 SDK는 init의 sandbox 값을 무시하고 ① 부모 프레임이 `sandbox.minepi.com`인지 ② 주소의 `sandbox=true`를 보고 판별하므로,
+  Pi Browser에서 주소창으로 바로 열어도 테스트넷으로 붙도록 주소에 `sandbox=true`를 남깁니다.
+- 일반 브라우저에서는 앱은 그대로 동작하고 결제 자리에 "Pi Browser에서 결제 가능" 안내만 뜹니다.
+- 결제 버튼은 `payments` 스코프 인증을 먼저 보장한 뒤 `Pi.createPayment`를 호출합니다. 인증이 끝나기 전에 눌러도 인증부터 진행합니다.
+- `Pi.authenticate`가 성공하면 accessToken만으로 결제를 진행하며, 표시용 username 확인(`/api/pi/login` — App Studio → `/v2/me` 순)이 실패해도 결제를 막지 않습니다.
+- 결제 실패 시 화면에 사유 코드(`pi_auth_required`, `payment_not_found`, `amount_mismatch`, `pi_api_key_rejected` 등)를 작게 함께 표시합니다.
 
 ### 결제 상품 (`lib/piProducts.ts` — 서버 기준 카탈로그)
 

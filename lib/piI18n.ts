@@ -61,6 +61,10 @@ export const PI_COPY = {
     ko: "결제를 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.",
     en: "The payment did not complete. Please try again in a moment.",
   },
+  payAuthNeeded: {
+    ko: "Pi 결제 권한 승인이 필요합니다. 다시 눌러 Pi 로그인 창에서 허용해 주세요.",
+    en: "Pi payment permission is needed. Tap again and allow the Pi sign-in prompt.",
+  },
   payUnavailable: {
     ko: "Pi 결제 서버 설정이 아직 완료되지 않았습니다. 관리자에게 알려 주세요.",
     en: "Pi payment isn't configured on the server yet. Please tell the operator.",

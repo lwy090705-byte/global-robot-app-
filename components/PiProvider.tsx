@@ -63,9 +63,46 @@ const PiEnvContext = createContext<PiEnv>({
 const SDK_WAIT_MS = 8000;
 const AUTH_TIMEOUT_MS = 30000;
 
+/**
+ * develop.pinet.com에 등록된 Global Robot Hub는 Pi Testnet 앱이다.
+ * 메인넷 앱으로 옮길 때 Vercel 환경변수 NEXT_PUBLIC_PI_SANDBOX=false 만 바꾸면 된다.
+ */
+const PI_SANDBOX = process.env.NEXT_PUBLIC_PI_SANDBOX !== "false";
+
+/** 결제 서버 설정이 아직 없는 경우 — 사용자 잘못이 아니라 운영 설정 문제로 안내한다. */
+const UNAVAILABLE_ERRORS = new Set([
+  "pi_api_key_not_configured",
+  "entitlement_secret_not_configured",
+  "payment_unavailable",
+]);
+
 function isPiBrowser(): boolean {
   if (typeof navigator === "undefined") return false;
   return /PiBrowser/i.test(navigator.userAgent) || /Pi\s?Browser/i.test(navigator.userAgent);
+}
+
+/**
+ * 현재 sdk.minepi.com의 pi-sdk.js는 init의 sandbox 옵션 대신
+ * ① 부모 프레임이 sandbox.minepi.com인지 ② 주소의 sandbox=true 를 보고 테스트넷을 판별한다.
+ * 테스트넷 앱을 Pi Browser 주소창에서 바로 열어도 테스트넷으로 붙도록 주소에 표시를 남긴다.
+ */
+function ensureSandboxQuery() {
+  if (!PI_SANDBOX || typeof window === "undefined") return;
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("sandbox") === "true") return;
+    url.searchParams.set("sandbox", "true");
+    window.history.replaceState(window.history.state, "", url.toString());
+  } catch {
+    /* 주소를 바꾸지 못해도 init의 sandbox 옵션으로 한 번 더 시도한다 */
+  }
+}
+
+/** Pi SDK/Pi Browser가 준 오류 메시지를 짧게 잘라 화면에 남긴다(비밀값은 담기지 않는다). */
+function readErrorMessage(error: unknown): string {
+  const message =
+    error instanceof Error ? error.message : typeof error === "string" ? error : "";
+  return message.replace(/\s+/g, " ").trim().slice(0, 120);
 }
 
 /** layout에서 async로 불러오는 SDK가 준비될 때까지 기다린다. */
@@ -171,6 +208,10 @@ export function PiProvider({ children }: { children: ReactNode }) {
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const alive = useRef(true);
   const paying = useRef(false);
+  /** payments 스코프 인증으로 받은 accessToken. 있으면 결제 가능 상태다. */
+  const accessTokenRef = useRef<string | null>(null);
+  /** authenticate() 동시 호출 방지 — 인증 창이 두 번 뜨지 않게 한다. */
+  const authPromiseRef = useRef<Promise<boolean> | null>(null);
 
   useEffect(() => {
     alive.current = true;
@@ -210,34 +251,69 @@ export function PiProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const runAuth = useCallback(async () => {
-    if (!alive.current) return;
+  /**
+   * payments 스코프 인증을 보장한다. 결제(createPayment)는 이 인증 없이는 SDK가 거부한다.
+   * 인증 자체가 성공하면 accessToken만으로 결제를 진행하고,
+   * 화면용 username 검증(/api/pi/login)이 실패해도 결제를 막지 않는다.
+   */
+  const authenticate = useCallback(async (): Promise<boolean> => {
+    if (!alive.current) return false;
+    if (accessTokenRef.current) return true;
+    if (authPromiseRef.current) return authPromiseRef.current;
+
     const pi = window.Pi;
     if (!pi || typeof pi.authenticate !== "function") {
-      setAuthError("Pi SDK를 사용할 수 없습니다.");
-      return;
+      setAuthError("pi_sdk_unavailable");
+      return false;
     }
-    setSigningIn(true);
-    setAuthError(null);
-    try {
-      // payments 스코프는 Pi 결제(createPayment)에 필요하다.
-      const auth = await withTimeout(
-        pi.authenticate(["username", "payments"], (payment) => {
-          void handleIncompletePayment(payment);
-        }),
-        AUTH_TIMEOUT_MS,
-      );
-      // 브라우저가 준 user(uid/username)는 신뢰하지 않고 accessToken만 쓴다.
-      const accessToken = auth && typeof auth.accessToken === "string" ? auth.accessToken : "";
-      if (!accessToken) throw new Error("pi_no_access_token");
-      const verified = await exchangeAccessToken(accessToken);
-      if (alive.current) setUser(verified);
-    } catch {
-      if (alive.current) setAuthError("Pi 로그인에 실패했습니다. 다시 시도해 주세요.");
-    } finally {
-      if (alive.current) setSigningIn(false);
-    }
+
+    const run = (async (): Promise<boolean> => {
+      setSigningIn(true);
+      setAuthError(null);
+      try {
+        const auth = await withTimeout(
+          pi.authenticate!(["username", "payments"], (payment) => {
+            void handleIncompletePayment(payment);
+          }),
+          AUTH_TIMEOUT_MS,
+        );
+        // 브라우저가 준 user(uid/username)는 신뢰하지 않고 accessToken만 쓴다.
+        const accessToken = auth && typeof auth.accessToken === "string" ? auth.accessToken : "";
+        if (!accessToken) throw new Error("pi_no_access_token");
+        accessTokenRef.current = accessToken;
+
+        // 표시용 사용자 확인은 별도 단계 — 실패해도 이미 받은 payments 권한은 유지한다.
+        try {
+          const verified = await exchangeAccessToken(accessToken);
+          if (alive.current) {
+            setUser(verified);
+            setAuthError(null);
+          }
+        } catch {
+          if (alive.current) setAuthError("pi_login_unverified");
+        }
+        return true;
+      } catch (error) {
+        const message = readErrorMessage(error);
+        if (alive.current) {
+          setAuthError(
+            /cancel|denied|scope/i.test(message) ? "pi_auth_denied" : "pi_auth_failed",
+          );
+        }
+        return false;
+      } finally {
+        authPromiseRef.current = null;
+        if (alive.current) setSigningIn(false);
+      }
+    })();
+
+    authPromiseRef.current = run;
+    return run;
   }, [handleIncompletePayment]);
+
+  const runAuth = useCallback(() => {
+    void authenticate();
+  }, [authenticate]);
 
   /** 상품 금액·메모는 서버 카탈로그(lib/piProducts.ts)에서만 가져온다. */
   const payProduct = useCallback(
@@ -250,6 +326,12 @@ export function PiProvider({ children }: { children: ReactNode }) {
         return { status: "unavailable", reason: "pi_browser_only" };
       }
       if (paying.current) return { status: "failed", reason: "payment_in_progress" };
+
+      // 아직 payments 스코프 인증 전이면 결제 전에 먼저 인증한다(없으면 SDK가 즉시 거부한다).
+      if (!accessTokenRef.current && !(await authenticate())) {
+        setPaymentError("pi_auth_required");
+        return { status: "failed", reason: "pi_auth_required" };
+      }
 
       paying.current = true;
       setPayingProductId(product.id);
@@ -267,7 +349,9 @@ export function PiProvider({ children }: { children: ReactNode }) {
               setEntitlements((prev) => mergeEntitlements(prev, outcome.entitlements));
               setEntitlementsReady(true);
             }
-            if (outcome.status === "failed") setPaymentError(outcome.reason);
+            if (outcome.status === "failed" || outcome.status === "unavailable") {
+              setPaymentError(outcome.reason);
+            }
           }
           resolve(outcome);
         };
@@ -282,7 +366,22 @@ export function PiProvider({ children }: { children: ReactNode }) {
             {
               onReadyForServerApproval: (paymentId: string) => {
                 // 서버가 Pi에서 결제를 다시 조회해 검증하고 승인한다.
-                void postJson("/api/pi/payments/approve", { paymentId, productId: product.id });
+                // 승인이 실패하면 Pi Browser는 이유 없이 "The payment did not complete"만 보여 주므로
+                // 여기서 먼저 끊고 사유 코드를 화면에 남긴다.
+                void (async () => {
+                  const result = await postJson("/api/pi/payments/approve", {
+                    paymentId,
+                    productId: product.id,
+                  });
+                  if (result.ok) return;
+                  const error =
+                    result.data && typeof result.data.error === "string" ? result.data.error : "";
+                  if (UNAVAILABLE_ERRORS.has(error)) {
+                    finish({ status: "unavailable", reason: "payment_unavailable" });
+                    return;
+                  }
+                  finish({ status: "failed", reason: error || `approve_failed_${result.status}` });
+                })();
               },
               onReadyForServerCompletion: (paymentId: string, txid: string) => {
                 void (async () => {
@@ -294,7 +393,7 @@ export function PiProvider({ children }: { children: ReactNode }) {
                   }
                   const error =
                     result.data && typeof result.data.error === "string" ? result.data.error : "";
-                  if (error === "pi_api_key_not_configured" || error === "entitlement_secret_not_configured") {
+                  if (UNAVAILABLE_ERRORS.has(error)) {
                     finish({ status: "unavailable", reason: "payment_unavailable" });
                     return;
                   }
@@ -303,18 +402,15 @@ export function PiProvider({ children }: { children: ReactNode }) {
               },
               onCancel: () => finish({ status: "cancelled" }),
               onError: (error?: Error) =>
-                finish({ status: "failed", reason: error?.message || "payment_error" }),
+                finish({ status: "failed", reason: readErrorMessage(error) || "payment_error" }),
             },
           );
         } catch (error) {
-          finish({
-            status: "failed",
-            reason: error instanceof Error ? error.message : "payment_error",
-          });
+          finish({ status: "failed", reason: readErrorMessage(error) || "payment_error" });
         }
       });
     },
-    [status],
+    [status, authenticate],
   );
 
   const clearPaymentError = useCallback(() => setPaymentError(null), []);
@@ -332,7 +428,7 @@ export function PiProvider({ children }: { children: ReactNode }) {
       void waitForPi(SDK_WAIT_MS).then((pi) => {
         if (!pi || cancelled) return;
         try {
-          pi.init({ version: "2.0" });
+          pi.init({ version: "2.0", sandbox: PI_SANDBOX });
         } catch {
           /* 일반 브라우저에서는 실패해도 무시 */
         }
@@ -350,8 +446,10 @@ export function PiProvider({ children }: { children: ReactNode }) {
         return;
       }
       try {
-        // sandbox 옵션은 넘기지 않는다 — App Studio 환경을 SDK가 자동 감지한다.
-        pi.init({ version: "2.0" });
+        // 테스트넷 앱이므로 sandbox로 초기화한다. SDK가 부모 프레임·주소를 보고 다시 한 번 판별하므로
+        // 주소에도 sandbox=true를 남겨 둔다(메인넷 전환 시 env만 false).
+        ensureSandboxQuery();
+        pi.init({ version: "2.0", sandbox: PI_SANDBOX });
       } catch {
         setStatus("error");
         return;

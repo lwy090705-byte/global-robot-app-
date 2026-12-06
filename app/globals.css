@@ -2160,6 +2160,19 @@ table.cmp .rm {
   color: #ffb9b9;
 }
 
+.payMsg .payCode {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(120, 20, 20, 0.35);
+  border: 1px solid rgba(255, 140, 140, 0.32);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  color: #ffd6d6;
+  word-break: break-all;
+}
+
 /* 리포트 모달 */
 .reportSheet .sheetBody h2 {
   font-size: 20px;
