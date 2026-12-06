@@ -52,14 +52,14 @@ export default function NewsView({ lang }: Props) {
   return (
     <div className="newsWrap">
       <section className="panel newsHead">
-        <div>
+        <div className="newsHeadTop">
           <h2>{copy.newsTitle}</h2>
-          <p className="lead">{copy.newsLead}</p>
+          <span className="newsHeadMeta">
+            <span className="newsPulse" aria-hidden="true" />
+            {copy.newsAuto}
+          </span>
         </div>
-        <div className="newsHeadMeta">
-          <span className="newsPulse" aria-hidden="true" />
-          {copy.newsAuto}
-        </div>
+        <p className="lead">{copy.newsLead}</p>
       </section>
 
       {/* ── 금주의 주목 소식 (정적 큐레이션) ── */}
