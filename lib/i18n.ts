@@ -313,7 +313,7 @@ export const T: Record<Locale, Dict> = {
       "입력값으로만 계산한 가정입니다. 세금·감가상각·보험·교육비는 넣지 않았으니 실제 견적과 함께 보세요.",
     affTitle: "가격 확인 · 구매",
     affCoupang: "쿠팡에서 검색·가격 보기",
-    affAmazon: "Amazon에서 검색·가격 보기",
+    affAmazon: "Amazon 검색·가격 보기",
     affNote:
       "제휴 링크입니다. 이 링크로 사면 앱이 수수료를 받을 수 있고, 사는 가격은 달라지지 않습니다. 새 창에서 판매처 검색 결과가 열립니다.",
     affNotePlain:
