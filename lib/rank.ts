@@ -100,10 +100,12 @@ export function previousDateKey(key: string): string {
 
 export function rankFor(points: number): Rank {
   const safe = Math.max(0, Math.floor(points));
+  // RANKS는 필요 포인트가 적은 순서이므로, 조건을 만족하는 마지막 등급이 가장 높은 등급이다.
+  let current = RANKS[0];
   for (const rank of RANKS) {
-    if (safe >= rank.need) return rank;
+    if (safe >= rank.need) current = rank;
   }
-  return RANKS[0];
+  return current;
 }
 
 export type RankProgress = {
