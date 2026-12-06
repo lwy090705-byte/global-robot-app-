@@ -122,7 +122,7 @@ export default function IntroSplash({ lang }: { lang: Locale }) {
               alt=""
               width={1024}
               height={1024}
-              loading={i < 5 ? "eager" : "lazy"}
+              loading="eager"
               fetchPriority={i < 5 ? "high" : "low"}
               decoding="async"
             />
