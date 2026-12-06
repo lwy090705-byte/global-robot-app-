@@ -17,7 +17,7 @@ const vi: Dict = {
   trend: "Xu hướng",
   fav: "Đã lưu",
   favTab: "Đã lưu",
-  savedTab: "So sánh · Đã lưu",
+  savedTab: "Đã lưu",
   segCompare: "Danh sách so sánh",
   segSaved: "Đã lưu",
   savedTitle: "So sánh và đã lưu",

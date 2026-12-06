@@ -17,7 +17,7 @@ const pt: Dict = {
   trend: "Tendências",
   fav: "Favoritos",
   favTab: "Favoritos",
-  savedTab: "Comparar · Favoritos",
+  savedTab: "Comparar",
   segCompare: "Comparador",
   segSaved: "Favoritos",
   savedTitle: "Comparar e favoritos",

@@ -17,7 +17,7 @@ const id: Dict = {
   trend: "Tren",
   fav: "Disimpan",
   favTab: "Disimpan",
-  savedTab: "Bandingkan · Disimpan",
+  savedTab: "Disimpan",
   segCompare: "Daftar banding",
   segSaved: "Disimpan",
   savedTitle: "Bandingkan & disimpan",

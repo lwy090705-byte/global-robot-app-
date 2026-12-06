@@ -2396,7 +2396,10 @@ table.cmp .rm {
 }
 
 .dockTab .lbl {
+  max-width: 100%;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (max-width: 460px) {
@@ -3412,9 +3415,10 @@ table.cmp .rm {
   top: calc(100% + 7px);
   right: 0;
   z-index: 40;
-  width: 196px;
-  max-height: 306px;
-  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 296px;
   padding: 5px;
   border-radius: 14px;
   background: rgba(4, 18, 38, 0.94);
@@ -3490,6 +3494,6 @@ table.cmp .rm {
   }
 
   .lang .langMenu {
-    width: 184px;
+    width: 262px;
   }
 }

@@ -17,7 +17,7 @@ const ja: Dict = {
   trend: "トレンド",
   fav: "お気に入り",
   favTab: "お気に入り",
-  savedTab: "比較・お気に入り",
+  savedTab: "比較・保存",
   segCompare: "比較リスト",
   segSaved: "お気に入り",
   savedTitle: "比較・お気に入り",

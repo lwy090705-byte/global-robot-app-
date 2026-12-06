@@ -17,7 +17,7 @@ const hi: Dict = {
   trend: "ट्रेंड",
   fav: "सहेजे गए",
   favTab: "सहेजे गए",
-  savedTab: "तुलना · सहेजे गए",
+  savedTab: "सहेजे गए",
   segCompare: "तुलना सूची",
   segSaved: "सहेजे गए",
   savedTitle: "तुलना और सहेजे गए",
