@@ -102,12 +102,21 @@ body::before {
   display: flex;
   align-items: flex-end;
   isolation: isolate;
+  z-index: 5;
+}
+
+/* 언어 메뉴가 히어로 아래 검색창 위로 펼쳐지도록, 메뉴가 열린 동안만 히어로의 잘림을 푼다.
+   히어로 이미지는 .heroMedia 가 같은 둥근 모서리로 계속 잘라 준다. */
+.hero:has(.langMenu) {
+  overflow: visible;
 }
 
 .heroMedia {
   position: absolute;
   inset: 0;
   z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
 }
 
 .heroMedia img {
