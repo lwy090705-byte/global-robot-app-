@@ -66,6 +66,10 @@ const AUTH_TIMEOUT_MS = 30000;
 /**
  * develop.pinet.com에 등록된 Global Robot Hub는 Pi Testnet 앱이다.
  * 메인넷 앱으로 옮길 때 Vercel 환경변수 NEXT_PUBLIC_PI_SANDBOX=false 만 바꾸면 된다.
+ *
+ * 참고: 현재 sdk.minepi.com의 pi-sdk.js는 init의 sandbox 값을 읽지 않고,
+ * ① 부모 프레임이 sandbox.minepi.com인지 ② 주소의 sandbox=true 로 테스트넷을 판별한다.
+ * 그래서 Pi Browser가 이 앱을 테스트넷 앱으로 열었는지가 중요하고, 그래도 sandbox 의도를 남겨 둔다.
  */
 const PI_SANDBOX = process.env.NEXT_PUBLIC_PI_SANDBOX !== "false";
 
@@ -79,23 +83,6 @@ const UNAVAILABLE_ERRORS = new Set([
 function isPiBrowser(): boolean {
   if (typeof navigator === "undefined") return false;
   return /PiBrowser/i.test(navigator.userAgent) || /Pi\s?Browser/i.test(navigator.userAgent);
-}
-
-/**
- * 현재 sdk.minepi.com의 pi-sdk.js는 init의 sandbox 옵션 대신
- * ① 부모 프레임이 sandbox.minepi.com인지 ② 주소의 sandbox=true 를 보고 테스트넷을 판별한다.
- * 테스트넷 앱을 Pi Browser 주소창에서 바로 열어도 테스트넷으로 붙도록 주소에 표시를 남긴다.
- */
-function ensureSandboxQuery() {
-  if (!PI_SANDBOX || typeof window === "undefined") return;
-  try {
-    const url = new URL(window.location.href);
-    if (url.searchParams.get("sandbox") === "true") return;
-    url.searchParams.set("sandbox", "true");
-    window.history.replaceState(window.history.state, "", url.toString());
-  } catch {
-    /* 주소를 바꾸지 못해도 init의 sandbox 옵션으로 한 번 더 시도한다 */
-  }
 }
 
 /** Pi SDK/Pi Browser가 준 오류 메시지를 짧게 잘라 화면에 남긴다(비밀값은 담기지 않는다). */
@@ -446,9 +433,7 @@ export function PiProvider({ children }: { children: ReactNode }) {
         return;
       }
       try {
-        // 테스트넷 앱이므로 sandbox로 초기화한다. SDK가 부모 프레임·주소를 보고 다시 한 번 판별하므로
-        // 주소에도 sandbox=true를 남겨 둔다(메인넷 전환 시 env만 false).
-        ensureSandboxQuery();
+        // 테스트넷 앱이므로 sandbox로 초기화한다(현재 SDK는 부모 프레임을 보고 한 번 더 판별한다).
         pi.init({ version: "2.0", sandbox: PI_SANDBOX });
       } catch {
         setStatus("error");
