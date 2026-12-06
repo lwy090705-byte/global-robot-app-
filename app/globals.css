@@ -4988,7 +4988,6 @@ table.cmp .rm {
   overscroll-behavior: contain;
   touch-action: none;
   isolation: isolate;
-  animation: introIn 220ms ease-out both;
 }
 
 .introSplash.out {
@@ -5002,6 +5001,7 @@ table.cmp .rm {
   overflow: hidden;
   background: radial-gradient(120% 90% at 50% 45%, #06182f 0%, #01050e 78%);
   transition: opacity 380ms ease, filter 380ms ease;
+  animation: introIn 240ms ease-out;
 }
 
 /* 로고 구간에서는 사진이 뒤로 물러나 다크 사파이어 글로우만 남는다. */
@@ -5149,6 +5149,12 @@ table.cmp .rm {
   transform: translateY(0) scale(1);
 }
 
+/* 페이드아웃: 로고가 먼저 어두워지고, 어두운 막이 마지막에 걷혀 홈이 드러난다. */
+.introSplash.out .introLockup {
+  opacity: 0;
+  transition: opacity 200ms ease-in;
+}
+
 .introMark {
   display: block;
   width: 46px;
@@ -5260,10 +5266,11 @@ table.cmp .rm {
 }
 
 @keyframes introOut {
-  from {
+  0%,
+  42% {
     opacity: 1;
   }
-  to {
+  100% {
     opacity: 0;
   }
 }
