@@ -4947,3 +4947,27 @@ table.cmp .rm {
     font-size: 17px;
   }
 }
+
+/* 넓은 화면에서는 등급 스트립을 한 줄 바로 — 등급 블록은 왼쪽, 버튼은 오른쪽 */
+@media (min-width: 900px) {
+  .mrkStrip {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .mrkStripTop {
+    flex: 1 1 auto;
+    max-width: 560px;
+  }
+
+  .mrkActs {
+    flex: 0 0 auto;
+    grid-template-columns: repeat(4, max-content);
+    margin-top: 0;
+  }
+
+  .mrkAct {
+    padding: 9px 15px;
+  }
+}

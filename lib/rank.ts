@@ -117,7 +117,8 @@ export type RankProgress = {
 
 export function rankProgress(points: number): RankProgress {
   const rank = rankFor(points);
-  const next = RANKS[RANKS.indexOf(rank) - 1] ?? null;
+  // RANKS는 입문(lv6) → 최고(lv1) 순서이므로 다음 등급은 바로 뒤 원소다.
+  const next = RANKS[RANKS.indexOf(rank) + 1] ?? null;
   if (!next) return { rank, next: null, pct: 100, remain: 0 };
   const span = next.need - rank.need;
   const pct = span > 0 ? Math.min(100, Math.max(0, ((points - rank.need) / span) * 100)) : 100;
