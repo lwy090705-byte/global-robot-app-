@@ -376,7 +376,7 @@ const ROWS: Record<string, Row12> = {
   bResultLead: ["고른 파츠로 계산한 종합 스펙입니다.", "Combined specs from your chosen parts.", "選んだパーツで計算した総合スペックです。", "由所选部件计算出的综合规格。", "Especificaciones combinadas de tus piezas.", "Specs combinées de vos pièces.", "Gesamtwerte aus deinen Teilen.", "Especificações combinadas das peças.", "चुने पार्ट्स से बना कुल स्पेक।", "Thông số tổng hợp từ linh kiện đã chọn.", "สเปกรวมจากการคำนวณชิ้นส่วนที่เลือก", "Spesifikasi gabungan dari komponen pilihanmu."],
   bSummaryTpl: [
     "{purpose}용 {mobility} 베이스 · {arm} · {finish} 마감 — 출력 {power}kW · 가반 {payload}kg · {runtime}h",
-    "{purpose} build on a {mobility} base · {arm} · {finish} finish — {power} kW · {payload} kg · {runtime} h",
+    "{purpose} · {mobility} base · {arm} · {finish} finish — {power} kW · {payload} kg · {runtime} h",
     "{purpose}向け{mobility}ベース・{arm}・{finish}仕上げ — 出力{power}kW・可搬{payload}kg・{runtime}h",
     "{purpose}{mobility}底盘 · {arm} · {finish}外壳 — 功率 {power}kW · 负载 {payload}kg · 续航 {runtime}h",
     "Base {mobility} para {purpose} · {arm} · acabado {finish} — {power} kW · {payload} kg · {runtime} h",

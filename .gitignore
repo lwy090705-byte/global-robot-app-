@@ -35,4 +35,4 @@ next-env.d.ts
 /.next-stale*/
 
 # local build output for verification (GR_DIST)
-/.nextbuild/
+/.nextbuild*/
