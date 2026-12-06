@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 
@@ -46,18 +46,20 @@ function comma(value: number): string {
   return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
-function formatMoney(value: number, cur: Currency): string {
+function formatMoney(value: number, cur: Currency, lang: Locale): string {
   if (cur === "usd") return `$${comma(Math.abs(value))}`;
   const abs = Math.abs(value);
+  // 한국어가 아니면 원화도 기호와 자릿수만으로 보여 준다(억·만원 표기는 한국어 전용).
+  if (lang !== "ko") return `₩${comma(abs)}`;
   const eok = Math.floor(abs / 100000000);
   const man = Math.round((abs % 100000000) / 10000);
   if (eok > 0) return man > 0 ? `${eok}억 ${comma(man)}만원` : `${eok}억원`;
   return `${comma(man)}만원`;
 }
 
-function formatSigned(value: number, cur: Currency): string {
+function formatSigned(value: number, cur: Currency, lang: Locale): string {
   const sign = value < 0 ? "−" : "";
-  return `${sign}${formatMoney(value, cur)}`;
+  return `${sign}${formatMoney(value, cur, lang)}`;
 }
 
 type Props = {
@@ -66,7 +68,13 @@ type Props = {
 
 export default function RoiCalculator({ lang }: Props) {
   const copy = t(lang);
-  const [cur, setCur] = useState<Currency>("krw");
+  const [cur, setCur] = useState<Currency>(() => (lang === "ko" ? "krw" : "usd"));
+
+  // 언어를 바꾸면 그 언어권에서 익숙한 통화로 다시 맞춘다.
+  useEffect(() => {
+    setCur(lang === "ko" ? "krw" : "usd");
+  }, [lang]);
+
   const [values, setValues] = useState<Record<Currency, Values>>(() => ({
     krw: { ...DEFAULTS.krw },
     usd: { ...DEFAULTS.usd },
@@ -123,7 +131,7 @@ export default function RoiCalculator({ lang }: Props) {
           <div className="roiField" key={field.key}>
             <div className="roiRow">
               <label htmlFor={id}>{field.label}</label>
-              <b>{formatMoney(v[field.key], cur)}</b>
+              <b>{formatMoney(v[field.key], cur, lang)}</b>
             </div>
             <input
               id={id}
@@ -133,7 +141,7 @@ export default function RoiCalculator({ lang }: Props) {
               step={step}
               value={v[field.key]}
               onChange={(e) => setValue(field.key, Number(e.target.value))}
-              aria-valuetext={formatMoney(v[field.key], cur)}
+              aria-valuetext={formatMoney(v[field.key], cur, lang)}
             />
             {field.key === "cost" ? (
               <div className="roiPresets">
@@ -145,7 +153,7 @@ export default function RoiCalculator({ lang }: Props) {
                     onClick={() => setValue("cost", preset)}
                     aria-pressed={v.cost === preset}
                   >
-                    {formatMoney(preset, cur)}
+                    {formatMoney(preset, cur, lang)}
                   </button>
                 ))}
               </div>
@@ -156,7 +164,7 @@ export default function RoiCalculator({ lang }: Props) {
 
       <div className="roiMonthly">
         <span>{copy.roiMonthlyNet}</span>
-        <b>{formatSigned(net, cur)}</b>
+        <b>{formatSigned(net, cur, lang)}</b>
       </div>
 
       <div className="roiResults">
@@ -171,11 +179,11 @@ export default function RoiCalculator({ lang }: Props) {
         </div>
         <div className="roiStat">
           <span>{copy.roiAnnual}</span>
-          <b>{formatSigned(annual, cur)}</b>
+          <b>{formatSigned(annual, cur, lang)}</b>
         </div>
         <div className="roiStat">
           <span>{copy.roiThree}</span>
-          <b>{formatSigned(threeYear, cur)}</b>
+          <b>{formatSigned(threeYear, cur, lang)}</b>
         </div>
       </div>
 

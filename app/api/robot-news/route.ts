@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 import fallbackFile from "@/data/robot-news.json";
 import type { NewsItem, NewsResponse } from "@/lib/news";
+import { isLocale, type Locale } from "@/lib/types";
 
 /*
- * 실시간 글로벌 로봇 뉴스
- *  - 공식 로봇 전문 매체 RSS 2곳을 서버에서 받아 XML을 직접 파싱한다(외부 API 키·비용 없음).
- *  - 두 곳이 비면 Google News 로봇 검색 RSS를 폴백으로 붙인다.
+ * 실시간 글로벌 로봇 뉴스 (12개국어)
+ *  - lang 파라미터로 언어별 피드를 고른다.
+ *  - en: The Robot Report + IEEE Spectrum. 부족하면 Google News 영어 검색을 붙인다.
+ *  - 그 외 11개 언어: 해당 언어권 Google News 로봇 검색 RSS를 먼저 받고,
+ *    기사가 적을 때만 영문 피드를 보충한다(영문 기사에는 화면에서 '번역 보기' 링크).
  *  - 어떤 피드가 죽어도 정적 백업(data/robot-news.json)으로 응답하며 500을 내지 않는다.
  */
 
@@ -14,20 +17,59 @@ export const dynamic = "force-dynamic";
 const TIMEOUT_MS = 6000;
 const MEM_TTL_MS = 55 * 60 * 1000; // 1시간 캐시 (성공·백업 공통)
 const MAX_ITEMS = 18;
-/** 1차 피드 합계가 이보다 적으면 Google News를 붙인다 */
+/** 로컬 피드가 이보다 적으면 영문 피드로 보충한다 */
+const LOCAL_MIN = 8;
+/** 영어 1차 피드 합계가 이보다 적으면 Google News 영어를 붙인다 */
 const GOOGLE_TRIGGER = 10;
 
-type Feed = { name: string; url: string };
+type Feed = { name: string; url: string; lang: string };
 
 const PRIMARY_FEEDS: Feed[] = [
-  { name: "The Robot Report", url: "https://www.therobotreport.com/feed/" },
-  { name: "IEEE Spectrum", url: "https://spectrum.ieee.org/feeds/topic/robotics.rss" },
+  { name: "The Robot Report", url: "https://www.therobotreport.com/feed/", lang: "en" },
+  {
+    name: "IEEE Spectrum",
+    url: "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+    lang: "en",
+  },
 ];
 
-const GOOGLE_FEED: Feed = {
+const GOOGLE_EN: Feed = {
   name: "Google News",
   url: "https://news.google.com/rss/search?q=robotics+OR+%22humanoid+robot%22&hl=en-US&gl=US&ceid=US:en",
+  lang: "en",
 };
+
+type GoogleLang = {
+  hl: string;
+  gl: string;
+  ceid: string;
+  q: string;
+};
+
+/** 언어별 Google News 검색 설정 — 그 나라 말로 된 로봇 기사를 모은다. */
+const GOOGLE_LANGS: Record<Exclude<Locale, "en">, GoogleLang> = {
+  ko: { hl: "ko", gl: "KR", ceid: "KR:ko", q: "로봇 OR 휴머노이드 로봇" },
+  ja: { hl: "ja", gl: "JP", ceid: "JP:ja", q: "ロボット OR ヒューマノイド" },
+  zh: { hl: "zh-CN", gl: "CN", ceid: "CN:zh-Hans", q: "机器人 OR 人形机器人" },
+  es: { hl: "es", gl: "ES", ceid: "ES:es", q: "robots OR robot humanoide" },
+  fr: { hl: "fr", gl: "FR", ceid: "FR:fr", q: "robotique OR robot humanoïde" },
+  de: { hl: "de", gl: "DE", ceid: "DE:de", q: "Robotik OR humanoider Roboter" },
+  pt: { hl: "pt-BR", gl: "BR", ceid: "BR:pt-419", q: "robótica OR robô humanoide" },
+  hi: { hl: "hi", gl: "IN", ceid: "IN:hi", q: "रोबोट OR ह्यूमनॉइड रोबोट" },
+  vi: { hl: "vi", gl: "VN", ceid: "VN:vi", q: "robot OR robot hình người" },
+  th: { hl: "th", gl: "TH", ceid: "TH:th", q: "หุ่นยนต์ OR หุ่นยนต์ฮิวแมนนอยด์" },
+  id: { hl: "id", gl: "ID", ceid: "ID:id", q: "robot OR robot humanoid" },
+};
+
+function localFeed(lang: Exclude<Locale, "en">): Feed {
+  const cfg = GOOGLE_LANGS[lang];
+  const query = encodeURIComponent(cfg.q);
+  return {
+    name: "Google News",
+    url: `https://news.google.com/rss/search?q=${query}&hl=${cfg.hl}&gl=${cfg.gl}&ceid=${encodeURIComponent(cfg.ceid)}`,
+    lang,
+  };
+}
 
 const NAMED_ENTITIES: Record<string, string> = {
   amp: "&",
@@ -50,6 +92,8 @@ const NAMED_ENTITIES: Record<string, string> = {
   trade: "™",
   deg: "°",
   times: "×",
+  laquo: "«",
+  raquo: "»",
 };
 
 function decodeEntities(input: string): string {
@@ -73,6 +117,7 @@ const BOILERPLATE = [
   /\s*Continue reading.{0,120}$/i,
   /\s*Read more.{0,80}$/i,
   /\s*\[\s*…\s*\]\s*$/,
+  /\s*- Google News\s*$/i,
 ];
 
 /** RSS의 HTML 조각 → 화면에 그대로 쓸 수 있는 한 줄 텍스트 */
@@ -88,7 +133,7 @@ function plain(raw: string | null | undefined): string {
   return s;
 }
 
-/** 160자 내외로 자르되 단어 중간은 끊지 않는다 */
+/** 160자 내외로 자르되 단어 중간은 끊지 않는다. 언어마다 글자 폭이 달라 넉넉히 잡는다. */
 function summarize(input: string): string {
   const s = input.trim();
   if (s.length <= 170) return s;
@@ -139,7 +184,7 @@ function sourceFromBlock(block: string, feedName: string): string {
 }
 
 /** RSS 2.0 <item> / Atom <entry> 혼용 파서 */
-function parseFeed(xml: string, feedName: string): NewsItem[] {
+function parseFeed(xml: string, feed: Feed): NewsItem[] {
   const isAtom = /<entry[\s>]/i.test(xml) && !/<item[\s>]/i.test(xml);
   const blockRe = isAtom
     ? /<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi
@@ -161,7 +206,7 @@ function parseFeed(xml: string, feedName: string): NewsItem[] {
     const publishedAt = isoDate(pickTag(block, ["pubDate", "published", "updated", "dc:date", "date"]));
     if (!title || !url || !publishedAt) continue;
 
-    const source = sourceFromBlock(block, feedName);
+    const source = sourceFromBlock(block, feed.name);
     const sourceSuffix = new RegExp(`\\s+[-–|]\\s+${source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
     const cleanTitle = title.replace(sourceSuffix, "").trim();
 
@@ -177,6 +222,7 @@ function parseFeed(xml: string, feedName: string): NewsItem[] {
       source,
       publishedAt,
       url,
+      feedLang: feed.lang,
     });
   }
   return items;
@@ -195,19 +241,19 @@ async function loadFeed(feed: Feed): Promise<{ items: NewsItem[]; ok: boolean }>
     });
     if (!res.ok) return { items: [], ok: false };
     const xml = await res.text();
-    const items = parseFeed(xml, feed.name);
+    const items = parseFeed(xml, feed);
     return { items, ok: items.length > 0 };
   } catch {
     return { items: [], ok: false };
   }
 }
 
-/** 제목 기준 중복 제거 + 최신순 */
+/** 제목 기준 중복 제거 + 최신순. 언어별 글자를 살려 비교한다. */
 function mergeItems(items: NewsItem[]): NewsItem[] {
   const seen = new Set<string>();
   const out: NewsItem[] = [];
   for (const item of items) {
-    const key = item.title.toLowerCase().replace(/[^a-z0-9가-힣]+/g, "");
+    const key = item.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
     if (!key || seen.has(key)) continue;
     seen.add(key);
     out.push(item);
@@ -223,42 +269,56 @@ const FALLBACK_ITEMS: NewsItem[] = fallbackFile.fallback
     source: item.source,
     publishedAt: item.publishedAt,
     url: item.url,
+    feedLang: "en",
   }))
   .filter((item) => safeUrl(item.url) != null);
 
-function backupResponse(failedSources?: string[]) {
+function backupResponse(lang: Locale, failedSources?: string[]) {
   return {
     ok: true as const,
     live: false,
     updatedAt: fallbackFile.updated,
     count: FALLBACK_ITEMS.length,
     items: FALLBACK_ITEMS.slice(0, MAX_ITEMS),
+    lang,
     ...(failedSources && failedSources.length ? { failedSources } : {}),
   };
 }
 
-let cached: { at: number; payload: NewsResponse } | null = null;
+const cache = new Map<string, { at: number; payload: NewsResponse }>();
 
-async function build(): Promise<NewsResponse> {
+async function build(lang: Locale): Promise<NewsResponse> {
   const failedSources: string[] = [];
-  const primary = await Promise.all(
-    PRIMARY_FEEDS.map(async (feed) => {
-      const result = await loadFeed(feed);
-      if (!result.ok) failedSources.push(feed.name);
-      return result.items;
-    }),
-  );
+  const load = async (feed: Feed) => {
+    const result = await loadFeed(feed);
+    if (!result.ok) failedSources.push(feed.name);
+    return result.items;
+  };
 
-  let items = mergeItems(primary.flat());
+  let items: NewsItem[] = [];
 
-  if (items.length < GOOGLE_TRIGGER) {
-    const google = await loadFeed(GOOGLE_FEED);
-    if (google.ok) items = mergeItems([...items, ...google.items]);
+  if (lang === "en") {
+    const primary = await Promise.all(PRIMARY_FEEDS.map(load));
+    items = mergeItems(primary.flat());
+    if (items.length < GOOGLE_TRIGGER) {
+      const google = await load(GOOGLE_EN);
+      items = mergeItems([...items, ...google]);
+    }
+  } else {
+    // 1) 그 나라 언어 뉴스 먼저
+    const local = await load(localFeed(lang));
+    items = mergeItems(local);
+
+    // 2) 기사가 부족할 때만 영문 피드로 보충
+    if (items.length < LOCAL_MIN) {
+      const english = await Promise.all([...PRIMARY_FEEDS, GOOGLE_EN].map(load));
+      items = mergeItems([...items, ...english.flat()]);
+    }
   }
 
   items = items.slice(0, MAX_ITEMS);
 
-  if (items.length === 0) return backupResponse(failedSources);
+  if (items.length === 0) return backupResponse(lang, failedSources);
 
   return {
     ok: true,
@@ -266,37 +326,44 @@ async function build(): Promise<NewsResponse> {
     updatedAt: new Date().toISOString(),
     count: items.length,
     items,
+    lang,
     ...(failedSources.length ? { failedSources } : {}),
   };
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const params = new URL(request.url).searchParams;
+  const requested = params.get("lang");
+  const lang: Locale = isLocale(requested) ? requested : "ko";
+  const refresh = params.has("refresh");
+
   const now = Date.now();
-  if (cached && now - cached.at < MEM_TTL_MS) {
-    return respond(cached.payload);
+  const hit = cache.get(lang);
+  if (!refresh && hit && now - hit.at < MEM_TTL_MS) {
+    return respond(hit.payload);
   }
 
   let payload: NewsResponse;
   try {
-    payload = await build();
+    payload = await build(lang);
   } catch {
-    payload = backupResponse();
+    payload = backupResponse(lang);
   }
 
-  cached = { at: now, payload };
+  cache.set(lang, { at: now, payload });
   return respond(payload);
 }
 
 function respond(payload: NewsResponse) {
   // Vercel CDN은 s-maxage 대신 CDN-Cache-Control을 따른다. 둘 다 보내 1시간 캐시를 보장한다.
-  const cache = payload.live
+  const cacheControl = payload.live
     ? "public, s-maxage=3600, stale-while-revalidate=900"
     : "public, s-maxage=120, stale-while-revalidate=60";
   return NextResponse.json(payload, {
     headers: {
-      "Cache-Control": cache,
-      "CDN-Cache-Control": cache,
-      "Vercel-CDN-Cache-Control": cache,
+      "Cache-Control": cacheControl,
+      "CDN-Cache-Control": cacheControl,
+      "Vercel-CDN-Cache-Control": cacheControl,
     },
   });
 }

@@ -138,7 +138,7 @@ export default function DetailSheet({
 
             <p>{tx(robot.price.note, lang)}</p>
             <div className="src">
-              <span className="srcTag">{copy.source}</span> · {robot.price.source}
+              <span className="srcTag">{copy.source}</span> · {tx(robot.price.source, lang)}
             </div>
           </div>
 

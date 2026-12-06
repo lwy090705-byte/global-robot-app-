@@ -22,20 +22,11 @@ import {
   SearchIcon,
   TrendIcon,
 } from "./icons";
-import { CATS, t } from "@/lib/i18n";
-import {
-  BUDGETS,
-  DATA_UPDATED,
-  ROBOTS,
-  UPCOMING,
-  countByBudget,
-  isUpcoming,
-  pricePass,
-  searchHaystack,
-} from "@/lib/robots";
+import { CATS, t, tx } from "@/lib/i18n";
+import { BUDGETS, DATA_UPDATED, ROBOTS, UPCOMING, countByBudget, isUpcoming, pricePass, searchHaystack } from "@/lib/robots";
 import { PI_PRICE_INITIAL, fetchPiPrice, type PiPriceState } from "@/lib/piPrice";
 import type { BudgetId } from "@/lib/robots";
-import type { CategoryId, Locale } from "@/lib/types";
+import { LOCALE_CODES, LOCALE_NAMES, LOCALES, isLocale, type CategoryId, type Locale } from "@/lib/types";
 
 type View = "home" | "saved" | "news" | "trend" | "support";
 
@@ -67,6 +58,8 @@ function AppShell() {
   const premium = pi.entitlements.premium;
   const cmpLimit = premium ? CMP_PREMIUM_LIMIT : CMP_FREE_LIMIT;
   const [lang, setLang] = useState<Locale>("ko");
+  const [langOpen, setLangOpen] = useState(false);
+  const langBox = useRef<HTMLDivElement | null>(null);
   const [view, setView] = useState<View>("home");
   const [savedSeg, setSavedSeg] = useState<SavedSeg>("compare");
   const [query, setQuery] = useState("");
@@ -86,7 +79,12 @@ function AppShell() {
   /* ── 저장된 설정·찜·비교 복원 ── */
   useEffect(() => {
     const storedLang = localStorage.getItem(LANG_KEY);
-    if (storedLang === "en" || storedLang === "ko") setLang(storedLang);
+    if (isLocale(storedLang)) setLang(storedLang);
+    else {
+      // 저장된 선택이 없으면 브라우저 언어가 12개국어 안에 있으면 그 언어로 시작한다.
+      const browser = (navigator.languages?.[0] || navigator.language || "").slice(0, 2).toLowerCase();
+      if (isLocale(browser)) setLang(browser);
+    }
     setFavs(readList(FAV_KEY));
     setCompare(readList(CMP_KEY).slice(0, CMP_PREMIUM_LIMIT));
     const storedView = sessionStorage.getItem(VIEW_KEY);
@@ -115,6 +113,23 @@ function AppShell() {
     localStorage.setItem(LANG_KEY, lang);
     document.documentElement.lang = lang;
   }, [lang, ready]);
+
+  /* 언어 선택기 바깥을 누르거나 Esc를 누르면 닫는다. */
+  useEffect(() => {
+    if (!langOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (langBox.current && !langBox.current.contains(e.target as Node)) setLangOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [langOpen]);
 
   useEffect(() => {
     if (!ready) return;
@@ -165,7 +180,7 @@ function AppShell() {
       setFavs((prev) => {
         const has = prev.includes(id);
         if (!has && !premium && prev.length >= FREE_FAV_LIMIT) {
-          showToast(PI_COPY.favLimit[lang]);
+          showToast(tx(PI_COPY.favLimit, lang));
           return prev;
         }
         showToast(has ? copy.favRemoved : copy.favAdded);
@@ -183,7 +198,7 @@ function AppShell() {
           return prev.filter((x) => x !== id);
         }
         if (prev.length >= cmpLimit) {
-          showToast(premium ? PI_COPY.cmpLimitPremium[lang] : copy.cmpLimit);
+          showToast(premium ? tx(PI_COPY.cmpLimitPremium, lang) : copy.cmpLimit);
           return prev;
         }
         showToast(copy.cmpAdded);
@@ -253,18 +268,43 @@ function AppShell() {
           </div>
 
           <div className="heroInner">
-            <div className="lang" role="group" aria-label="Language">
-              {(["ko", "en"] as Locale[]).map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  className={lang === code ? "on" : ""}
-                  onClick={() => setLang(code)}
-                  aria-pressed={lang === code}
-                >
-                  {code.toUpperCase()}
-                </button>
-              ))}
+            <div className="lang" role="group" aria-label={copy.langLabel} ref={langBox}>
+              <button
+                type="button"
+                className="langCurrent"
+                aria-haspopup="listbox"
+                aria-expanded={langOpen}
+                onClick={() => setLangOpen((v) => !v)}
+              >
+                <span className="globe" aria-hidden="true">
+                  🌐
+                </span>
+                <span className="langName">{LOCALE_NAMES[lang]}</span>
+                <span className={`caret ${langOpen ? "up" : ""}`} aria-hidden="true">
+                  ▾
+                </span>
+              </button>
+              {langOpen ? (
+                <div className="langMenu" role="listbox" aria-label={copy.langLabel}>
+                  {LOCALES.map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      role="option"
+                      aria-selected={lang === code}
+                      className={lang === code ? "on" : ""}
+                      onClick={() => {
+                        setLang(code);
+                        setLangOpen(false);
+                      }}
+                    >
+                      <b>{LOCALE_CODES[code]}</b>
+                      <span>{LOCALE_NAMES[code]}</span>
+                      <i aria-hidden="true">{lang === code ? "✓" : ""}</i>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </div>
 
             <div className="heroCopy">
@@ -396,18 +436,10 @@ function AppShell() {
           <div className="metaRow">
             <div className="result" aria-live="polite">
             {view === "home" ? (
-              lang === "ko" ? (
-                <>
-                  <b>{filtered.length}</b>종 표시 · 검색 <b>{ROBOTS.length}</b>종
-                </>
-              ) : (
-                <>
-                  Showing <b>{filtered.length}</b> of <b>{ROBOTS.length}</b>
-                </>
-              )
-            ) : view === "fav" ? (
               <>
-                {copy.favOn} · {saved.length}
+                {copy.showing
+                  .replace("{shown}", String(filtered.length))
+                  .replace("{total}", String(ROBOTS.length))}
               </>
             ) : null}
             </div>

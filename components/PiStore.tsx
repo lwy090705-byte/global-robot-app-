@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { tx } from "@/lib/i18n";
+import { t, tx } from "@/lib/i18n";
 import { PI_COPY } from "@/lib/piI18n";
 import { PI_PRODUCTS, canReadReport, type ProductId } from "@/lib/piProducts";
 import type { Locale } from "@/lib/types";
@@ -92,7 +92,7 @@ export default function PiStore({ lang }: { lang: Locale }) {
         <h3>{tx(copy.storeTitle, lang)}</h3>
         <p>{tx(copy.storeLead, lang)}</p>
         <div className="storeBadges">
-          {owned.supporter ? <span className="ownedTag">💠 {lang === "ko" ? "후원자" : "Supporter"}</span> : null}
+          {owned.supporter ? <span className="ownedTag">💠 {t(lang).supporterBadge}</span> : null}
           {owned.premium ? <span className="ownedTag">✦ {tx(copy.premiumBadge, lang)}</span> : null}
           {pi.user ? <span className="storeUser">@{pi.user.username}</span> : null}
         </div>

@@ -1,7 +1,62 @@
-export type Locale = "ko" | "en";
+/** 서비스 언어 12개국어. 순서는 언어 선택기의 표시 순서와 같다. */
+export const LOCALES = [
+  "ko",
+  "en",
+  "ja",
+  "zh",
+  "es",
+  "fr",
+  "de",
+  "pt",
+  "hi",
+  "vi",
+  "th",
+  "id",
+] as const;
 
-/** 한/영 두 언어로 표기하는 값 */
-export type Localized = { ko: string; en: string };
+export type Locale = (typeof LOCALES)[number];
+
+/** 언어 선택기에 쓰는 이름 — 각 언어의 자기 이름(native name)으로 적는다. */
+export const LOCALE_NAMES: Record<Locale, string> = {
+  ko: "한국어",
+  en: "English",
+  ja: "日本語",
+  zh: "中文",
+  es: "Español",
+  fr: "Français",
+  de: "Deutsch",
+  pt: "Português",
+  hi: "हिन्दी",
+  vi: "Tiếng Việt",
+  th: "ไทย",
+  id: "Bahasa Indonesia",
+};
+
+/** 언어 선택기 버튼에 쓰는 짧은 코드 (모바일 폭 절약) */
+export const LOCALE_CODES: Record<Locale, string> = {
+  ko: "KO",
+  en: "EN",
+  ja: "JA",
+  zh: "ZH",
+  es: "ES",
+  fr: "FR",
+  de: "DE",
+  pt: "PT",
+  hi: "HI",
+  vi: "VI",
+  th: "TH",
+  id: "ID",
+};
+
+export function isLocale(value: string | null | undefined): value is Locale {
+  return !!value && (LOCALES as readonly string[]).includes(value);
+}
+
+/**
+ * 여러 언어로 표기하는 값. ko·en 은 원본 데이터에 반드시 있고,
+ * 나머지 10개 언어는 data/robots.i18n.json 번역 사전에서 채운다.
+ */
+export type Localized = { ko: string; en: string } & Partial<Record<Locale, string>>;
 
 export type CategoryId = "humanoid" | "home" | "industrial" | "companion" | "special";
 
@@ -16,7 +71,7 @@ export interface Price {
   /** 예산 필터·Pi 환산용 달러 참고값. 가격 미공개면 null */
   usd: number | null;
   note: Localized;
-  source: string;
+  source: Localized | string;
 }
 
 export interface Robot {

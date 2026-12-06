@@ -1,0 +1,185 @@
+{
+  "checkedNote": "Preços e especificações foram verificados diretamente nas páginas oficiais e nos comunicados em 4 de dezembro de 2026. Valores em iene e euro são conversões aproximadas apenas para o filtro de orçamento e podem diferir do valor real.",
+  "robots": {
+    "atlas": {
+      "tag": "Humanoide elétrico industrial",
+      "hl": ["56 articulações · alcance de 2,3 m", "Levanta 50 kg instantaneamente", "Troca a própria bateria em 3 min"],
+      "badge": "Não divulgado · B2B",
+      "amount": "Preço não divulgado",
+      "note": "A Boston Dynamics não divulga preço. Na CES 2026 (05/01/2026) apresentou a versão de produto e disse que toda a produção de 2026 está alocada, incluindo Hyundai RMAC e Google DeepMind. Contato: sales@bostondynamics.com.",
+      "specs": { "payload": "50 kg instantâneos / 30 kg contínuos", "battery": "4 h (2 h com carga pesada)", "charge": "Troca automática 3 min · carga 1,5 h" },
+      "source": "Comunicados e página de produto da Boston Dynamics (verificado em 04/12/2026)"
+    },
+    "optimus": {
+      "tag": "Humanoide de uso geral que entrou em produção",
+      "hl": ["Produção inicial na linha de Fremont", "Ainda sem ficha técnica oficial", "Preço-alvo US$ 20k~30k (em série)"],
+      "badge": "Preço-alvo · Sem venda",
+      "amount": "Meta US$ 20.000 – 30.000",
+      "note": "Não é preço de venda, mas a meta de longo prazo ao alcançar “1 milhão de unidades por ano” (Musk, Fórum de Davos, 22/01/2026). A Tesla não abriu página de pedidos e apenas informou que, em outubro de 2026, começou a produção inicial na linha de alto volume de Fremont. As entregas a outras empresas estão previstas para o fim de 2027.",
+      "specs": { "height": "173 cm (meta de 2021)", "weight": "57 kg (meta de 2021)", "payload": "20 kg (meta de 2021)", "hand": "22 DoF por mão (anúncio de 2024)", "battery": "Não divulgado", "runtime": "Não divulgado", "status": "Produção inicial em Fremont em 2026 · entregas externas no fim de 2027" },
+      "source": "Atualização do 3º tri. de 2026 da Tesla e imprensa sobre Davos (verificado em 04/12/2026)"
+    },
+    "g1": {
+      "tag": "Humanoide leve para desenvolvedores",
+      "hl": ["1,32 m · cerca de 35 kg", "LiDAR 3D + câmera de profundidade", "A partir de US$ 13.500 · pedido imediato"],
+      "badge": "Preço oficial",
+      "amount": "A partir de US$ 13.500",
+      "note": "Preço da loja oficial da Unitree (verificado em 04/12/2026). Impostos, frete e alfândega à parte; o frete é calculado pelo endereço no pagamento. G1 Pro custa US$ 21.500; G1 EDU é orçado em sales_global@unitree.cc.",
+      "specs": { "weight": "Cerca de 35 kg (com bateria)", "dof": "23 (EDU 23~43)", "payload": "Braço cerca de 2 kg (EDU 3 kg)", "battery": "9.000 mAh · cerca de 2 h", "sensor": "LiDAR 3D + câmera de profundidade · 4 microfones", "torque": "Joelho 90 N·m (EDU 120 N·m)", "warranty": "8 meses (EDU 18 meses)" },
+      "source": "shop.unitree.com/products/unitree-g1 · unitree.com/g1 (verificado em 04/12/2026)"
+    },
+    "figure03": {
+      "tag": "Humanoide de 3ª geração projetado para a casa",
+      "hl": ["173 cm · 61 kg · 20 kg de carga", "5 h de autonomia · carga sem fio", "A ponta dos dedos sente 3 g"],
+      "badge": "Não divulgado · B2B",
+      "amount": "Preço não divulgado",
+      "note": "A Figure não divulga preço e fornece por meio de pilotos em empresas e residências. O Figure 03 foi projetado para produção em alto volume na fábrica BotQ; o Figure 02 foi aposentado em novembro de 2025 após a implantação na BMW.",
+      "specs": { "runtime": "5 h", "charge": "Carga sem fio por bobina na sola, 2 kW", "hands": "Câmera na palma · tato na ponta dos dedos de 3 g", "ai": "Helix (modelo VLA próprio)" },
+      "source": "Página de produto e notas de lançamento da figure.ai (verificado em 04/12/2026)"
+    },
+    "astro": {
+      "tag": "Robô Alexa que circula pela casa",
+      "hl": ["Alexa móvel de 10,1 polegadas", "Câmera de patrulha · detecção de sons estranhos", "Somente por convite · US$ 1.599,99"],
+      "badge": "Preço oficial · Somente por convite",
+      "amount": "US$ 1.599,99",
+      "note": "O preço sugerido da Amazon é US$ 1.599,99, mas o produto é “disponível exclusivamente por convite”, apenas para endereços nos 50 estados dos EUA, e o preço só aparece após o login. O Astro for Business foi encerrado em 25/09/2024.",
+      "specs": { "display": "10,1 polegadas 1.280×800 touch", "camera": "5 MP + periscópio 1080p", "charge": "Cerca de 45 min de carga", "move": "2 rodas + rodízio · periscópio 42 in" },
+      "source": "Página do Astro na amazon.com · PCMag (atualizado em 06/2026)"
+    },
+    "sarosz70": {
+      "tag": "Aspirador robô com braço",
+      "hl": ["Braço de 5 eixos que pega meias e chinelos", "Sucção de 22.000 Pa", "Base de lavagem com água a 80 °C"],
+      "badge": "Preço oficial · Em promoção",
+      "amount": "US$ 949,99 (de US$ 2.599,99)",
+      "note": "Preço da loja oficial da Roborock nos EUA (verificado em 03/12/2026). O preço de tabela é US$ 2.599,99 e o produto está em promoção. No lançamento, em 2025, o preço sugerido nos EUA era US$ 1.999,99.",
+      "specs": { "arm": "OmniGrip de 5 eixos · até 300 g", "battery": "6.400 mAh · cerca de 2 h 15", "dock": "Lavagem a 80 °C · secagem com ar quente · esvaziamento automático", "nav": "StarSight 2.0 · LiDAR 3D" },
+      "source": "Página de produto us.roborock.com (verificado em 03/12/2026)"
+    },
+    "x8pro": {
+      "tag": "Aspirador robô que se lava com rolo",
+      "hl": ["Autolimpeza contínua com rolo", "18.000 Pa · 98 mm de altura", "Assistente de voz YIKO-GPT"],
+      "badge": "Preço oficial",
+      "amount": "US$ 1.099,99",
+      "note": "Preço da loja oficial da ECOVACS nos EUA (verificado em 04/12/2026). Mas a página mostra “Sold out” e indica o sucessor X12. No Japão foi lançado em 28/02/2025 por 199.800 ienes com impostos.",
+      "specs": { "mop": "Autolimpeza contínua com rolo OZMO", "battery": "6.400 mAh · até 291 min / 311 m²", "bag": "3 L · até 150 dias sem manutenção", "ai": "AIVI 3D 3.0 · YIKO-GPT" },
+      "source": "Loja dos EUA da ecovacs.com · comunicado do Japão (verificado em 04/12/2026)"
+    },
+    "neo": {
+      "tag": "Humanoide doméstico que assume as tarefas da casa",
+      "hl": ["167 cm · 30 kg para a casa", "Levanta 70 kg", "US$ 20.000 ou US$ 499/mês"],
+      "badge": "Preço oficial · Reserva",
+      "amount": "US$ 20.000 à vista / US$ 499 por mês",
+      "note": "Da página de pedidos da 1X (verificado em 04/12/2026). A compra Early Access custa US$ 20.000 (3 anos de garantia e entrega prioritária); a assinatura padrão, US$ 499 por mês. O depósito de US$ 200 é reembolsável. Entregas nos EUA começam em 2026 e nos demais mercados em 2027.",
+      "specs": { "payload": "8 kg por braço · 25 kg de transporte", "dof": "Mãos 22×2 · braços 7×2 · pernas 6×2", "runtime": "4 h (842 Wh)", "speed": "Caminhada 1,4 m/s", "ip": "Corpo IP44 · mãos IP68", "ai": "Redwood AI · NVIDIA Jetson Thor" },
+      "source": "1x.tech/order · 1x.tech/neo (verificado em 04/12/2026)"
+    },
+    "walkers2": {
+      "tag": "Humanoide industrial que troca a própria bateria",
+      "hl": ["Troca automática de bateria em 3 min", "15 kg de carga · 52 articulações", "Mão industrial de 11 DoF"],
+      "badge": "Cotação de distribuidor",
+      "amount": "A partir de € 152.990 (sem impostos)",
+      "note": "A UBTECH não divulga preço oficial. A distribuidora europeia Robot Distribution cotiza a partir de € 152.990 sem impostos, ou € 5.199/mês em RaaS por 36 meses (verificado em 10/2026); a RobotShop lista o mesmo modelo por € 242.000. O valor varia com configuração e local.",
+      "specs": { "weight": "70 kg (sem as mãos)", "payload": "15 kg nos dois braços", "battery": "Bateria dupla · troca automática em 3 min", "runtime": "2,5 h", "hand": "11 DoF · 7,5 kg por mão", "display": "Tela facial redonda de 4 polegadas" },
+      "source": "robot-distribution.com · eu.robotshop.com (verificado em 10/2026)"
+    },
+    "digit5": {
+      "tag": "Humanoide que caminha para centros logísticos",
+      "hl": ["90 min de autonomia, 9 min de carga · 20 h por dia", "22,7 kg movimentados em repetição", "Early access no 1º semestre de 2027"],
+      "badge": "Não divulgado · B2B",
+      "amount": "Preço não divulgado (contrato RaaS)",
+      "note": "A Agility não divulga preço e fornece por contratos RaaS (assinatura de robôs). Os valores de US$ 8.500/mês e US$ 200.000 de compra no documento de abertura de capital (S-4, 09/2026) são premissas que a própria empresa classifica como “ilustrativas”, não preços reais.",
+      "specs": { "payload": "22,7 kg (50 lb) em repetição", "runtime": "90 min", "charge": "Recarga autônoma em 9 min", "release": "Early access no 1º semestre de 2027 · disponibilidade geral no fim de 2027" },
+      "source": "S-4 da Agility · The Robot Report (09/2026)"
+    },
+    "stretch": {
+      "tag": "Robô logístico que descarrega caminhões",
+      "hl": ["Até 1.000 caixas por hora", "Alcance vertical de 3,2 m", "Bateria de 16 h para dois turnos"],
+      "badge": "Não divulgado · B2B",
+      "amount": "Preço não divulgado (cotação)",
+      "note": "A Boston Dynamics não divulga o preço do Stretch e vende por cotação conforme as condições do local. O Stretch Gen 2 foi apresentado em 03/11/2026.",
+      "specs": { "payload": "Caixas de 23 kg (50 lb)", "rate": "Até 1.000 caixas por hora", "reach": "3,2 m vertical / 1,95 m horizontal", "battery": "Até 16 h", "charge": "90% em cerca de 75 min", "size": "Ocupa 1 × 1,25 m · 1.500 kg", "vision": "Visão pré-treinada · funciona em carretas escuras" },
+      "source": "Anúncio e folheto do Stretch Gen 2 da Boston Dynamics (verificado em 04/12/2026)"
+    },
+    "yumi": {
+      "tag": "Robô colaborativo de dois braços para trabalhar ao lado de pessoas",
+      "hl": ["14 eixos · repetibilidade de 0,02 mm", "Sem cerca, ao lado de pessoas", "Montagem de peças de 0,5 kg"],
+      "badge": "Cotação de distribuidor",
+      "amount": "A partir de € 51.000 (sem impostos)",
+      "note": "A ABB não divulga preço de tabela. A revendedora alemã Unchained Robotics vende por € 51.000 sem impostos (verificado em 10/2026) e a americana Robotics Center mostra referência de US$ 45.000. Instalação e integração são à parte.",
+      "specs": { "payload": "0,5 kg por braço", "dof": "14 (7×2)", "weight": "38 kg (controlador integrado)", "safety": "Detecção de colisão · segurança colaborativa PL b" },
+      "source": "unchainedrobotics.de · roboticscenter.ai (verificado em 10/2026)"
+    },
+    "go2": {
+      "tag": "Cachorro robô que corre e salta",
+      "hl": ["LiDAR 4D reconhece o terreno", "Corre · salta · dá a pata", "A partir de US$ 1.600 (AIR)"],
+      "badge": "Preço oficial",
+      "amount": "A partir de US$ 1.600",
+      "note": "Loja oficial da Unitree (verificado em 04/12/2026): Go2 AIR US$ 1.600, Pro US$ 2.800, X US$ 4.500. Impostos, frete e alfândega à parte.",
+      "specs": { "weight": "Cerca de 15 kg", "dof": "12", "payload": "Cerca de 7~8 kg (máx. 10~12 kg)", "speed": "2,5~3,7 m/s (por modelo)", "lidar": "LiDAR 4D 360°×96°", "battery": "8.000 mAh · 1~2 h", "terrain": "Degraus de 15~16 cm · rampa de 40°" },
+      "source": "shop.unitree.com/products/unitree-go2 · unitree.com/go2 (verificado em 04/12/2026)"
+    },
+    "aibo": {
+      "tag": "Cachorro robô cuja personalidade cresce",
+      "hl": ["22 articulações · olhos OLED", "LTE mantém conectado na rua", "Plano AI Cloud obrigatório"],
+      "badge": "Preço oficial · EUA",
+      "amount": "US$ 3.199,99 (EUA)",
+      "note": "A loja oficial da Sony nos EUA indica US$ 3.199,99 com 3 anos de AI Cloud incluídos. No Japão, conforme o aviso de 25/06/2026, as vendas terminam quando o estoque acabar (preço japonês 272.800 ienes com impostos). O aibo só é vendido em alguns países.",
+      "specs": { "weight": "Cerca de 2,2 kg", "battery": "Cerca de 120 min · carga 3 h", "eyes": "OLED × 2", "net": "LTE · Wi-Fi", "sensor": "Câmera SLAM · ToF · tato", "plan": "Plano AI Cloud obrigatório (3 anos incluídos nos EUA)" },
+      "source": "electronics.sony.com · comunicado sony.co.jp (verificado em 04/12/2026)"
+    },
+    "lovot": {
+      "tag": "Robô de família para abraçar",
+      "hl": ["Olha nos olhos · 1 bilhão de expressões", "4,6 kg no colo", "“Custo de vida” mensal à parte"],
+      "badge": "Preço oficial · Japão",
+      "amount": "¥ 599.500 (cerca de US$ 3.890)",
+      "note": "Preço oficial da GROOVE X. Desde 26/10/2026 custa 599.500 ienes (com impostos, taxas e frete) e subirá para 649.000 ienes em 13/01/2027. Além do robô, é necessário contratar um plano de “custo de vida” de 9.900 a 19.800 ienes por mês, com software e manutenção. O valor em dólar é conversão de referência só para o filtro.",
+      "specs": { "size": "280 × 450 × 290 mm (em movimento)", "weight": "Cerca de 4,6 kg (sem roupa)", "dof": "11 (incluindo 2 rodas)", "eyes": "OLED × 2", "ai": "NVIDIA Jetson Orin NX · até 100 TOPS", "battery": "LFP 52 Wh · 30~45 min de atividade + 15~30 min de carga", "camera": "Torre nasal · frontal · profundidade", "plan": "Custo de vida 9.900~19.800 ienes por mês" },
+      "source": "lovot.life · comunicados da GROOVE X (01/09/2026, 27/11/2026)"
+    },
+    "loona": {
+      "tag": "Bichinho de rodas que conversa com GPT",
+      "hl": ["Bichinho expressivo que rola", "Conversa GPT · olhos ToF 3D", "US$ 404 (de US$ 529)"],
+      "badge": "Preço oficial · Em promoção",
+      "amount": "US$ 404 (de US$ 529)",
+      "note": "Preço promocional da loja oficial da KEYi nos EUA (verificado em 03/12/2026), no pacote Premium com base de carga e acessórios de jogo. Os recursos de GPT são gratuitos hoje, mas a KEYi avisa que serviços de IA conectados podem passar a ser pagos.",
+      "specs": { "weight": "1,1 kg", "display": "Tela facial LCD de 2,4 polegadas", "sensor": "RGB 720p + ToF 3D", "battery": "1.350 mAh · cerca de 1,5~2 h", "ai": "Conversa GPT · 5 TOPS", "coding": "Programação com Google Blockly" },
+      "source": "us.keyirobot.com · guia de preços keyirobot.com (verificado em 03/12/2026)"
+    },
+    "spot": {
+      "tag": "Cachorro robô que patrulha áreas industriais",
+      "hl": ["Escadas e terreno acidentado a 1,6 m/s", "Carga útil de 20 kg", "IP54 · -20~55 °C"],
+      "badge": "Não divulgado · B2B",
+      "amount": "Preço não divulgado (cotação)",
+      "note": "A página do Spot não mostra preço e a venda é só por cotação da equipe comercial. O Spot Explorer Kit custava US$ 74.500 no lançamento de 2020, mas não é o preço atual. Em outubro de 2026, o diretor financeiro da Boston Dynamics disse à Fortune que a plataforma básica fica em torno de US$ 100.000 e chega a US$ 300.000 com cargas.",
+      "specs": { "weight": "33,8 kg (com bateria)", "runtime": "Cerca de 90 min", "charge": "60 min", "stair": "Degraus de até 300 mm" },
+      "source": "bostondynamics.com/products/spot · reportagem da Fortune (10/2026)"
+    },
+    "anymalx": {
+      "tag": "Cachorro robô que patrulha áreas com risco de explosão",
+      "hl": ["Certificação ATEX Zona 1", "Inspeção térmica · acústica · de gás", "IP67 · patrulha autônoma"],
+      "badge": "Não divulgado · B2B",
+      "amount": "Preço não divulgado (cotação por local)",
+      "note": "A ANYbotics não divulga preço: analisa as rondas de inspeção do local, calcula o retorno do investimento (ROI) e apresenta cotação por instalação. As primeiras entregas a clientes começaram em 27/10/2026, incluindo Equinor e DSM-Firmenich.",
+      "specs": { "weight": "60,1 kg (com carga de inspeção)", "runtime": "60~120 min", "speed": "Até 1,0 m/s", "range": "2,5 km por carga (1,5 km em missão normal)", "stair": "Até 45° · 230 mm", "cert": "ATEX Zona 1 · IIB T4 · IECEx previsto" },
+      "source": "anybotics.com/anymal-x · anúncio (27/10/2026)"
+    },
+    "b2": {
+      "tag": "Cachorro robô industrial para cargas pesadas",
+      "hl": ["40 kg andando · 120 kg parado", "4~6 h · IP67", "Torque articular de 360 N·m"],
+      "badge": "Cotação de distribuidor",
+      "amount": "A partir de € 49.000 (sem impostos)",
+      "note": "A Unitree não divulga o preço do B2. A integradora europeia Dart Solutions cotiza a partir de € 49.000 sem impostos e a americana Stokes Robotics a partir de US$ 88.900 (verificado em 10/2026). Com pacotes de LiDAR e inspeção o valor muda muito.",
+      "specs": { "weight": "Cerca de 60 kg", "payload": "40 kg+ andando / 120 kg parado", "runtime": "4~6 h (mais de 20 km)", "speed": "Até 6 m/s (configuração especial)", "torque": "360 N·m por articulação" },
+      "source": "dartsolutions.tech · stokesrobotics.com (verificado em 10/2026)"
+    },
+    "pepper": {
+      "tag": "Robô de recepção que lia emoções",
+      "hl": ["Robô de 121 cm com reconhecimento de emoções", "3 rodas omnidirecionais · 12 h", "Novo descontinuado · no Japão só aluguel"],
+      "badge": "Descontinuado",
+      "amount": "Venda de unidades novas encerrada",
+      "note": "A produção terminou em 2020–21. Desde 02/02/2026 a SoftBank Robotics Japan aluga um “Pepper+” reformado por 79.800 ienes ao mês, com contrato de um ano. Usados custam £ 2.000~5.000 no Reino Unido; a revendedora americana RobotLAB lista a partir de US$ 32.000. Os serviços de nuvem europeus encerraram em 01/10/2026.",
+      "specs": { "weight": "29 kg", "dof": "20 (20 motores)", "battery": "795 Wh · cerca de 12 h", "display": "10,1 polegadas touch", "speed": "Até 2 km/h", "move": "3 rodas omnidirecionais" },
+      "source": "SoftBank Robotics Japan · resumo do physicalailab.io (atualizado em 23/11/2026)"
+    }
+  }
+}

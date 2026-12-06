@@ -95,11 +95,7 @@ export default function SavedView({
             <h2>
               {copy.favOn} · {saved.length}
             </h2>
-            <p className="lead">
-              {lang === "ko"
-                ? "⋆ 버튼으로 담은 로봇입니다. 비교함에 담아 스펙을 나란히 볼 수도 있어요."
-                : "Robots you starred. Add two of them to compare side by side."}
-            </p>
+            <p className="lead">{copy.favLead}</p>
           </div>
           <div className="grid">
             {saved.map((robot) => (

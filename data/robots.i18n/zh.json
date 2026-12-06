@@ -1,0 +1,185 @@
+{
+  "checkedNote": "价格与参数为 2026 年 12 月 4 日在官方页面和官方新闻稿中直接确认的数值。日元、欧元价格仅为预算筛选用的参考换算，可能与实际支付金额不同。",
+  "robots": {
+    "atlas": {
+      "tag": "工业级电动人形机器人",
+      "hl": ["全身 56 个关节 · 工作半径 2.3 m", "瞬间举起 50 kg", "电池 3 分钟自动更换"],
+      "badge": "未公开 · B2B",
+      "amount": "价格未公开",
+      "note": "Boston Dynamics 不公开价格。公司在 CES 2026（2026-01-05）展示了量产版本，并表示 2026 年的产量已全部分配给现代汽车 RMAC、Google DeepMind 等。购买咨询：sales@bostondynamics.com。",
+      "specs": { "payload": "瞬间 50 kg / 持续 30 kg", "battery": "4 小时（重物 2 小时）", "charge": "自动更换 3 分钟 · 充电 1.5 小时" },
+      "source": "Boston Dynamics 新闻稿与产品页（2026-12-04 确认）"
+    },
+    "optimus": {
+      "tag": "开始量产的通用人形机器人",
+      "hl": ["在弗里蒙特产线开始初期量产", "官方规格表尚未发布", "目标价 $20k~30k（量产后）"],
+      "badge": "目标价 · 未开售",
+      "amount": "$20,000 – $30,000 目标",
+      "note": "这不是售价，而是实现“年产百万台”时的长期目标价（Musk，达沃斯论坛 2026-01-22）。Tesla 未开放订购或预约页面，仅表示 2026 年 10 月在弗里蒙特高速产线开始初期量产。对外交付预计在 2027 年底。",
+      "specs": { "height": "173 cm（2021 年目标值）", "weight": "57 kg（2021 年目标值）", "payload": "20 kg（2021 年目标值）", "hand": "手指 22 DoF（2024 年发布）", "battery": "未公开", "runtime": "未公开", "status": "2026 年弗里蒙特初期量产 · 对外交付预计 2027 年底" },
+      "source": "Tesla 2026 年第三季度更新与达沃斯发言报道（2026-12-04 确认）"
+    },
+    "g1": {
+      "tag": "面向开发者的轻量人形机器人",
+      "hl": ["1.32 m · 约 35 kg", "3D LiDAR＋深度相机", "$13,500 起 · 可直接下单"],
+      "badge": "官方价",
+      "amount": "$13,500 起",
+      "note": "Unitree 官方商店标价（2026-12-04 确认）。税费、运费和关税另计，结账时按地址计算运费。G1 Pro 为 $21,500，G1 EDU 需向 sales_global@unitree.cc 询价。",
+      "specs": { "weight": "约 35 kg（含电池）", "dof": "23（EDU 23~43）", "payload": "手臂约 2 kg（EDU 3 kg）", "battery": "9,000 mAh · 约 2 小时", "sensor": "3D LiDAR＋深度相机 · 4 个麦克风", "torque": "膝 90 N·m（EDU 120 N·m）", "warranty": "8 个月（EDU 18 个月）" },
+      "source": "shop.unitree.com/products/unitree-g1 · unitree.com/g1（2026-12-04 确认）"
+    },
+    "figure03": {
+      "tag": "为家庭设计的第三代人形机器人",
+      "hl": ["173 cm · 61 kg · 负载 20 kg", "5 小时续航 · 无线充电", "指尖可感知 3 g 重量"],
+      "badge": "未公开 · B2B",
+      "amount": "价格未公开",
+      "note": "Figure 不公开价格，通过企业和家庭试点供货。Figure 03 按 BotQ 工厂高速量产设计，Figure 02 在 2025 年 11 月完成宝马部署后退役。",
+      "specs": { "runtime": "5 小时", "charge": "脚底线圈无线充电 2 kW", "hands": "掌心相机 · 指尖触觉 3 g", "ai": "Helix（自研 VLA 模型）" },
+      "source": "figure.ai 产品页与发布说明（2026-12-04 确认）"
+    },
+    "astro": {
+      "tag": "在家中走动的 Alexa 机器人",
+      "hl": ["可移动的 10.1 英寸 Alexa", "巡逻相机 · 异常声音检测", "仅限邀请 · $1,599.99"],
+      "badge": "官方价 · 仅限邀请",
+      "amount": "$1,599.99",
+      "note": "亚马逊 MSRP 为 $1,599.99，但标注“仅限邀请（Available exclusively by invitation）”，仅限美国 50 州申请，登录前看不到价格。Astro for Business 已于 2024-09-25 停止服务。",
+      "specs": { "display": "10.1 英寸 1,280×800 触控", "camera": "5MP＋1080p 潜望镜头", "charge": "约 45 分钟充满", "move": "两轮＋万向轮 · 潜望高度 42 in" },
+      "source": "amazon.com Astro 产品页 · PCMag（2026-06 更新）确认"
+    },
+    "sarosz70": {
+      "tag": "带机械臂的扫地机器人",
+      "hl": ["5 轴机械臂可捡袜子、拖鞋", "22,000 Pa 吸力", "80°C 热水洗拖布基站"],
+      "badge": "官方价 · 折扣中",
+      "amount": "$949.99（原价 $2,599.99）",
+      "note": "Roborock 美国官方商店标价（2026-12-03 确认）。原价标为 $2,599.99，目前在打折销售。2025 年上市时美国建议零售价为 $1,999.99。",
+      "specs": { "arm": "5 轴 OmniGrip · 最重 300 g", "battery": "6,400 mAh · 约 2 小时 15 分", "dock": "80°C 热水洗 · 热风烘干 · 自动集尘", "nav": "StarSight 2.0 · 3D 激光雷达" },
+      "source": "us.roborock.com 产品页（2026-12-03 确认）"
+    },
+    "x8pro": {
+      "tag": "用滚刷自己清洗的扫地机器人",
+      "hl": ["滚刷式持续自清洁", "18,000 Pa · 98 mm 纤薄", "YIKO-GPT 语音助手"],
+      "badge": "官方价",
+      "amount": "$1,099.99",
+      "note": "ECOVACS 美国官方商店标价（2026-12-04 确认）。但该页面目前显示“Sold out（缺货）”，并引导至后继机型 X12。日本于 2025-02-28 以 199,800 日元（含税）上市。",
+      "specs": { "mop": "OZMO 滚刷持续自清洁", "battery": "6,400 mAh · 最长 291 分钟 / 311㎡", "bag": "3 L · 最长 150 天免维护", "ai": "AIVI 3D 3.0 · YIKO-GPT" },
+      "source": "ecovacs.com 美国商店 · 日本新闻稿（2026-12-04 确认）"
+    },
+    "neo": {
+      "tag": "替你做家务的家用人形机器人",
+      "hl": ["167 cm · 30 kg 家用机型", "可举起 70 kg", "$20,000 或每月 $499"],
+      "badge": "官方价 · 预约",
+      "amount": "$20,000 购买 / 每月 $499 订阅",
+      "note": "1X 官方订购页（2026-12-04 确认）。先行体验购买为 $20,000（3 年保修、优先配送），标准订阅为每月 $499。$200 定金可退，美国自 2026 年开始配送，其他市场 2027 年启动。",
+      "specs": { "payload": "双臂 8 kg · 搬运 25 kg", "dof": "手 22×2 · 臂 7×2 · 腿 6×2", "runtime": "4 小时（842 Wh）", "speed": "步行 1.4 m/s", "ip": "机身 IP44 · 手部 IP68", "ai": "Redwood AI · NVIDIA Jetson Thor" },
+      "source": "1x.tech/order · 1x.tech/neo（2026-12-04 确认）"
+    },
+    "walkers2": {
+      "tag": "能自己换电池的工业人形机器人",
+      "hl": ["3 分钟自动换电池", "负载 15 kg · 52 个关节", "11 DoF 工业级手部"],
+      "badge": "经销商报价",
+      "amount": "€152,990 起（不含税）",
+      "note": "UBTECH 不公开官方价格。欧洲官方经销商 Robot Distribution 报价为基础配置 €152,990 起（不含税），RaaS 每月 €5,199（36 个月）（2026-10 确认）；RobotShop 将同款标为 €242,000。配置与现场条件不同，报价会变化。",
+      "specs": { "weight": "70 kg（不含手部）", "payload": "双臂 15 kg", "battery": "双电池 · 3 分钟自动更换", "runtime": "2.5 小时", "hand": "11 DoF · 单手 7.5 kg", "display": "4 英寸圆形面部屏" },
+      "source": "robot-distribution.com · eu.robotshop.com（2026-10 确认）"
+    },
+    "digit5": {
+      "tag": "物流仓库用步行人形机器人",
+      "hl": ["运行 90 分钟、充电 9 分钟 · 每日 20 小时", "重复负载 22.7 kg", "2027 年上半年先行体验"],
+      "badge": "未公开 · B2B",
+      "amount": "价格未公开（RaaS 合同）",
+      "note": "Agility 不公开价格，通过 RaaS（机器人订阅）合同供货。上市文件（S-4，2026-09）中的每月 $8,500、购买 $200,000 是公司明确标注为“示例（illustrative）”的假设值，并非实际价格。",
+      "specs": { "payload": "重复负载 22.7 kg（50 lb）", "runtime": "90 分钟", "charge": "自主充电 9 分钟", "release": "2027 年上半年先行体验 · 2027 年底全面供货" },
+      "source": "Agility S-4 · The Robot Report（2026-09）确认"
+    },
+    "stretch": {
+      "tag": "给卡车卸货的物流机器人",
+      "hl": ["每小时最多 1,000 箱", "垂直 3.2 m 工作半径", "支撑两班倒的 16 小时电池"],
+      "badge": "未公开 · B2B",
+      "amount": "价格未公开（报价）",
+      "note": "Boston Dynamics 不公开 Stretch 价格，按现场条件报价销售。Stretch Gen 2 于 2026-11-03 发布。",
+      "specs": { "payload": "箱子 23 kg（50 lb）", "rate": "每小时最多 1,000 箱", "reach": "垂直 3.2 m / 水平 1.95 m", "battery": "最长 16 小时", "charge": "充至 90% 约 75 分钟", "size": "占地 1 × 1.25 m · 1,500 kg", "vision": "预训练视觉 · 暗车厢内也能工作" },
+      "source": "Boston Dynamics Stretch Gen 2 发布与手册（2026-12-04 确认）"
+    },
+    "yumi": {
+      "tag": "在人身边工作的双臂协作机器人",
+      "hl": ["双臂 14 轴 · 0.02 mm 重复精度", "无需围栏，可在人身旁", "组装 0.5 kg 小零件"],
+      "badge": "经销商报价",
+      "amount": "€51,000 起（不含税）",
+      "note": "ABB 不公开目录价格。德国经销商 Unchained Robotics 以 €51,000（不含税，2026-10 确认）销售，美国 Robotics Center 显示 $45,000 参考价。安装与集成费用另计。",
+      "specs": { "payload": "每臂 0.5 kg", "dof": "14（7×2）", "weight": "38 kg（控制器内置）", "safety": "碰撞检测 · 协作安全 PL b" },
+      "source": "unchainedrobotics.de · roboticscenter.ai（2026-10 确认）"
+    },
+    "go2": {
+      "tag": "会跑会跳的机器狗",
+      "hl": ["4D LiDAR 识别地形", "奔跑 · 跳跃 · 招手", "$1,600 起（AIR）"],
+      "badge": "官方价",
+      "amount": "$1,600 起",
+      "note": "Unitree 官方商店（2026-12-04 确认）：Go2 AIR $1,600、Pro $2,800、X $4,500。税费、运费和关税另计。",
+      "specs": { "weight": "约 15 kg", "dof": "12", "payload": "约 7~8 kg（最大 10~12 kg）", "speed": "2.5~3.7 m/s（按型号）", "lidar": "4D LiDAR 360°×96°", "battery": "8,000 mAh · 1~2 小时", "terrain": "台阶 15~16 cm · 坡度 40°" },
+      "source": "shop.unitree.com/products/unitree-go2 · unitree.com/go2（2026-12-04 确认）"
+    },
+    "aibo": {
+      "tag": "性格会成长的机器狗",
+      "hl": ["22 个关节 · OLED 眼睛", "LTE 让它在户外也联网", "必须搭配 AI Cloud 方案"],
+      "badge": "官方价 · 美国",
+      "amount": "$3,199.99（美国）",
+      "note": "索尼美国官方商店 MSRP 为 $3,199.99，含 AI Cloud 3 年方案。日本于 2026-06-25 公告库存售完即停售（日本售价 272,800 日元，含税）。aibo 仅在部分国家销售。",
+      "specs": { "weight": "约 2.2 kg", "battery": "约 120 分钟 · 充电 3 小时", "eyes": "OLED × 2", "net": "LTE · Wi-Fi", "sensor": "SLAM 相机 · ToF · 触觉", "plan": "必须搭配 AI Cloud 方案（美国含 3 年）" },
+      "source": "electronics.sony.com · sony.co.jp 新闻稿（2026-12-04 确认）"
+    },
+    "lovot": {
+      "tag": "可以抱在怀里的家庭机器人",
+      "hl": ["会与你对视 · 10 亿种表情", "抱着重 4.6 kg", "每月“生活费”另计"],
+      "badge": "官方价 · 日本",
+      "amount": "¥599,500（约 $3,890）",
+      "note": "GROOVE X 官方价格。自 2026-10-26 起为 599,500 日元（含税、手续费和运费），2027-01-13 起将涨至 649,000 日元。除机身外，还需签订包含软件和维护的“生活费”每月 9,900~19,800 日元的合同。美元金额仅为筛选用参考换算。",
+      "specs": { "size": "280 × 450 × 290 mm（行驶时）", "weight": "约 4.6 kg（不含衣物）", "dof": "11（含 2 个车轮）", "eyes": "OLED × 2", "ai": "NVIDIA Jetson Orin NX · 最高 100 TOPS", "battery": "LFP 52 Wh · 活动 30~45 分钟＋充电 15~30 分钟", "camera": "鼻塔 · 鼻前 · 深度", "plan": "生活费每月 9,900~19,800 日元" },
+      "source": "lovot.life · GROOVE X 新闻稿（2026-09-01、2026-11-27）"
+    },
+    "loona": {
+      "tag": "用 GPT 对话的轮式宠物",
+      "hl": ["到处滚动的表情宠物", "GPT 对话 · 3D ToF 眼睛", "$404（原价 $529）"],
+      "badge": "官方价 · 折扣中",
+      "amount": "$404（原价 $529）",
+      "note": "KEYi 美国官方商店促销价（2026-12-03 确认），为含充电底座和游戏道具的高级套装。GPT 功能目前免费，但 KEYi 提示联网 AI 服务可能转为收费。",
+      "specs": { "weight": "1.1 kg", "display": "2.4 英寸 LCD 面部", "sensor": "720p RGB＋3D ToF", "battery": "1,350 mAh · 约 1.5~2 小时", "ai": "GPT 对话 · 5 TOPS", "coding": "Google Blockly 编程" },
+      "source": "us.keyirobot.com · keyirobot.com 价格指南（2026-12-03 确认）"
+    },
+    "spot": {
+      "tag": "在工业现场巡逻的机器狗",
+      "hl": ["爬楼梯、走崎岖路面 1.6 m/s", "可搭载 20 kg 负载", "IP54 · -20~55 °C"],
+      "badge": "未公开 · B2B",
+      "amount": "价格未公开（报价）",
+      "note": "Spot 产品页没有价格，仅通过销售团队报价销售。2020 年上市时 Spot Explorer Kit 的官方价为 $74,500，但已不是现在的价格。2026 年 10 月，Boston Dynamics 的 CFO 对 Fortune 表示，基础平台约 $100,000，视负载最高可达 $300,000。",
+      "specs": { "weight": "33.8 kg（含电池）", "runtime": "约 90 分钟", "charge": "60 分钟", "stair": "最大 300 mm 台阶" },
+      "source": "bostondynamics.com/products/spot · Fortune 报道（2026-10）"
+    },
+    "anymalx": {
+      "tag": "在爆炸危险区域巡逻的机器狗",
+      "hl": ["通过爆炸危险区 Zone 1 认证", "热成像 · 声学 · 气体检测", "IP67 · 自主巡逻"],
+      "badge": "未公开 · B2B",
+      "amount": "价格未公开（按现场报价）",
+      "note": "ANYbotics 不公开价格，而是分析现场巡检路线、计算投资回收（ROI）后按站点报价。2026-10-27 开始首批客户交付（Equinor、DSM-Firmenich 等）。",
+      "specs": { "weight": "60.1 kg（含检测负载）", "runtime": "60~120 分钟", "speed": "最高 1.0 m/s", "range": "每次充电 2.5 km（常规任务 1.5 km）", "stair": "最大 45° · 230 mm", "cert": "ATEX Zone 1 · IIB T4 · 计划取得 IECEx" },
+      "source": "anybotics.com/anymal-x · 发布（2026-10-27）"
+    },
+    "b2": {
+      "tag": "搬运重物的工业机器狗",
+      "hl": ["行走负载 40 kg · 静止 120 kg", "4~6 小时 · IP67", "关节扭矩 360 N·m"],
+      "badge": "经销商报价",
+      "amount": "€49,000 起（不含税）",
+      "note": "Unitree 不公开 B2 价格。欧洲官方集成商 Dart Solutions 报价 €49,000 起（不含税），美国 Stokes Robotics 报 $88,900 起（2026-10 确认）。加装 LiDAR、检测套件后差异很大。",
+      "specs": { "weight": "约 60 kg", "payload": "行走 40 kg 以上 / 静止 120 kg", "runtime": "4~6 小时（20 km 以上）", "speed": "最高 6 m/s（特殊配置）", "torque": "关节 360 N·m" },
+      "source": "dartsolutions.tech · stokesrobotics.com（2026-10 确认）"
+    },
+    "pepper": {
+      "tag": "能读懂情绪的导览机器人",
+      "hl": ["121 cm 情感识别机器人", "全向三轮 · 12 小时", "新品停产 · 日本仅租赁"],
+      "badge": "已停售",
+      "amount": "新品已停售",
+      "note": "新品生产已于 2020~21 年结束。自 2026-02-02 起，日本提供仅租赁的“Pepper+”，每月 79,800 日元（一年合约）。二手在英国为 £2,000~5,000，美国经销商 RobotLAB 标价 $32,000 起。欧洲云服务已于 2026-10-01 结束。",
+      "specs": { "weight": "29 kg", "dof": "20（20 个电机）", "battery": "795 Wh · 约 12 小时", "display": "10.1 英寸触控", "speed": "最高 2 km/h", "move": "全向三轮" },
+      "source": "SoftBank Robotics Japan · physicalailab.io 整理（2026-11-23 更新）"
+    }
+  }
+}

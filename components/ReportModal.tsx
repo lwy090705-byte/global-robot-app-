@@ -2,18 +2,18 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { STATUS, tx } from "@/lib/i18n";
+import { STATUS, t, tx } from "@/lib/i18n";
 import { PI_COPY } from "@/lib/piI18n";
 import { canReadReport, findProduct } from "@/lib/piProducts";
 import { photoOf } from "@/lib/photos";
 import {
-  BUDGET_LABEL,
-  CHECKLIST,
-  PURPOSE_LABEL,
+  budgetLabel,
+  budgetNote,
+  checklist,
+  purposeLabel,
+  recommendRobots,
   REPORT_BUDGETS,
   REPORT_PURPOSES,
-  budgetNote,
-  recommendRobots,
   type ReportBudget,
   type ReportPurpose,
 } from "@/lib/report";
@@ -29,6 +29,7 @@ const REPORT_PRODUCT = findProduct("custom_report_05pi");
 
 export default function ReportModal({ lang, onClose }: Props) {
   const copy = PI_COPY;
+  const ui = t(lang);
   const pi = usePiEnv();
   const [purpose, setPurpose] = useState<ReportPurpose>("home");
   const [budget, setBudget] = useState<ReportBudget>("u2000");
@@ -37,7 +38,7 @@ export default function ReportModal({ lang, onClose }: Props) {
 
   const entitled = canReadReport(pi.entitlements);
   const paying = pi.payingProductId === "custom_report_05pi";
-  const picks = useMemo(() => recommendRobots(purpose, budget, 3), [purpose, budget]);
+  const picks = useMemo(() => recommendRobots(purpose, budget, lang, 3), [purpose, budget, lang]);
 
   useEffect(() => {
     setMounted(true);
@@ -85,7 +86,7 @@ export default function ReportModal({ lang, onClose }: Props) {
           ) : (
             <span className="previewTag">{tx(copy.previewBadge, lang)}</span>
           )}
-          <button type="button" className="x" onClick={onClose} aria-label="Close">
+          <button type="button" className="x" onClick={onClose} aria-label={ui.close}>
             ×
           </button>
         </div>
@@ -105,7 +106,7 @@ export default function ReportModal({ lang, onClose }: Props) {
                   aria-pressed={budget === id}
                   onClick={() => setBudget(id)}
                 >
-                  {tx(BUDGET_LABEL[id], lang)}
+                  {tx(budgetLabel(id, lang), lang)}
                 </button>
               ))}
             </div>
@@ -122,15 +123,15 @@ export default function ReportModal({ lang, onClose }: Props) {
                   aria-pressed={purpose === id}
                   onClick={() => setPurpose(id)}
                 >
-                  {tx(PURPOSE_LABEL[id], lang)}
+                  {tx(purposeLabel(id, lang), lang)}
                 </button>
               ))}
             </div>
           </div>
 
           <div className="reportCond">
-            {tx(PURPOSE_LABEL[purpose], lang)} · {tx(BUDGET_LABEL[budget], lang)} ·{" "}
-            {tx(budgetNote(budget), lang)}
+            {tx(purposeLabel(purpose, lang), lang)} · {tx(budgetLabel(budget, lang), lang)} ·{" "}
+            {tx(budgetNote(budget, lang), lang)}
           </div>
 
           <h3 className="reportH3">{tx(copy.top3, lang)}</h3>
@@ -163,19 +164,17 @@ export default function ReportModal({ lang, onClose }: Props) {
                       </span>
                       <span>{tx(pick.robot.price.amount, lang)}</span>
                     </div>
-                    <p className="pickReason">{tx(pick.reasons[0], lang)}</p>
+                    <p className="pickReason">{pick.reasons[0]}</p>
                     {entitled ? (
                       <ul className="pickReasons">
                         {pick.reasons.slice(1).map((reason, i) => (
-                          <li key={i}>{tx(reason, lang)}</li>
+                          <li key={i}>{reason}</li>
                         ))}
                       </ul>
                     ) : (
                       <div className="lockedLine">
                         <span aria-hidden="true">🔒</span>
-                        {lang === "ko"
-                          ? "추천 근거 2건은 결제 후 표시됩니다."
-                          : "2 more reasons unlock after payment."}
+                        {ui.reportLocked}
                       </div>
                     )}
                   </div>
@@ -186,12 +185,12 @@ export default function ReportModal({ lang, onClose }: Props) {
 
           <h3 className="reportH3">{tx(copy.checklistTitle, lang)}</h3>
           <ul className={`checkList ${entitled ? "" : "locked"}`}>
-            {CHECKLIST[purpose].map((item, index) => (
+            {checklist(purpose, lang).map((item, index) => (
               <li key={index}>
                 <span className="box" aria-hidden="true">
                   {entitled ? "" : "🔒"}
                 </span>
-                <span>{entitled ? tx(item, lang) : `${"•".repeat(6)} ${"…"}`}</span>
+                <span>{entitled ? item : `${"•".repeat(6)} ${"…"}`}</span>
               </li>
             ))}
           </ul>

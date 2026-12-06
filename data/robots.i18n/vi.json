@@ -1,0 +1,185 @@
+{
+  "checkedNote": "Giá và thông số được kiểm tra trực tiếp trên trang chính thức và thông cáo báo chí ngày 4 tháng 12 năm 2026. Số tiền yên và euro chỉ là quy đổi ước tính cho bộ lọc ngân sách và có thể khác số tiền thực tế.",
+  "robots": {
+    "atlas": {
+      "tag": "Humanoid điện công nghiệp",
+      "hl": ["56 khớp toàn thân · tầm với 2,3 m", "Nâng 50 kg tức thời", "Tự thay pin trong 3 phút"],
+      "badge": "Không công bố · B2B",
+      "amount": "Không công bố giá",
+      "note": "Boston Dynamics không công bố giá. Tại CES 2026 (05/01/2026), hãng giới thiệu bản sản phẩm và cho biết toàn bộ sản lượng 2026 đã được phân bổ, gồm Hyundai RMAC và Google DeepMind. Liên hệ mua: sales@bostondynamics.com.",
+      "specs": { "payload": "50 kg tức thời / 30 kg liên tục", "battery": "4 giờ (2 giờ khi mang nặng)", "charge": "Tự thay pin 3 phút · sạc 1,5 giờ" },
+      "source": "Thông cáo và trang sản phẩm Boston Dynamics (kiểm tra 04/12/2026)"
+    },
+    "optimus": {
+      "tag": "Humanoid đa dụng đã bắt đầu sản xuất",
+      "hl": ["Sản xuất ban đầu tại Fremont", "Chưa có bảng thông số chính thức", "Giá mục tiêu 20k~30k USD (khi sản xuất hàng loạt)"],
+      "badge": "Giá mục tiêu · Chưa bán",
+      "amount": "Mục tiêu 20.000 – 30.000 USD",
+      "note": "Đây không phải giá bán mà là mục tiêu dài hạn khi đạt “một triệu chiếc mỗi năm” (Musk, Diễn đàn Davos 22/01/2026). Tesla chưa mở trang đặt hàng và chỉ cho biết tháng 10/2026 đã bắt đầu sản xuất ban đầu trên dây chuyền sản lượng cao tại Fremont. Giao hàng cho doanh nghiệp bên ngoài dự kiến cuối 2027.",
+      "specs": { "height": "173 cm (mục tiêu 2021)", "weight": "57 kg (mục tiêu 2021)", "payload": "20 kg (mục tiêu 2021)", "hand": "22 DoF mỗi bàn tay (công bố 2024)", "battery": "Không công bố", "runtime": "Không công bố", "status": "Sản xuất ban đầu tại Fremont năm 2026 · giao bên ngoài cuối 2027" },
+      "source": "Cập nhật Q3 2026 của Tesla và báo chí về Davos (kiểm tra 04/12/2026)"
+    },
+    "g1": {
+      "tag": "Humanoid nhẹ cho nhà phát triển",
+      "hl": ["1,32 m · khoảng 35 kg", "LiDAR 3D + camera chiều sâu", "Từ 13.500 USD · đặt ngay"],
+      "badge": "Giá chính thức",
+      "amount": "Từ 13.500 USD",
+      "note": "Giá trên cửa hàng chính thức của Unitree (kiểm tra 04/12/2026). Thuế, vận chuyển và hải quan tính riêng; phí vận chuyển tính theo địa chỉ khi thanh toán. G1 Pro giá 21.500 USD; G1 EDU báo giá qua sales_global@unitree.cc.",
+      "specs": { "weight": "Khoảng 35 kg (gồm pin)", "dof": "23 (EDU 23~43)", "payload": "Tay khoảng 2 kg (EDU 3 kg)", "battery": "9.000 mAh · khoảng 2 giờ", "sensor": "LiDAR 3D + camera chiều sâu · 4 micro", "torque": "Đầu gối 90 N·m (EDU 120 N·m)", "warranty": "8 tháng (EDU 18 tháng)" },
+      "source": "shop.unitree.com/products/unitree-g1 · unitree.com/g1 (kiểm tra 04/12/2026)"
+    },
+    "figure03": {
+      "tag": "Humanoid thế hệ 3 thiết kế cho gia đình",
+      "hl": ["173 cm · 61 kg · tải 20 kg", "Chạy 5 giờ · sạc không dây", "Đầu ngón cảm nhận được 3 g"],
+      "badge": "Không công bố · B2B",
+      "amount": "Không công bố giá",
+      "note": "Figure không công bố giá và cung cấp qua các chương trình thử nghiệm tại doanh nghiệp và gia đình. Figure 03 được thiết kế để sản xuất số lượng lớn tại nhà máy BotQ; Figure 02 đã ngừng sau đợt triển khai tại BMW tháng 11/2025.",
+      "specs": { "runtime": "5 giờ", "charge": "Sạc không dây bằng cuộn dưới bàn chân 2 kW", "hands": "Camera trong lòng bàn tay · xúc giác đầu ngón 3 g", "ai": "Helix (mô hình VLA riêng)" },
+      "source": "Trang sản phẩm và ghi chú ra mắt của figure.ai (kiểm tra 04/12/2026)"
+    },
+    "astro": {
+      "tag": "Robot Alexa đi lại trong nhà",
+      "hl": ["Alexa 10,1 inch di động", "Camera tuần tra · phát hiện âm thanh lạ", "Chỉ theo lời mời · 1.599,99 USD"],
+      "badge": "Giá chính thức · Chỉ theo lời mời",
+      "amount": "1.599,99 USD",
+      "note": "Giá niêm yết của Amazon là 1.599,99 USD, nhưng sản phẩm “chỉ bán theo lời mời”, chỉ nhận đăng ký tại 50 bang của Mỹ và giá không hiện trước khi đăng nhập. Astro for Business đã ngừng hoạt động ngày 25/09/2024.",
+      "specs": { "display": "10,1 inch 1.280×800 cảm ứng", "camera": "5MP + 1080p ống kính tiềm vọng", "charge": "Sạc khoảng 45 phút", "move": "2 bánh + bánh dẫn hướng · ống tiềm vọng 42 in" },
+      "source": "Trang Astro trên amazon.com · PCMag (cập nhật 06/2026)"
+    },
+    "sarosz70": {
+      "tag": "Robot hút bụi có tay",
+      "hl": ["Tay 5 trục nhặt tất và dép", "Lực hút 22.000 Pa", "Đế giặt nước nóng 80 °C"],
+      "badge": "Giá chính thức · Đang giảm",
+      "amount": "949,99 USD (niêm yết 2.599,99 USD)",
+      "note": "Giá trên cửa hàng chính thức của Roborock tại Mỹ (kiểm tra 03/12/2026). Giá niêm yết là 2.599,99 USD và hiện đang bán giảm giá. Khi ra mắt năm 2025, giá đề xuất tại Mỹ là 1.999,99 USD.",
+      "specs": { "arm": "OmniGrip 5 trục · tới 300 g", "battery": "6.400 mAh · khoảng 2 giờ 15 phút", "dock": "Giặt nước 80 °C · sấy khí nóng · tự đổ bụi", "nav": "StarSight 2.0 · LiDAR 3D" },
+      "source": "Trang sản phẩm us.roborock.com (kiểm tra 03/12/2026)"
+    },
+    "x8pro": {
+      "tag": "Robot hút bụi tự giặt bằng con lăn",
+      "hl": ["Con lăn tự làm sạch liên tục", "18.000 Pa · mỏng 98 mm", "Trợ lý giọng nói YIKO-GPT"],
+      "badge": "Giá chính thức",
+      "amount": "1.099,99 USD",
+      "note": "Giá trên cửa hàng chính thức của ECOVACS tại Mỹ (kiểm tra 04/12/2026). Tuy nhiên trang này hiện ghi “Sold out” và giới thiệu X12 kế tiếp. Tại Nhật, máy ra mắt ngày 28/02/2025 với giá 199.800 yên đã gồm thuế.",
+      "specs": { "mop": "Con lăn OZMO tự làm sạch liên tục", "battery": "6.400 mAh · tối đa 291 phút / 311 m²", "bag": "3 L · tối đa 150 ngày không cần chăm", "ai": "AIVI 3D 3.0 · YIKO-GPT" },
+      "source": "Cửa hàng Mỹ ecovacs.com · thông cáo Nhật (kiểm tra 04/12/2026)"
+    },
+    "neo": {
+      "tag": "Humanoid gia đình làm việc nhà",
+      "hl": ["167 cm · 30 kg cho gia đình", "Nâng 70 kg", "20.000 USD hoặc 499 USD/tháng"],
+      "badge": "Giá chính thức · Đặt trước",
+      "amount": "Mua 20.000 USD / thuê bao 499 USD mỗi tháng",
+      "note": "Từ trang đặt hàng chính thức của 1X (kiểm tra 04/12/2026). Gói Early Access mua 20.000 USD (bảo hành 3 năm, giao ưu tiên), thuê bao tiêu chuẩn 499 USD/tháng. Tiền đặt cọc 200 USD có thể hoàn. Giao hàng tại Mỹ từ 2026, các thị trường khác từ 2027.",
+      "specs": { "payload": "Mỗi tay 8 kg · vận chuyển 25 kg", "dof": "Tay 22×2 · cánh tay 7×2 · chân 6×2", "runtime": "4 giờ (842 Wh)", "speed": "Đi bộ 1,4 m/s", "ip": "Thân IP44 · tay IP68", "ai": "Redwood AI · NVIDIA Jetson Thor" },
+      "source": "1x.tech/order · 1x.tech/neo (kiểm tra 04/12/2026)"
+    },
+    "walkers2": {
+      "tag": "Humanoid công nghiệp tự thay pin",
+      "hl": ["Tự thay pin trong 3 phút", "Tải 15 kg · 52 khớp", "Bàn tay công nghiệp 11 DoF"],
+      "badge": "Báo giá nhà phân phối",
+      "amount": "Từ 152.990 € (chưa VAT)",
+      "note": "UBTECH không công bố giá chính thức. Nhà phân phối châu Âu Robot Distribution báo từ 152.990 € chưa VAT, hoặc 5.199 €/tháng theo RaaS trong 36 tháng (kiểm tra 10/2026); RobotShop niêm yết cùng mẫu ở 242.000 €. Giá thay đổi theo cấu hình và điều kiện công trường.",
+      "specs": { "weight": "70 kg (không gồm tay)", "payload": "15 kg hai tay", "battery": "Pin kép · tự thay trong 3 phút", "runtime": "2,5 giờ", "hand": "11 DoF · mỗi tay 7,5 kg", "display": "Màn hình mặt tròn 4 inch" },
+      "source": "robot-distribution.com · eu.robotshop.com (kiểm tra 10/2026)"
+    },
+    "digit5": {
+      "tag": "Humanoid đi bộ cho kho logistics",
+      "hl": ["Chạy 90 phút, sạc 9 phút · 20 giờ mỗi ngày", "Mang lặp lại 22,7 kg", "Early access nửa đầu 2027"],
+      "badge": "Không công bố · B2B",
+      "amount": "Không công bố giá (hợp đồng RaaS)",
+      "note": "Agility không công bố giá và cung cấp theo hợp đồng RaaS (thuê bao robot). Các con số 8.500 USD/tháng và 200.000 USD khi mua trong hồ sơ niêm yết (S-4, 09/2026) là giả định mà chính công ty ghi rõ là “minh họa”, không phải giá thực.",
+      "specs": { "payload": "22,7 kg (50 lb) lặp lại", "runtime": "90 phút", "charge": "Tự sạc 9 phút", "release": "Early access nửa đầu 2027 · cung cấp đại trà cuối 2027" },
+      "source": "S-4 của Agility · The Robot Report (09/2026)"
+    },
+    "stretch": {
+      "tag": "Robot logistics dỡ hàng khỏi xe tải",
+      "hl": ["Tới 1.000 thùng mỗi giờ", "Tầm với dọc 3,2 m", "Pin 16 giờ cho hai ca"],
+      "badge": "Không công bố · B2B",
+      "amount": "Không công bố giá (báo giá)",
+      "note": "Boston Dynamics không công bố giá Stretch và bán theo báo giá dựa trên điều kiện công trường. Stretch Gen 2 ra mắt ngày 03/11/2026.",
+      "specs": { "payload": "Thùng 23 kg (50 lb)", "rate": "Tối đa 1.000 thùng mỗi giờ", "reach": "Dọc 3,2 m / ngang 1,95 m", "battery": "Tối đa 16 giờ", "charge": "Đầy 90% trong khoảng 75 phút", "size": "Diện tích 1 × 1,25 m · 1.500 kg", "vision": "Thị giác huấn luyện trước · chạy được trong container tối" },
+      "source": "Công bố và brochure Stretch Gen 2 của Boston Dynamics (kiểm tra 04/12/2026)"
+    },
+    "yumi": {
+      "tag": "Robot cộng tác hai tay làm việc cạnh người",
+      "hl": ["14 trục · độ lặp 0,02 mm", "Không hàng rào, đứng cạnh người", "Lắp ráp linh kiện 0,5 kg"],
+      "badge": "Báo giá nhà phân phối",
+      "amount": "Từ 51.000 € (chưa VAT)",
+      "note": "ABB không công bố giá niêm yết. Nhà bán lại Đức Unchained Robotics bán 51.000 € chưa VAT (kiểm tra 10/2026) và Robotics Center của Mỹ hiển thị giá tham khảo 45.000 USD. Chi phí lắp đặt và tích hợp tính riêng.",
+      "specs": { "payload": "0,5 kg mỗi tay", "dof": "14 (7×2)", "weight": "38 kg (bộ điều khiển tích hợp)", "safety": "Phát hiện va chạm · an toàn cộng tác PL b" },
+      "source": "unchainedrobotics.de · roboticscenter.ai (kiểm tra 10/2026)"
+    },
+    "go2": {
+      "tag": "Chó robot chạy và nhảy",
+      "hl": ["LiDAR 4D nhận địa hình", "Chạy · nhảy · bắt tay", "Từ 1.600 USD (AIR)"],
+      "badge": "Giá chính thức",
+      "amount": "Từ 1.600 USD",
+      "note": "Cửa hàng chính thức Unitree (kiểm tra 04/12/2026): Go2 AIR 1.600 USD, Pro 2.800 USD, X 4.500 USD. Thuế, vận chuyển và hải quan tính riêng.",
+      "specs": { "weight": "Khoảng 15 kg", "dof": "12", "payload": "Khoảng 7~8 kg (tối đa 10~12 kg)", "speed": "2,5~3,7 m/s (tùy mẫu)", "lidar": "LiDAR 4D 360°×96°", "battery": "8.000 mAh · 1~2 giờ", "terrain": "Bậc 15~16 cm · dốc 40°" },
+      "source": "shop.unitree.com/products/unitree-go2 · unitree.com/go2 (kiểm tra 04/12/2026)"
+    },
+    "aibo": {
+      "tag": "Chó robot có tính cách lớn dần",
+      "hl": ["22 khớp · mắt OLED", "LTE giúp kết nối khi ra ngoài", "Bắt buộc gói AI Cloud"],
+      "badge": "Giá chính thức · Mỹ",
+      "amount": "3.199,99 USD (Mỹ)",
+      "note": "Cửa hàng chính thức của Sony tại Mỹ niêm yết 3.199,99 USD, gồm gói AI Cloud 3 năm. Tại Nhật, theo thông báo ngày 25/06/2026, sẽ ngừng bán khi hết hàng (giá Nhật 272.800 yên đã gồm thuế). aibo chỉ bán ở một số nước.",
+      "specs": { "weight": "Khoảng 2,2 kg", "battery": "Khoảng 120 phút · sạc 3 giờ", "eyes": "OLED × 2", "net": "LTE · Wi-Fi", "sensor": "Camera SLAM · ToF · xúc giác", "plan": "Bắt buộc gói AI Cloud (Mỹ gồm 3 năm)" },
+      "source": "electronics.sony.com · thông cáo sony.co.jp (kiểm tra 04/12/2026)"
+    },
+    "lovot": {
+      "tag": "Robot gia đình để ôm",
+      "hl": ["Nhìn vào mắt · 1 tỷ biểu cảm", "Ôm nặng 4,6 kg", "Phí “sinh hoạt” hằng tháng riêng"],
+      "badge": "Giá chính thức · Nhật",
+      "amount": "599.500 ¥ (khoảng 3.890 USD)",
+      "note": "Giá chính thức của GROOVE X. Từ 26/10/2026 là 599.500 yên (gồm thuế, phí và vận chuyển) và sẽ tăng lên 649.000 yên từ 13/01/2027. Ngoài máy còn phải ký gói “sinh hoạt” 9.900~19.800 yên mỗi tháng gồm phần mềm và bảo trì. Số USD chỉ là quy đổi tham khảo cho bộ lọc.",
+      "specs": { "size": "280 × 450 × 290 mm (khi di chuyển)", "weight": "Khoảng 4,6 kg (không gồm quần áo)", "dof": "11 (gồm 2 bánh)", "eyes": "OLED × 2", "ai": "NVIDIA Jetson Orin NX · tối đa 100 TOPS", "battery": "LFP 52 Wh · hoạt động 30~45 phút + sạc 15~30 phút", "camera": "Tháp mũi · phía trước mũi · chiều sâu", "plan": "Sinh hoạt 9.900~19.800 yên mỗi tháng" },
+      "source": "lovot.life · thông cáo GROOVE X (01/09/2026, 27/11/2026)"
+    },
+    "loona": {
+      "tag": "Thú cưng bánh xe trò chuyện bằng GPT",
+      "hl": ["Thú cưng biểu cảm lăn tròn", "Trò chuyện GPT · mắt ToF 3D", "404 USD (niêm yết 529 USD)"],
+      "badge": "Giá chính thức · Đang giảm",
+      "amount": "404 USD (niêm yết 529 USD)",
+      "note": "Giá khuyến mãi trên cửa hàng chính thức của KEYi tại Mỹ (kiểm tra 03/12/2026), gói Premium gồm đế sạc và phụ kiện trò chơi. Tính năng GPT hiện miễn phí, nhưng KEYi lưu ý dịch vụ AI kết nối có thể chuyển sang trả phí.",
+      "specs": { "weight": "1,1 kg", "display": "Màn hình mặt LCD 2,4 inch", "sensor": "RGB 720p + ToF 3D", "battery": "1.350 mAh · khoảng 1,5~2 giờ", "ai": "Trò chuyện GPT · 5 TOPS", "coding": "Lập trình Google Blockly" },
+      "source": "us.keyirobot.com · hướng dẫn giá keyirobot.com (kiểm tra 03/12/2026)"
+    },
+    "spot": {
+      "tag": "Chó robot tuần tra công trường công nghiệp",
+      "hl": ["Cầu thang, địa hình xấu với 1,6 m/s", "Mang tải 20 kg", "IP54 · -20~55 °C"],
+      "badge": "Không công bố · B2B",
+      "amount": "Không công bố giá (báo giá)",
+      "note": "Trang sản phẩm Spot không có giá và chỉ bán qua báo giá của đội kinh doanh. Spot Explorer Kit có giá chính thức 74.500 USD khi ra mắt năm 2020, nhưng đó không phải giá hiện tại. Tháng 10/2026, CFO của Boston Dynamics nói với Fortune rằng nền tảng cơ bản khoảng 100.000 USD và có thể tới 300.000 USD tùy tải.",
+      "specs": { "weight": "33,8 kg (gồm pin)", "runtime": "Khoảng 90 phút", "charge": "60 phút", "stair": "Bậc tối đa 300 mm" },
+      "source": "bostondynamics.com/products/spot · bài Fortune (10/2026)"
+    },
+    "anymalx": {
+      "tag": "Chó robot tuần tra khu vực nguy cơ nổ",
+      "hl": ["Chứng nhận ATEX Zone 1", "Kiểm tra nhiệt · âm thanh · khí", "IP67 · tuần tra tự động"],
+      "badge": "Không công bố · B2B",
+      "amount": "Không công bố giá (báo giá theo công trường)",
+      "note": "ANYbotics không công bố giá: hãng phân tích lộ trình tuần tra của công trường, tính hoàn vốn đầu tư (ROI) rồi báo giá theo từng địa điểm. Đợt giao khách hàng đầu tiên bắt đầu ngày 27/10/2026, gồm Equinor và DSM-Firmenich.",
+      "specs": { "weight": "60,1 kg (gồm tải kiểm tra)", "runtime": "60~120 phút", "speed": "Tối đa 1,0 m/s", "range": "2,5 km mỗi lần sạc (nhiệm vụ thường 1,5 km)", "stair": "Tối đa 45° · 230 mm", "cert": "ATEX Zone 1 · IIB T4 · dự kiến IECEx" },
+      "source": "anybotics.com/anymal-x · công bố (27/10/2026)"
+    },
+    "b2": {
+      "tag": "Chó robot công nghiệp chở hàng nặng",
+      "hl": ["Đi 40 kg · đứng 120 kg", "4~6 giờ · IP67", "Mô-men khớp 360 N·m"],
+      "badge": "Báo giá nhà phân phối",
+      "amount": "Từ 49.000 € (chưa VAT)",
+      "note": "Unitree không công bố giá B2. Đơn vị tích hợp châu Âu Dart Solutions báo từ 49.000 € chưa VAT, Stokes Robotics của Mỹ báo từ 88.900 USD (kiểm tra 10/2026). Giá thay đổi nhiều theo gói LiDAR và thiết bị kiểm tra.",
+      "specs": { "weight": "Khoảng 60 kg", "payload": "Đi 40 kg+ / đứng 120 kg", "runtime": "4~6 giờ (trên 20 km)", "speed": "Tối đa 6 m/s (cấu hình đặc biệt)", "torque": "360 N·m mỗi khớp" },
+      "source": "dartsolutions.tech · stokesrobotics.com (kiểm tra 10/2026)"
+    },
+    "pepper": {
+      "tag": "Robot lễ tân từng đọc được cảm xúc",
+      "hl": ["Robot 121 cm nhận diện cảm xúc", "3 bánh đa hướng · 12 giờ", "Ngừng bán mới · Nhật chỉ cho thuê"],
+      "badge": "Ngừng bán",
+      "amount": "Đã ngừng bán hàng mới",
+      "note": "Việc sản xuất mới kết thúc năm 2020–21. Từ 02/02/2026, SoftBank Robotics Japan cho thuê “Pepper+” đã tân trang với giá 79.800 yên/tháng theo hợp đồng một năm. Máy cũ ở Anh giá 2.000~5.000 £; nhà bán lại Mỹ RobotLAB niêm yết từ 32.000 USD. Dịch vụ đám mây châu Âu đã dừng ngày 01/10/2026.",
+      "specs": { "weight": "29 kg", "dof": "20 (20 động cơ)", "battery": "795 Wh · khoảng 12 giờ", "display": "10,1 inch cảm ứng", "speed": "Tối đa 2 km/h", "move": "3 bánh đa hướng" },
+      "source": "SoftBank Robotics Japan · tổng hợp physicalailab.io (cập nhật 23/11/2026)"
+    }
+  }
+}

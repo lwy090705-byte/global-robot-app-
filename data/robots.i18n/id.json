@@ -1,0 +1,185 @@
+{
+  "checkedNote": "Harga dan spesifikasi diperiksa langsung di halaman resmi dan siaran pers pada 4 Desember 2026. Nilai yen dan euro hanya perkiraan konversi untuk filter anggaran dan bisa berbeda dari jumlah pembayaran sebenarnya.",
+  "robots": {
+    "atlas": {
+      "tag": "Humanoid listrik industri",
+      "hl": ["56 sendi seluruh tubuh · jangkauan 2,3 m", "Mengangkat 50 kg seketika", "Menukar baterai sendiri dalam 3 menit"],
+      "badge": "Tidak diumumkan · B2B",
+      "amount": "Harga tidak diumumkan",
+      "note": "Boston Dynamics tidak mengumumkan harga. Di CES 2026 (05/01/2026) perusahaan memperkenalkan versi produk dan menyatakan seluruh produksi 2026 sudah dialokasikan, termasuk untuk Hyundai RMAC dan Google DeepMind. Pertanyaan pembelian: sales@bostondynamics.com.",
+      "specs": { "payload": "50 kg seketika / 30 kg berkelanjutan", "battery": "4 jam (2 jam untuk beban berat)", "charge": "Tukar otomatis 3 menit · isi 1,5 jam" },
+      "source": "Siaran pers dan halaman produk Boston Dynamics (diperiksa 04/12/2026)"
+    },
+    "optimus": {
+      "tag": "Humanoid serbaguna yang mulai diproduksi",
+      "hl": ["Produksi awal di lini Fremont", "Belum ada lembar spesifikasi resmi", "Harga target $20k~30k (saat produksi massal)"],
+      "badge": "Harga target · Belum dijual",
+      "amount": "Target $20.000 – $30.000",
+      "note": "Ini bukan harga jual, melainkan target jangka panjang saat mencapai “satu juta unit per tahun” (Musk, Forum Davos 22/01/2026). Tesla belum membuka halaman pemesanan dan hanya menyatakan pada Oktober 2026 produksi awal dimulai di lini bervolume tinggi Fremont. Pengiriman ke perusahaan luar diperkirakan akhir 2027.",
+      "specs": { "height": "173 cm (target 2021)", "weight": "57 kg (target 2021)", "payload": "20 kg (target 2021)", "hand": "22 DoF per tangan (pengumuman 2024)", "battery": "Tidak diumumkan", "runtime": "Tidak diumumkan", "status": "Produksi awal di Fremont 2026 · pengiriman eksternal akhir 2027" },
+      "source": "Pembaruan Q3 2026 Tesla dan liputan Davos (diperiksa 04/12/2026)"
+    },
+    "g1": {
+      "tag": "Humanoid ringan untuk pengembang",
+      "hl": ["1,32 m · sekitar 35 kg", "LiDAR 3D + kamera kedalaman", "Mulai $13.500 · bisa langsung pesan"],
+      "badge": "Harga resmi",
+      "amount": "Mulai $13.500",
+      "note": "Harga di toko resmi Unitree (diperiksa 04/12/2026). Pajak, ongkos kirim, dan bea masuk terpisah; ongkir dihitung dari alamat saat pembayaran. G1 Pro $21.500; G1 EDU minta penawaran ke sales_global@unitree.cc.",
+      "specs": { "weight": "Sekitar 35 kg (termasuk baterai)", "dof": "23 (EDU 23~43)", "payload": "Lengan sekitar 2 kg (EDU 3 kg)", "battery": "9.000 mAh · sekitar 2 jam", "sensor": "LiDAR 3D + kamera kedalaman · 4 mikrofon", "torque": "Lutut 90 N·m (EDU 120 N·m)", "warranty": "8 bulan (EDU 18 bulan)" },
+      "source": "shop.unitree.com/products/unitree-g1 · unitree.com/g1 (diperiksa 04/12/2026)"
+    },
+    "figure03": {
+      "tag": "Humanoid generasi ke-3 yang dirancang untuk rumah",
+      "hl": ["173 cm · 61 kg · beban 20 kg", "Bertahan 5 jam · pengisian nirkabel", "Ujung jari merasakan 3 g"],
+      "badge": "Tidak diumumkan · B2B",
+      "amount": "Harga tidak diumumkan",
+      "note": "Figure tidak mengumumkan harga dan memasok melalui pilot perusahaan dan rumah. Figure 03 dirancang untuk produksi volume tinggi di pabrik BotQ; Figure 02 dipensiunkan pada November 2025 setelah penempatan di BMW.",
+      "specs": { "runtime": "5 jam", "charge": "Isi nirkabel lewat kumparan telapak kaki 2 kW", "hands": "Kamera di telapak tangan · sentuhan ujung jari 3 g", "ai": "Helix (model VLA sendiri)" },
+      "source": "Halaman produk dan catatan peluncuran figure.ai (diperiksa 04/12/2026)"
+    },
+    "astro": {
+      "tag": "Robot Alexa yang berkeliling rumah",
+      "hl": ["Alexa 10,1 inci yang bergerak", "Kamera patroli · deteksi suara tidak biasa", "Hanya lewat undangan · $1.599,99"],
+      "badge": "Harga resmi · Hanya undangan",
+      "amount": "$1.599,99",
+      "note": "MSRP Amazon $1.599,99, tetapi produk “hanya tersedia lewat undangan” untuk alamat di 50 negara bagian AS dan harganya tidak muncul sebelum masuk akun. Astro for Business berhenti beroperasi pada 25/09/2024.",
+      "specs": { "display": "10,1 inci 1.280×800 sentuh", "camera": "5MP + periskop 1080p", "charge": "Sekitar 45 menit pengisian", "move": "2 roda + roda bebas · periskop 42 in" },
+      "source": "Halaman Astro di amazon.com · PCMag (diperbarui 06/2026)"
+    },
+    "sarosz70": {
+      "tag": "Robot penyedot debu berlengan",
+      "hl": ["Lengan 5 sumbu mengambil kaus kaki dan sandal", "Daya hisap 22.000 Pa", "Dok cuci air panas 80 °C"],
+      "badge": "Harga resmi · Diskon",
+      "amount": "$949,99 (harga daftar $2.599,99)",
+      "note": "Harga di toko resmi Roborock AS (diperiksa 03/12/2026). Harga daftar $2.599,99 dan saat ini dijual dengan diskon. Saat diluncurkan pada 2025, harga yang disarankan di AS adalah $1.999,99.",
+      "specs": { "arm": "OmniGrip 5 sumbu · hingga 300 g", "battery": "6.400 mAh · sekitar 2 jam 15 menit", "dock": "Cuci air 80 °C · kering udara panas · buang debu otomatis", "nav": "StarSight 2.0 · LiDAR 3D" },
+      "source": "Halaman produk us.roborock.com (diperiksa 03/12/2026)"
+    },
+    "x8pro": {
+      "tag": "Robot penyedot debu yang mencuci diri dengan roller",
+      "hl": ["Pembersihan diri terus-menerus dengan roller", "18.000 Pa · tipis 98 mm", "Asisten suara YIKO-GPT"],
+      "badge": "Harga resmi",
+      "amount": "$1.099,99",
+      "note": "Harga di toko resmi ECOVACS AS (diperiksa 04/12/2026). Namun halaman ini kini menampilkan “Sold out” dan mengarahkan ke X12 penerusnya. Di Jepang produk ini diluncurkan 28/02/2025 seharga 199.800 yen termasuk pajak.",
+      "specs": { "mop": "Roller OZMO dengan pembersihan diri terus-menerus", "battery": "6.400 mAh · hingga 291 menit / 311 m²", "bag": "3 L · hingga 150 hari tanpa perawatan", "ai": "AIVI 3D 3.0 · YIKO-GPT" },
+      "source": "Toko AS ecovacs.com · siaran pers Jepang (diperiksa 04/12/2026)"
+    },
+    "neo": {
+      "tag": "Humanoid rumah yang mengerjakan pekerjaan rumah",
+      "hl": ["167 cm · 30 kg untuk rumah", "Mengangkat 70 kg", "$20.000 atau $499/bulan"],
+      "badge": "Harga resmi · Reservasi",
+      "amount": "$20.000 beli / $499 per bulan",
+      "note": "Dari halaman pesanan resmi 1X (diperiksa 04/12/2026). Pembelian Early Access $20.000 (garansi 3 tahun, pengiriman prioritas), langganan standar $499 per bulan. Deposit $200 dapat dikembalikan. Pengiriman AS mulai 2026, pasar lain 2027.",
+      "specs": { "payload": "8 kg per lengan · angkut 25 kg", "dof": "Tangan 22×2 · lengan 7×2 · kaki 6×2", "runtime": "4 jam (842 Wh)", "speed": "Berjalan 1,4 m/s", "ip": "Bodi IP44 · tangan IP68", "ai": "Redwood AI · NVIDIA Jetson Thor" },
+      "source": "1x.tech/order · 1x.tech/neo (diperiksa 04/12/2026)"
+    },
+    "walkers2": {
+      "tag": "Humanoid industri yang menukar baterainya sendiri",
+      "hl": ["Tukar baterai otomatis 3 menit", "Beban 15 kg · 52 sendi", "Tangan industri 11 DoF"],
+      "badge": "Penawaran distributor",
+      "amount": "Mulai €152.990 (tanpa PPN)",
+      "note": "UBTECH tidak mengumumkan harga resmi. Distributor resmi Eropa Robot Distribution menawarkan mulai €152.990 tanpa PPN, atau RaaS €5.199 per bulan (36 bulan) (diperiksa 10/2026); RobotShop mencantumkan model yang sama €242.000. Penawaran berubah menurut konfigurasi dan lokasi.",
+      "specs": { "weight": "70 kg (tanpa tangan)", "payload": "15 kg dua lengan", "battery": "Baterai ganda · tukar otomatis 3 menit", "runtime": "2,5 jam", "hand": "11 DoF · 7,5 kg per tangan", "display": "Layar wajah bulat 4 inci" },
+      "source": "robot-distribution.com · eu.robotshop.com (diperiksa 10/2026)"
+    },
+    "digit5": {
+      "tag": "Humanoid berjalan untuk gudang logistik",
+      "hl": ["Bertahan 90 menit, isi 9 menit · operasi 20 jam", "Mengangkat berulang 22,7 kg", "Early access paruh pertama 2027"],
+      "badge": "Tidak diumumkan · B2B",
+      "amount": "Harga tidak diumumkan (kontrak RaaS)",
+      "note": "Agility tidak mengumumkan harga dan memasok lewat kontrak RaaS (langganan robot). Angka $8.500 per bulan dan $200.000 untuk pembelian dalam dokumen penawaran saham (S-4, 09/2026) adalah asumsi yang oleh perusahaan sendiri disebut “ilustratif”, bukan harga sebenarnya.",
+      "specs": { "payload": "22,7 kg (50 lb) berulang", "runtime": "90 menit", "charge": "Isi mandiri 9 menit", "release": "Early access paruh pertama 2027 · tersedia umum akhir 2027" },
+      "source": "S-4 Agility · The Robot Report (09/2026)"
+    },
+    "stretch": {
+      "tag": "Robot logistik yang membongkar muatan truk",
+      "hl": ["Hingga 1.000 kardus per jam", "Jangkauan vertikal 3,2 m", "Baterai 16 jam untuk dua shift"],
+      "badge": "Tidak diumumkan · B2B",
+      "amount": "Harga tidak diumumkan (penawaran)",
+      "note": "Boston Dynamics tidak mengumumkan harga Stretch dan menjual lewat penawaran sesuai kondisi lokasi. Stretch Gen 2 diperkenalkan pada 03/11/2026.",
+      "specs": { "payload": "Kardus 23 kg (50 lb)", "rate": "Hingga 1.000 kardus per jam", "reach": "Vertikal 3,2 m / horizontal 1,95 m", "battery": "Hingga 16 jam", "charge": "90% dalam sekitar 75 menit", "size": "Jejak 1 × 1,25 m · 1.500 kg", "vision": "Visi terlatih · tetap bekerja di trailer gelap" },
+      "source": "Pengumuman dan brosur Stretch Gen 2 Boston Dynamics (diperiksa 04/12/2026)"
+    },
+    "yumi": {
+      "tag": "Robot kolaboratif dua lengan yang bekerja di samping orang",
+      "hl": ["14 sumbu · akurasi ulang 0,02 mm", "Tanpa pagar, di samping orang", "Merakit komponen kecil 0,5 kg"],
+      "badge": "Penawaran distributor",
+      "amount": "Mulai €51.000 (tanpa PPN)",
+      "note": "ABB tidak mengumumkan harga daftar. Penjual Jerman Unchained Robotics menjual €51.000 tanpa PPN (diperiksa 10/2026) dan Robotics Center AS menampilkan harga acuan $45.000. Biaya pemasangan dan integrasi terpisah.",
+      "specs": { "payload": "0,5 kg per lengan", "dof": "14 (7×2)", "weight": "38 kg (kontroler terpasang)", "safety": "Deteksi benturan · keselamatan kolaboratif PL b" },
+      "source": "unchainedrobotics.de · roboticscenter.ai (diperiksa 10/2026)"
+    },
+    "go2": {
+      "tag": "Anjing robot yang berlari dan melompat",
+      "hl": ["LiDAR 4D mengenali medan", "Berlari · melompat · salim", "Mulai $1.600 (AIR)"],
+      "badge": "Harga resmi",
+      "amount": "Mulai $1.600",
+      "note": "Toko resmi Unitree (diperiksa 04/12/2026): Go2 AIR $1.600, Pro $2.800, X $4.500. Pajak, ongkir, dan bea masuk terpisah.",
+      "specs": { "weight": "Sekitar 15 kg", "dof": "12", "payload": "Sekitar 7~8 kg (maks. 10~12 kg)", "speed": "2,5~3,7 m/s (per model)", "lidar": "LiDAR 4D 360°×96°", "battery": "8.000 mAh · 1~2 jam", "terrain": "Tangga 15~16 cm · tanjakan 40°" },
+      "source": "shop.unitree.com/products/unitree-go2 · unitree.com/go2 (diperiksa 04/12/2026)"
+    },
+    "aibo": {
+      "tag": "Anjing robot yang kepribadiannya tumbuh",
+      "hl": ["22 sendi · mata OLED", "LTE membuat tetap terhubung di luar", "Wajib paket AI Cloud"],
+      "badge": "Harga resmi · AS",
+      "amount": "$3.199,99 (AS)",
+      "note": "Toko resmi Sony AS mencantumkan MSRP $3.199,99 termasuk paket AI Cloud 3 tahun. Di Jepang, menurut pengumuman 25/06/2026, penjualan berakhir saat stok habis (harga Jepang 272.800 yen termasuk pajak). aibo hanya dijual di beberapa negara.",
+      "specs": { "weight": "Sekitar 2,2 kg", "battery": "Sekitar 120 menit · isi 3 jam", "eyes": "OLED × 2", "net": "LTE · Wi-Fi", "sensor": "Kamera SLAM · ToF · sentuhan", "plan": "Wajib paket AI Cloud (AS termasuk 3 tahun)" },
+      "source": "electronics.sony.com · siaran pers sony.co.jp (diperiksa 04/12/2026)"
+    },
+    "lovot": {
+      "tag": "Robot keluarga untuk dipeluk",
+      "hl": ["Bertatapan mata · 1 miliar ekspresi", "Berat 4,6 kg saat dipeluk", "“Biaya hidup” bulanan terpisah"],
+      "badge": "Harga resmi · Jepang",
+      "amount": "¥599.500 (sekitar $3.890)",
+      "note": "Harga resmi GROOVE X. Sejak 26/10/2026 harganya 599.500 yen (termasuk pajak, biaya, dan ongkir) dan akan naik menjadi 649.000 yen pada 13/01/2027. Selain unit, harus ada kontrak “biaya hidup” 9.900~19.800 yen per bulan yang mencakup perangkat lunak dan perawatan. Angka dolar hanya perkiraan untuk filter.",
+      "specs": { "size": "280 × 450 × 290 mm (saat bergerak)", "weight": "Sekitar 4,6 kg (tanpa pakaian)", "dof": "11 (termasuk 2 roda)", "eyes": "OLED × 2", "ai": "NVIDIA Jetson Orin NX · hingga 100 TOPS", "battery": "LFP 52 Wh · 30~45 menit aktif + 15~30 menit isi", "camera": "Menara hidung · depan hidung · kedalaman", "plan": "Biaya hidup 9.900~19.800 yen per bulan" },
+      "source": "lovot.life · siaran pers GROOVE X (01/09/2026, 27/11/2026)"
+    },
+    "loona": {
+      "tag": "Hewan beroda yang mengobrol dengan GPT",
+      "hl": ["Hewan ekspresif yang berguling", "Obrolan GPT · mata ToF 3D", "$404 (harga daftar $529)"],
+      "badge": "Harga resmi · Diskon",
+      "amount": "$404 (harga daftar $529)",
+      "note": "Harga promosi di toko resmi KEYi AS (diperiksa 03/12/2026), paket Premium dengan dok pengisian dan perlengkapan permainan. Fitur GPT gratis saat ini, tetapi KEYi mengingatkan layanan AI terhubung bisa menjadi berbayar.",
+      "specs": { "weight": "1,1 kg", "display": "Layar wajah LCD 2,4 inci", "sensor": "RGB 720p + ToF 3D", "battery": "1.350 mAh · sekitar 1,5~2 jam", "ai": "Obrolan GPT · 5 TOPS", "coding": "Pemrograman Google Blockly" },
+      "source": "us.keyirobot.com · panduan harga keyirobot.com (diperiksa 03/12/2026)"
+    },
+    "spot": {
+      "tag": "Anjing robot yang berpatroli di lokasi industri",
+      "hl": ["Tangga dan medan berat 1,6 m/s", "Membawa beban 20 kg", "IP54 · -20~55 °C"],
+      "badge": "Tidak diumumkan · B2B",
+      "amount": "Harga tidak diumumkan (penawaran)",
+      "note": "Halaman produk Spot tidak mencantumkan harga dan penjualan hanya lewat penawaran tim penjualan. Spot Explorer Kit berharga resmi $74.500 saat peluncuran 2020, tetapi itu bukan harga sekarang. Pada Oktober 2026, CFO Boston Dynamics mengatakan kepada Fortune bahwa platform dasar sekitar $100.000 dan hingga $300.000 dengan beban.",
+      "specs": { "weight": "33,8 kg (termasuk baterai)", "runtime": "Sekitar 90 menit", "charge": "60 menit", "stair": "Tangga hingga 300 mm" },
+      "source": "bostondynamics.com/products/spot · artikel Fortune (10/2026)"
+    },
+    "anymalx": {
+      "tag": "Anjing robot yang berpatroli di area rawan ledakan",
+      "hl": ["Sertifikasi ATEX Zona 1", "Inspeksi termal · akustik · gas", "IP67 · patroli mandiri"],
+      "badge": "Tidak diumumkan · B2B",
+      "amount": "Harga tidak diumumkan (penawaran per lokasi)",
+      "note": "ANYbotics tidak mengumumkan harga: perusahaan menganalisis rute inspeksi lokasi, menghitung pengembalian investasi (ROI), lalu memberi penawaran per lokasi. Pengiriman pelanggan pertama dimulai 27/10/2026, termasuk Equinor dan DSM-Firmenich.",
+      "specs": { "weight": "60,1 kg (termasuk beban inspeksi)", "runtime": "60~120 menit", "speed": "Hingga 1,0 m/s", "range": "2,5 km per pengisian (tugas normal 1,5 km)", "stair": "Hingga 45° · 230 mm", "cert": "ATEX Zona 1 · IIB T4 · IECEx direncanakan" },
+      "source": "anybotics.com/anymal-x · pengumuman (27/10/2026)"
+    },
+    "b2": {
+      "tag": "Anjing robot industri pengangkut beban berat",
+      "hl": ["Berjalan 40 kg · diam 120 kg", "4~6 jam · IP67", "Torsi sendi 360 N·m"],
+      "badge": "Penawaran distributor",
+      "amount": "Mulai €49.000 (tanpa PPN)",
+      "note": "Unitree tidak mengumumkan harga B2. Integrator resmi Eropa Dart Solutions menawarkan mulai €49.000 tanpa PPN, Stokes Robotics AS mulai $88.900 (diperiksa 10/2026). Harga berubah banyak menurut paket LiDAR dan inspeksi.",
+      "specs": { "weight": "Sekitar 60 kg", "payload": "Berjalan 40 kg+ / diam 120 kg", "runtime": "4~6 jam (lebih dari 20 km)", "speed": "Hingga 6 m/s (konfigurasi khusus)", "torque": "360 N·m per sendi" },
+      "source": "dartsolutions.tech · stokesrobotics.com (diperiksa 10/2026)"
+    },
+    "pepper": {
+      "tag": "Robot resepsionis yang dulu membaca emosi",
+      "hl": ["Robot 121 cm dengan pengenalan emosi", "3 roda segala arah · 12 jam", "Baru dihentikan · di Jepang hanya sewa"],
+      "badge": "Dihentikan",
+      "amount": "Penjualan unit baru berakhir",
+      "note": "Produksi baru berakhir pada 2020–21. Sejak 02/02/2026 SoftBank Robotics Japan menyewakan “Pepper+” yang diperbarui seharga 79.800 yen per bulan dengan kontrak satu tahun. Unit bekas di Inggris £2.000~5.000; penjual AS RobotLAB mencantumkan mulai $32.000. Layanan cloud Eropa ditutup 01/10/2026.",
+      "specs": { "weight": "29 kg", "dof": "20 (20 motor)", "battery": "795 Wh · sekitar 12 jam", "display": "10,1 inci sentuh", "speed": "Hingga 2 km/jam", "move": "3 roda segala arah" },
+      "source": "SoftBank Robotics Japan · ringkasan physicalailab.io (diperbarui 23/11/2026)"
+    }
+  }
+}
