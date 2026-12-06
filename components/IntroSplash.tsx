@@ -19,15 +19,15 @@ const LOGO_MS = CUT_MS * CUT_COUNT; // 2,000ms
 const OUT_MS = LOGO_MS + 440; // 2,440ms — 페이드아웃 시작
 const DONE_MS = LOGO_MS + 880; // 2,880ms
 
-/** 오프닝 컷 순서: 휴머노이드 → 반려·가정 → 산업·특수. 전부 public/images/robots 의 로컬 사진. */
+/** 오프닝 컷 순서: 휴머노이드 → 가정·반려 → 산업·특수. 전부 public/images/robots 의 로컬 사진. */
 const SHOT_IDS = [
-  "atlas",
   "figure03",
-  "optimus",
   "g1",
-  "neo",
-  "lovot",
+  "optimus",
+  "atlas",
   "astro",
+  "lovot",
+  "neo",
   "go2",
   "spot",
   "b2",
