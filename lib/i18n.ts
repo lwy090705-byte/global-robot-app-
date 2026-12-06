@@ -88,6 +88,29 @@ type Dict = {
   trend: string;
   fav: string;
   favTab: string;
+  savedTab: string;
+  segCompare: string;
+  segSaved: string;
+  savedTitle: string;
+  savedLead: string;
+  newsTab: string;
+  newsTitle: string;
+  newsLead: string;
+  newsLive: string;
+  newsLiveNote: string;
+  newsRefresh: string;
+  newsLoading: string;
+  newsError: string;
+  newsRetry: string;
+  newsOpen: string;
+  newsUpdated: string;
+  newsBackup: string;
+  newsEmpty: string;
+  newsCount: string;
+  newsAuto: string;
+  supportTab: string;
+  supportTitle: string;
+  supportLead: string;
   detail: string;
   addCmp: string;
   inCmp: string;
@@ -169,6 +192,29 @@ export const T: Record<Locale, Dict> = {
     trend: "트렌드",
     fav: "찜",
     favTab: "찜",
+    savedTab: "비교·찜",
+    segCompare: "비교함",
+    segSaved: "찜 목록",
+    savedTitle: "비교·찜",
+    savedLead: "담아 둔 로봇을 스펙으로 나란히 비교하거나, ☆로 찜한 로봇을 다시 꺼내 보세요.",
+    newsTab: "뉴스",
+    newsTitle: "글로벌 로봇 뉴스",
+    newsLead: "전 세계 로봇 전문 매체의 새 기사를 1시간마다 자동으로 모아 옵니다.",
+    newsLive: "실시간 글로벌 뉴스",
+    newsLiveNote: "The Robot Report · IEEE Spectrum 자동 수집 · 1시간 캐시",
+    newsRefresh: "새로고침",
+    newsLoading: "뉴스를 불러오는 중…",
+    newsError: "뉴스를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+    newsRetry: "다시 시도",
+    newsOpen: "원문 보기",
+    newsUpdated: "업데이트",
+    newsBackup: "외부 피드가 잠시 응답하지 않아 저장된 백업 목록을 보여 줍니다.",
+    newsEmpty: "표시할 기사가 없어요.",
+    newsCount: "{n}건",
+    newsAuto: "1시간마다 자동 업데이트",
+    supportTab: "후원",
+    supportTitle: "후원 & 프리미엄",
+    supportLead: "Pi로 앱을 후원하고, 맞춤 추천 리포트와 프리미엄 패스를 이용해 보세요.",
     detail: "자세히 보기",
     addCmp: "비교 담기",
     inCmp: "비교함에 있음",
@@ -253,6 +299,29 @@ export const T: Record<Locale, Dict> = {
     trend: "Trend",
     fav: "Saved",
     favTab: "Saved",
+    savedTab: "Saved",
+    segCompare: "Compare",
+    segSaved: "Saved",
+    savedTitle: "Compare & saved",
+    savedLead: "Line up the robots you picked, or bring back the ones you starred.",
+    newsTab: "News",
+    newsTitle: "Global robot news",
+    newsLead: "New stories from robot media around the world, collected automatically every hour.",
+    newsLive: "Live global feed",
+    newsLiveNote: "Auto-collected from The Robot Report and IEEE Spectrum · 1-hour cache",
+    newsRefresh: "Refresh",
+    newsLoading: "Loading news…",
+    newsError: "Couldn't load the news. Please try again in a moment.",
+    newsRetry: "Try again",
+    newsOpen: "Read original",
+    newsUpdated: "Updated",
+    newsBackup: "The external feed isn't responding, so this is the saved backup list.",
+    newsEmpty: "No stories to show.",
+    newsCount: "{n} stories",
+    newsAuto: "Updates hourly",
+    supportTab: "Support",
+    supportTitle: "Support & premium",
+    supportLead: "Back the app with Pi and unlock a tailored report and the premium pass.",
     detail: "Details",
     addCmp: "Compare",
     inCmp: "In compare",

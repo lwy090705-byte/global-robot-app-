@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import RobotCard from "./RobotCard";
 import DetailSheet from "./DetailSheet";
-import CompareView from "./CompareView";
 import TrendView from "./TrendView";
+import NewsView from "./NewsView";
+import SavedView, { type SavedSeg } from "./SavedView";
+import SupportView from "./SupportView";
 import { PiProvider, usePiEnv } from "./PiProvider";
 import { PI_COPY } from "@/lib/piI18n";
 import {
@@ -13,9 +15,10 @@ import {
   CompareIcon,
   GlobeMark,
   GridIcon,
+  HeartIcon,
   HomeIcon,
+  NewsIcon,
   SearchIcon,
-  StarIcon,
   TrendIcon,
 } from "./icons";
 import { CATS, t } from "@/lib/i18n";
@@ -31,12 +34,13 @@ import { PI_PRICE_INITIAL, fetchPiPrice, type PiPriceState } from "@/lib/piPrice
 import type { BudgetId } from "@/lib/robots";
 import type { CategoryId, Locale } from "@/lib/types";
 
-type View = "home" | "compare" | "trend" | "fav";
+type View = "home" | "saved" | "news" | "trend" | "support";
 
 const LANG_KEY = "gr_lang";
 const FAV_KEY = "gr_favs_v1";
 const CMP_KEY = "gr_cmp_v1";
 const VIEW_KEY = "gr_view";
+const SEG_KEY = "gr_saved_seg";
 
 /** 무료 찜 한도. 프리미엄 패스는 무제한. */
 const FREE_FAV_LIMIT = 5;
@@ -61,6 +65,7 @@ function AppShell() {
   const cmpLimit = premium ? CMP_PREMIUM_LIMIT : CMP_FREE_LIMIT;
   const [lang, setLang] = useState<Locale>("ko");
   const [view, setView] = useState<View>("home");
+  const [savedSeg, setSavedSeg] = useState<SavedSeg>("compare");
   const [query, setQuery] = useState("");
   const [budget, setBudget] = useState<BudgetId>("all");
   const [cat, setCat] = useState<CategoryId | "all">("all");
@@ -81,9 +86,23 @@ function AppShell() {
     setFavs(readList(FAV_KEY));
     setCompare(readList(CMP_KEY).slice(0, CMP_PREMIUM_LIMIT));
     const storedView = sessionStorage.getItem(VIEW_KEY);
-    if (storedView === "home" || storedView === "compare" || storedView === "trend" || storedView === "fav") {
+    if (
+      storedView === "home" ||
+      storedView === "saved" ||
+      storedView === "news" ||
+      storedView === "trend" ||
+      storedView === "support"
+    ) {
       setView(storedView);
+    } else if (storedView === "compare") {
+      setView("saved");
+      setSavedSeg("compare");
+    } else if (storedView === "fav") {
+      setView("saved");
+      setSavedSeg("fav");
     }
+    const storedSeg = sessionStorage.getItem(SEG_KEY);
+    if (storedSeg === "compare" || storedSeg === "fav") setSavedSeg(storedSeg);
     setReady(true);
   }, []);
 
@@ -112,7 +131,8 @@ function AppShell() {
   useEffect(() => {
     if (!ready) return;
     sessionStorage.setItem(VIEW_KEY, view);
-  }, [view, ready]);
+    sessionStorage.setItem(SEG_KEY, savedSeg);
+  }, [view, savedSeg, ready]);
 
   /* ── Pi 시세 (서버에서 5분 캐시, 실패하면 표시하지 않음) ── */
   useEffect(() => {
@@ -243,27 +263,29 @@ function AppShell() {
           </div>
         </header>
 
-        <section className="searchBar" aria-label={copy.search}>
-          <div className="search">
-            <SearchIcon />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => onSearch(e.target.value)}
-              placeholder={copy.search}
-              aria-label={copy.search}
-              autoComplete="off"
-            />
-            <button
-              type="button"
-              className={`clear ${query ? "show" : ""}`}
-              onClick={() => setQuery("")}
-              aria-label={copy.reset}
-            >
-              ×
-            </button>
-          </div>
-        </section>
+        {view !== "news" && view !== "support" ? (
+          <section className="searchBar" aria-label={copy.search}>
+            <div className="search">
+              <SearchIcon />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => onSearch(e.target.value)}
+                placeholder={copy.search}
+                aria-label={copy.search}
+                autoComplete="off"
+              />
+              <button
+                type="button"
+                className={`clear ${query ? "show" : ""}`}
+                onClick={() => setQuery("")}
+                aria-label={copy.reset}
+              >
+                ×
+              </button>
+            </div>
+          </section>
+        ) : null}
 
         {view === "home" ? (
           <section className="controls" aria-label={`${copy.budget} · ${copy.cat}`}>
@@ -386,63 +408,30 @@ function AppShell() {
             )
           ) : null}
 
-          {view === "compare" ? (
-            <CompareView
-              robots={compareRobots}
+          {view === "saved" ? (
+            <SavedView
+              seg={savedSeg}
+              onSeg={setSavedSeg}
+              saved={saved}
+              compareRobots={compareRobots}
               lang={lang}
               piPrice={piPrice}
               premium={premium}
               limit={cmpLimit}
-              onOpenStore={() => setView("trend")}
+              onOpenStore={() => setView("support")}
               onRemove={(id) => setCompare((prev) => prev.filter((x) => x !== id))}
               onGoHome={goHome}
+              onOpen={setOpenId}
+              onToggleFav={toggleFav}
+              onToggleCompare={toggleCompare}
             />
           ) : null}
 
+          {view === "news" ? <NewsView lang={lang} /> : null}
+
           {view === "trend" ? <TrendView lang={lang} piPrice={piPrice} /> : null}
 
-          {view === "fav" ? (
-            saved.length ? (
-              <>
-                <div className="panel slim">
-                  <h2>
-                    {copy.favOn} · {saved.length}
-                  </h2>
-                  <p className="lead">
-                    {lang === "ko"
-                      ? "⋆ 버튼으로 담은 로봇입니다. 비교함에 담아 스펙을 나란히 볼 수도 있어요."
-                      : "Robots you starred. Add two of them to compare side by side."}
-                  </p>
-                </div>
-                <div className="grid">
-                  {saved.map((robot) => (
-                    <RobotCard
-                      key={robot.id}
-                      robot={robot}
-                      lang={lang}
-                      piUsd={piPrice.usd}
-                      fav
-                      inCompare={compare.includes(robot.id)}
-                      onOpen={setOpenId}
-                      onToggleFav={toggleFav}
-                      onToggleCompare={toggleCompare}
-                    />
-                  ))}
-                </div>
-              </>
-            ) : (
-              <div className="panel">
-                <div className="empty">
-                  <div className="ico">☆</div>
-                  <h3>{copy.favEmptyT}</h3>
-                  <p>{copy.favEmptyP}</p>
-                  <button type="button" className="btn" onClick={goHome}>
-                    {copy.goHome}
-                  </button>
-                </div>
-              </div>
-            )
-          ) : null}
+          {view === "support" ? <SupportView lang={lang} /> : null}
         </main>
       </div>
 
@@ -451,9 +440,15 @@ function AppShell() {
           {(
             [
               { id: "home" as View, label: copy.home, icon: <HomeIcon />, count: 0 },
-              { id: "compare" as View, label: copy.compare, icon: <CompareIcon />, count: compare.length },
+              {
+                id: "saved" as View,
+                label: copy.savedTab,
+                icon: <CompareIcon />,
+                count: compare.length + saved.length,
+              },
+              { id: "news" as View, label: copy.newsTab, icon: <NewsIcon />, count: 0 },
               { id: "trend" as View, label: copy.trend, icon: <TrendIcon />, count: 0 },
-              { id: "fav" as View, label: copy.favTab, icon: <StarIcon />, count: saved.length },
+              { id: "support" as View, label: copy.supportTab, icon: <HeartIcon />, count: 0 },
             ] as const
           ).map((tab) => (
             <button

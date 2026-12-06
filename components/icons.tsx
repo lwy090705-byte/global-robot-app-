@@ -49,6 +49,33 @@ export function TrendIcon() {
   );
 }
 
+export function NewsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 5.5h12.5A2.5 2.5 0 0 1 19 8v11.5H6.5A2.5 2.5 0 0 1 4 17Z" />
+      <path d="M19 9.5h1.5V17a2 2 0 0 1-2 2" />
+      <path d="M7.2 9.2h6.4M7.2 12.4h6.4M7.2 15.6h4" />
+    </svg>
+  );
+}
+
+export function HeartIcon() {
+  return (
+    <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 20.3S3.8 15.6 3.8 9.7A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8.2 2.4c0 5.9-8.2 10.6-8.2 10.6Z" />
+    </svg>
+  );
+}
+
+export function RefreshIcon() {
+  return (
+    <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+      <path d="M20 4v4.4h-4.4" />
+    </svg>
+  );
+}
+
 export function CameraIcon() {
   return (
     <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

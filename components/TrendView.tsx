@@ -5,7 +5,6 @@ import { DATA_UPDATED, ROBOTS, formatUsdRate } from "@/lib/robots";
 import type { PiPriceState } from "@/lib/piPrice";
 import type { Locale, PriceStatus } from "@/lib/types";
 import { usePiEnv } from "./PiProvider";
-import PiStore from "./PiStore";
 
 const CARDS: Array<{ ko: [string, string]; en: [string, string] }> = [
   {
@@ -97,8 +96,6 @@ export default function TrendView({ lang, piPrice }: Props) {
           <span>{copy.statOfficial}</span>
         </div>
       </div>
-
-      <PiStore lang={lang} />
 
       {CARDS.map((card, i) => (
         <div className="tcard" key={card.ko[0]}>

@@ -1,0 +1,139 @@
+{
+  "updated": "2026-12-07",
+  "curatedTitle": {
+    "ko": "금주의 주목 소식",
+    "en": "This week's highlights"
+  },
+  "curatedNote": {
+    "ko": "매주 월요일 주간 점검 때 갱신하는 큐레이션입니다. 아래 실시간 피드는 자동으로 채워집니다.",
+    "en": "Curated by hand every Monday. The live feed below updates on its own."
+  },
+  "curated": [
+    {
+      "id": "cur-2026-12-03-agility-digit-usaf",
+      "tag": { "ko": "휴머노이드", "en": "Humanoid" },
+      "title": {
+        "ko": "미 공군, 애질리티 'Digit' 휴머노이드로 항공기 점검 시험",
+        "en": "U.S. Air Force to test Agility's Digit humanoid in aircraft inspections"
+      },
+      "summary": {
+        "ko": "애질리티 로보틱스의 Digit 휴머노이드가 미 공군의 항공기 점검에 투입됩니다. 기존 아실론 로보틱스 플랫폼과 함께 정밀한 손작업을 맡는 시험이라, 휴머노이드가 '전시용'에서 실제 정비 현장으로 넘어가는 사례로 볼 수 있습니다.",
+        "en": "Agility's Digit will handle detailed, hands-on work for U.S. Air Force aircraft inspections alongside Asylon Robotics' existing platforms — a step from demo humanoids to real maintenance work."
+      },
+      "source": "The Robot Report",
+      "publishedAt": "2026-12-03T22:58:50Z",
+      "url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/"
+    },
+    {
+      "id": "cur-2026-12-02-realsense-cognex",
+      "tag": { "ko": "머신비전", "en": "Machine vision" },
+      "title": {
+        "ko": "리얼센스, 코그넥스에 5억 달러에 인수",
+        "en": "RealSense joins Cognex in a $500 million deal"
+      },
+      "summary": {
+        "ko": "인텔에서 분사한 지 17개월 만에 리얼센스가 코그넥스에 5억 달러로 인수됩니다. 2028년 기업공개(IPO)를 준비하던 회사가 머신비전 대기업에 합류하는 것으로, 로봇용 깊이 카메라 시장의 판이 다시 짜이는 신호입니다.",
+        "en": "Less than 17 months after spinning out of Intel, RealSense is joining Cognex for $500 million instead of the 2028 IPO it had been preparing — a reshuffle in robot depth sensing."
+      },
+      "source": "The Robot Report",
+      "publishedAt": "2026-12-02T13:00:33Z",
+      "url": "https://www.therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another/"
+    },
+    {
+      "id": "cur-2026-11-30-china-export-controls",
+      "tag": { "ko": "정책·공급망", "en": "Policy" },
+      "title": {
+        "ko": "중국, 로봇·부품·소프트웨어 수출 통제 시행",
+        "en": "China imposes export controls on robotics"
+      },
+      "summary": {
+        "ko": "중국이 일부 로봇과 부품, 소프트웨어, 관련 기술에 수출 통제를 걸었습니다. 글로벌 공급망과 국제 협력에 차질이 예상돼, 중국산 부품 비중이 높은 로봇 가격·납기에도 영향을 줄 수 있습니다.",
+        "en": "China's new export controls on certain robots, components, software and enabling technologies could disrupt global supply chains and complicate international robotics collaboration."
+      },
+      "source": "The Robot Report",
+      "publishedAt": "2026-11-30T21:04:29Z",
+      "url": "https://www.therobotreport.com/china-imposes-export-controls-on-robotics/"
+    },
+    {
+      "id": "cur-2026-12-04-inbolt-ur-gen7",
+      "tag": { "ko": "산업 자동화", "en": "Industrial" },
+      "title": {
+        "ko": "인볼트 3D 비전, 유니버설 로봇 'Gen 7' 컨트롤러에서 바로 구동",
+        "en": "Inbolt 3D vision runs on Universal Robots' Gen 7 controller"
+      },
+      "summary": {
+        "ko": "유니버설 로봇 고객이 나사 체결, 머신 텐딩, 랙 적재, 디팔레타이징에 인볼트의 3D 비전을 추가 장비 없이 쓸 수 있게 됐습니다. 협동로봇에 비전을 붙이는 진입장벽이 낮아지는 변화입니다.",
+        "en": "UR customers can now use Inbolt's 3D vision for screwdriving, machine tending, rack loading and depalletizing directly on the Gen 7 controller, lowering the barrier to vision-guided cobots."
+      },
+      "source": "The Robot Report",
+      "publishedAt": "2026-12-04T19:25:21Z",
+      "url": "https://www.therobotreport.com/inbolt-3d-vision-runs-on-universal-robots-gen-7-controller/"
+    }
+  ],
+  "fallback": [
+    {
+      "id": "fb-2026-12-05-perception-mobile-robots",
+      "title": "How to choose the right perception for mobile robots",
+      "summary": "Orbbec's VP of Engineering shares where 3D lidar, a depth camera, or a combination can offer the greatest practical value for mobile robots.",
+      "source": "The Robot Report",
+      "publishedAt": "2026-12-05T16:01:05Z",
+      "url": "https://www.therobotreport.com/how-to-choose-the-right-perception-for-mobile-robots/"
+    },
+    {
+      "id": "fb-2026-12-04-inbolt-ur-gen7",
+      "title": "Inbolt 3D vision runs on Universal Robots' Gen 7 controller",
+      "summary": "UR customers can use Inbolt's technology for tasks ranging from screwdriving and machine tending to rack loading and depalletizing.",
+      "source": "The Robot Report",
+      "publishedAt": "2026-12-04T19:25:21Z",
+      "url": "https://www.therobotreport.com/inbolt-3d-vision-runs-on-universal-robots-gen-7-controller/"
+    },
+    {
+      "id": "fb-2026-12-04-video-friday-hug",
+      "title": "Video Friday: The Robot You’ll Want to Hug",
+      "summary": "Video Friday is IEEE Spectrum's weekly selection of robotics videos, plus a calendar of upcoming robotics events.",
+      "source": "IEEE Spectrum",
+      "publishedAt": "2026-12-04T17:00:01Z",
+      "url": "https://spectrum.ieee.org/video-friday-general-purpose-robot"
+    },
+    {
+      "id": "fb-2026-12-03-agility-digit-usaf",
+      "title": "U.S. Air Force to test Agility’s Digit humanoid in aircraft inspections",
+      "summary": "Agility's Digit humanoid will be handling detailed, hands-on work to complement Asylon Robotics' existing platforms.",
+      "source": "The Robot Report",
+      "publishedAt": "2026-12-03T22:58:50Z",
+      "url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/"
+    },
+    {
+      "id": "fb-2026-12-02-enchanted-tools",
+      "title": "Enchanted Tools enters liquidation, seeks buyer",
+      "summary": "Enchanted Tools said it will continue operating through mid-December after failing to close a funding round. Bids are due Dec. 11.",
+      "source": "The Robot Report",
+      "publishedAt": "2026-12-02T17:34:07Z",
+      "url": "https://www.therobotreport.com/enchanted-tools-enters-liquidation-seeks-buyer/"
+    },
+    {
+      "id": "fb-2026-12-02-realsense-cognex",
+      "title": "RealSense left one big company. Why is it joining another?",
+      "summary": "Less than 17 months after spinning out of Intel, RealSense is joining Cognex in a $500 million deal.",
+      "source": "The Robot Report",
+      "publishedAt": "2026-12-02T13:00:33Z",
+      "url": "https://www.therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another/"
+    },
+    {
+      "id": "fb-2026-11-30-china-export-controls",
+      "title": "China imposes export controls on robotics",
+      "summary": "China's new export controls on certain robots, components, software, and enabling technologies could disrupt global supply chains.",
+      "source": "The Robot Report",
+      "publishedAt": "2026-11-30T21:04:29Z",
+      "url": "https://www.therobotreport.com/china-imposes-export-controls-on-robotics/"
+    },
+    {
+      "id": "fb-2026-11-25-darpa-triage",
+      "title": "How DARPA Challenged Teams to Bring Robots Into Disaster Triage",
+      "summary": "Ten teams gathered at Disaster City in Texas for a nine-day competition on how robots and humans work together in disaster response.",
+      "source": "IEEE Spectrum",
+      "publishedAt": "2026-11-25T15:00:03Z",
+      "url": "https://spectrum.ieee.org/darpa-triage-challenge-final-robots"
+    }
+  ]
+}
