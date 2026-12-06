@@ -288,9 +288,15 @@ export async function GET() {
 }
 
 function respond(payload: NewsResponse) {
+  // Vercel CDN은 s-maxage 대신 CDN-Cache-Control을 따른다. 둘 다 보내 1시간 캐시를 보장한다.
+  const cache = payload.live
+    ? "public, s-maxage=3600, stale-while-revalidate=900"
+    : "public, s-maxage=120, stale-while-revalidate=60";
   return NextResponse.json(payload, {
-    headers: payload.live
-      ? { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=900" }
-      : { "Cache-Control": "public, s-maxage=120, stale-while-revalidate=60" },
+    headers: {
+      "Cache-Control": cache,
+      "CDN-Cache-Control": cache,
+      "Vercel-CDN-Cache-Control": cache,
+    },
   });
 }
