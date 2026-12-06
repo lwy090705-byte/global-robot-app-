@@ -8,6 +8,12 @@ import TrendView from "./TrendView";
 import NewsView from "./NewsView";
 import SavedView, { type SavedSeg } from "./SavedView";
 import SupportView from "./SupportView";
+import BuilderView from "./BuilderView";
+import RankStrip from "./RankStrip";
+import RankPanel from "./RankPanel";
+import ReportModal from "./ReportModal";
+import SiteFooter from "./SiteFooter";
+import { RankProvider, useRank } from "./RankProvider";
 import { PiProvider, usePiEnv } from "./PiProvider";
 import { PI_COPY } from "@/lib/piI18n";
 import {
@@ -29,7 +35,7 @@ import { PI_PRICE_INITIAL, fetchPiPrice, type PiPriceState } from "@/lib/piPrice
 import type { BudgetId } from "@/lib/robots";
 import { LOCALE_CODES, LOCALE_NAMES, LOCALES, isLocale, type CategoryId, type Locale } from "@/lib/types";
 
-type View = "home" | "saved" | "news" | "trend" | "support";
+type View = "home" | "saved" | "news" | "trend" | "support" | "design";
 
 const LANG_KEY = "gr_lang";
 const FAV_KEY = "gr_favs_v1";
@@ -56,6 +62,7 @@ function readList(key: string): string[] {
 
 function AppShell() {
   const pi = usePiEnv();
+  const rank = useRank();
   const premium = pi.entitlements.premium;
   const cmpLimit = premium ? CMP_PREMIUM_LIMIT : CMP_FREE_LIMIT;
   const [lang, setLang] = useState<Locale>("ko");
@@ -72,6 +79,8 @@ function AppShell() {
   const [favs, setFavs] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [rankOpen, setRankOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [toast, setToast] = useState("");
   const [piPrice, setPiPrice] = useState<PiPriceState>(PI_PRICE_INITIAL);
   const [ready, setReady] = useState(false);
@@ -96,7 +105,8 @@ function AppShell() {
       storedView === "saved" ||
       storedView === "news" ||
       storedView === "trend" ||
-      storedView === "support"
+      storedView === "support" ||
+      storedView === "design"
     ) {
       setView(storedView);
     } else if (storedView === "compare") {
@@ -209,20 +219,29 @@ function AppShell() {
 
   const toggleCompare = useCallback(
     (id: string) => {
-      setCompare((prev) => {
-        if (prev.includes(id)) {
-          showToast(copy.cmpRemoved);
-          return prev.filter((x) => x !== id);
-        }
-        if (prev.length >= cmpLimit) {
-          showToast(premium ? tx(PI_COPY.cmpLimitPremium, lang) : copy.cmpLimit);
-          return prev;
-        }
-        showToast(copy.cmpAdded);
-        return [...prev, id];
-      });
+      if (compare.includes(id)) {
+        setCompare((prev) => prev.filter((x) => x !== id));
+        showToast(copy.cmpRemoved);
+        return;
+      }
+      if (compare.length >= cmpLimit) {
+        showToast(premium ? tx(PI_COPY.cmpLimitPremium, lang) : copy.cmpLimit);
+        return;
+      }
+      setCompare((prev) => [...prev, id]);
+      rank.award();
+      showToast(copy.cmpAdded);
     },
-    [cmpLimit, copy.cmpAdded, copy.cmpLimit, copy.cmpRemoved, lang, premium, showToast],
+    [cmpLimit, compare, copy.cmpAdded, copy.cmpLimit, copy.cmpRemoved, lang, premium, rank, showToast],
+  );
+
+  /* 로봇 상세를 열면 경험치를 소소하게 적립한다(하루 상한까지). */
+  const openRobot = useCallback(
+    (id: string) => {
+      setOpenId(id);
+      rank.award();
+    },
+    [rank],
   );
 
   const filtered = useMemo(() => {
@@ -258,7 +277,7 @@ function AppShell() {
 
   const saved = useMemo(() => ROBOTS.filter((r) => favs.includes(r.id)), [favs]);
   const compareRobots = useMemo(() => ROBOTS.filter((r) => compare.includes(r.id)), [compare]);
-  const openRobot = openId ? ROBOTS.find((r) => r.id === openId) ?? null : null;
+  const openRobots = openId ? ROBOTS.find((r) => r.id === openId) ?? null : null;
 
   const goHome = () => setView("home");
 
@@ -354,7 +373,7 @@ function AppShell() {
           </div>
         </header>
 
-        {view !== "news" && view !== "support" ? (
+        {view !== "news" && view !== "support" && view !== "design" ? (
           <section className="searchBar" aria-label={copy.search}>
             <div className="search">
               <SearchIcon />
@@ -376,6 +395,15 @@ function AppShell() {
               </button>
             </div>
           </section>
+        ) : null}
+
+        {view === "home" ? (
+          <RankStrip
+            lang={lang}
+            onOpen={() => setRankOpen(true)}
+            onDesign={() => setView("design")}
+            onToast={showToast}
+          />
         ) : null}
 
         {view === "home" ? (
@@ -495,7 +523,7 @@ function AppShell() {
                     piUsd={piPrice.usd}
                     fav={favs.includes(robot.id)}
                     inCompare={compare.includes(robot.id)}
-                    onOpen={setOpenId}
+                    onOpen={openRobot}
                     onToggleFav={toggleFav}
                     onToggleCompare={toggleCompare}
                   />
@@ -533,7 +561,7 @@ function AppShell() {
               onOpenStore={() => setView("support")}
               onRemove={(id) => setCompare((prev) => prev.filter((x) => x !== id))}
               onGoHome={goHome}
-              onOpen={setOpenId}
+              onOpen={openRobot}
               onToggleFav={toggleFav}
               onToggleCompare={toggleCompare}
             />
@@ -543,8 +571,18 @@ function AppShell() {
 
           {view === "trend" ? <TrendView lang={lang} piPrice={piPrice} /> : null}
 
-          {view === "support" ? <SupportView lang={lang} /> : null}
+          {view === "support" ? (
+            <SupportView
+              lang={lang}
+              onOpenRank={() => setRankOpen(true)}
+              onOpenDesign={() => setView("design")}
+            />
+          ) : null}
+
+          {view === "design" ? <BuilderView lang={lang} onBack={goHome} onToast={showToast} /> : null}
         </main>
+
+        <SiteFooter lang={lang} />
       </div>
 
       <nav className="dock" aria-label="Main">
@@ -566,7 +604,7 @@ function AppShell() {
             <button
               key={tab.id}
               type="button"
-              className={`dockTab ${view === tab.id ? "on" : ""}`}
+              className={`dockTab ${view === tab.id || (tab.id === "home" && view === "design") ? "on" : ""}`}
               onClick={() => setView(tab.id)}
               aria-current={view === tab.id ? "page" : "false"}
             >
@@ -580,16 +618,38 @@ function AppShell() {
         </div>
       </nav>
 
-      {openRobot ? (
+      {openRobots ? (
         <DetailSheet
-          robot={openRobot}
+          robot={openRobots}
           lang={lang}
           piPrice={piPrice}
-          fav={favs.includes(openRobot.id)}
-          inCompare={compare.includes(openRobot.id)}
+          fav={favs.includes(openRobots.id)}
+          inCompare={compare.includes(openRobots.id)}
           onClose={() => setOpenId(null)}
           onToggleFav={toggleFav}
           onToggleCompare={toggleCompare}
+        />
+      ) : null}
+
+      {rankOpen ? (
+        <RankPanel
+          lang={lang}
+          onClose={() => setRankOpen(false)}
+          onDesign={() => {
+            setRankOpen(false);
+            setView("design");
+          }}
+          onOpenReport={() => setReportOpen(true)}
+          onToast={showToast}
+        />
+      ) : null}
+
+      {reportOpen ? (
+        <ReportModal
+          lang={lang}
+          onClose={() => setReportOpen(false)}
+          ticketCount={rank.state.tickets}
+          onUseTicket={rank.consumeTicket}
         />
       ) : null}
 
@@ -603,7 +663,9 @@ function AppShell() {
 export default function App() {
   return (
     <PiProvider>
-      <AppShell />
+      <RankProvider>
+        <AppShell />
+      </RankProvider>
     </PiProvider>
   );
 }

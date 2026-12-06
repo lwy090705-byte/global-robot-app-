@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { STATUS, t, tx } from "@/lib/i18n";
 import { PI_COPY } from "@/lib/piI18n";
+import { fill, rc } from "@/lib/rankI18n";
 import { canReadReport, findProduct } from "@/lib/piProducts";
 import { photoOf } from "@/lib/photos";
 import {
@@ -23,20 +24,27 @@ import { usePiEnv } from "./PiProvider";
 type Props = {
   lang: Locale;
   onClose: () => void;
+  /** 7일 연속 출석으로 받은 무료 열람권 수 */
+  ticketCount?: number;
+  /** 열람권 1장 사용 — 성공하면 true */
+  onUseTicket?: () => boolean;
 };
 
 const REPORT_PRODUCT = findProduct("custom_report_05pi");
 
-export default function ReportModal({ lang, onClose }: Props) {
+export default function ReportModal({ lang, onClose, ticketCount = 0, onUseTicket }: Props) {
   const copy = PI_COPY;
   const ui = t(lang);
+  const rankCopy = rc(lang);
   const pi = usePiEnv();
   const [purpose, setPurpose] = useState<ReportPurpose>("home");
   const [budget, setBudget] = useState<ReportBudget>("u2000");
   const [message, setMessage] = useState<"paid" | "cancelled" | "failed" | "">("");
   const [mounted, setMounted] = useState(false);
+  /** 이 화면에서 무료 열람권을 쓴 경우 — 결제 권한과 같은 깊이로 내용을 연다 */
+  const [ticketUsed, setTicketUsed] = useState(false);
 
-  const entitled = canReadReport(pi.entitlements);
+  const entitled = canReadReport(pi.entitlements) || ticketUsed;
   const paying = pi.payingProductId === "custom_report_05pi";
   const picks = useMemo(() => recommendRobots(purpose, budget, lang, 3), [purpose, budget, lang]);
 
@@ -200,6 +208,20 @@ export default function ReportModal({ lang, onClose }: Props) {
               <p className="lead" style={{ margin: "0 0 8px" }}>
                 {tx(copy.lockedNote, lang)}
               </p>
+              {ticketCount > 0 && onUseTicket ? (
+                <button
+                  type="button"
+                  className="btn ticketUseBtn"
+                  onClick={() => {
+                    if (onUseTicket()) {
+                      setTicketUsed(true);
+                      setMessage("");
+                    }
+                  }}
+                >
+                  🎟️ {fill(rankCopy.ticketUse, { n: ticketCount })}
+                </button>
+              ) : null}
               {pi.status === "ready" ? (
                 <button type="button" className="btn storeBtn" onClick={() => void buy()} disabled={paying}>
                   {paying
