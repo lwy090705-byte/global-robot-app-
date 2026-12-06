@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import RobotCard from "./RobotCard";
 import DetailSheet from "./DetailSheet";
 import TrendView from "./TrendView";
@@ -59,7 +60,9 @@ function AppShell() {
   const cmpLimit = premium ? CMP_PREMIUM_LIMIT : CMP_FREE_LIMIT;
   const [lang, setLang] = useState<Locale>("ko");
   const [langOpen, setLangOpen] = useState(false);
+  const [langPos, setLangPos] = useState<{ top: number; right: number } | null>(null);
   const langBox = useRef<HTMLDivElement | null>(null);
+  const langMenu = useRef<HTMLDivElement | null>(null);
   const [view, setView] = useState<View>("home");
   const [savedSeg, setSavedSeg] = useState<SavedSeg>("compare");
   const [query, setQuery] = useState("");
@@ -114,11 +117,13 @@ function AppShell() {
     document.documentElement.lang = lang;
   }, [lang, ready]);
 
-  /* 언어 선택기 바깥을 누르거나 Esc를 누르면 닫는다. */
+  /* 언어 선택기 바깥을 누르거나 Esc를 누르면 닫는다. 메뉴는 body로 포털되므로 따로 확인한다. */
   useEffect(() => {
     if (!langOpen) return;
     const onDown = (e: MouseEvent) => {
-      if (langBox.current && !langBox.current.contains(e.target as Node)) setLangOpen(false);
+      const target = e.target as Node;
+      if (langBox.current?.contains(target) || langMenu.current?.contains(target)) return;
+      setLangOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLangOpen(false);
@@ -130,6 +135,18 @@ function AppShell() {
       document.removeEventListener("keydown", onKey);
     };
   }, [langOpen]);
+
+  /* 메뉴는 히어로의 잘림·검색창 겹침을 피하려고 body로 포털해 버튼 바로 아래에 띄운다. */
+  const openLangMenu = () => {
+    if (langOpen) {
+      setLangOpen(false);
+      return;
+    }
+    const rect = langBox.current?.getBoundingClientRect();
+    if (!rect) return;
+    setLangPos({ top: rect.bottom + 6, right: Math.max(10, window.innerWidth - rect.right) });
+    setLangOpen(true);
+  };
 
   useEffect(() => {
     if (!ready) return;
@@ -274,7 +291,7 @@ function AppShell() {
                 className="langCurrent"
                 aria-haspopup="listbox"
                 aria-expanded={langOpen}
-                onClick={() => setLangOpen((v) => !v)}
+                onClick={openLangMenu}
               >
                 <span className="globe" aria-hidden="true">
                   🌐
@@ -284,27 +301,36 @@ function AppShell() {
                   ▾
                 </span>
               </button>
-              {langOpen ? (
-                <div className="langMenu" role="listbox" aria-label={copy.langLabel}>
-                  {LOCALES.map((code) => (
-                    <button
-                      key={code}
-                      type="button"
-                      role="option"
-                      aria-selected={lang === code}
-                      className={lang === code ? "on" : ""}
-                      onClick={() => {
-                        setLang(code);
-                        setLangOpen(false);
-                      }}
+              {langOpen && langPos
+                ? createPortal(
+                    <div
+                      className="langMenu"
+                      role="listbox"
+                      aria-label={copy.langLabel}
+                      ref={langMenu}
+                      style={{ position: "fixed", top: langPos.top, right: langPos.right }}
                     >
-                      <b>{LOCALE_CODES[code]}</b>
-                      <span>{LOCALE_NAMES[code]}</span>
-                      <i aria-hidden="true">{lang === code ? "✓" : ""}</i>
-                    </button>
-                  ))}
-                </div>
-              ) : null}
+                      {LOCALES.map((code) => (
+                        <button
+                          key={code}
+                          type="button"
+                          role="option"
+                          aria-selected={lang === code}
+                          className={lang === code ? "on" : ""}
+                          onClick={() => {
+                            setLang(code);
+                            setLangOpen(false);
+                          }}
+                        >
+                          <b>{LOCALE_CODES[code]}</b>
+                          <span>{LOCALE_NAMES[code]}</span>
+                          <i aria-hidden="true">{lang === code ? "✓" : ""}</i>
+                        </button>
+                      ))}
+                    </div>,
+                    document.body,
+                  )
+                : null}
             </div>
 
             <div className="heroCopy">

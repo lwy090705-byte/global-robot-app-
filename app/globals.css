@@ -3420,11 +3420,11 @@ table.cmp .rm {
   transform: rotate(180deg);
 }
 
-.lang .langMenu {
+.langMenu {
   position: absolute;
   top: calc(100% + 7px);
   right: 0;
-  z-index: 40;
+  z-index: 200;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2px;
@@ -3438,7 +3438,7 @@ table.cmp .rm {
   -webkit-backdrop-filter: blur(14px);
 }
 
-.lang .langMenu button {
+.langMenu button {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -3452,7 +3452,7 @@ table.cmp .rm {
   text-align: left;
 }
 
-.lang .langMenu button b {
+.langMenu button b {
   flex: none;
   width: 22px;
   font-size: 9.5px;
@@ -3461,26 +3461,26 @@ table.cmp .rm {
   color: #6f9fc9;
 }
 
-.lang .langMenu button span {
+.langMenu button span {
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.lang .langMenu button i {
+.langMenu button i {
   flex: none;
   font-style: normal;
   font-size: 10px;
   color: var(--cyan2);
 }
 
-.lang .langMenu button:hover {
+.langMenu button:hover {
   background: rgba(120, 225, 255, 0.1);
   color: #eaf7ff;
 }
 
-.lang .langMenu button.on {
+.langMenu button.on {
   background: linear-gradient(180deg, rgba(142, 244, 255, 0.22), rgba(42, 170, 255, 0.16));
   color: #eaf7ff;
 }
@@ -3503,7 +3503,7 @@ table.cmp .rm {
     font-size: 11px;
   }
 
-  .lang .langMenu {
+  .langMenu {
     width: 262px;
   }
 }
