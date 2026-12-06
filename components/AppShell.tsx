@@ -18,6 +18,7 @@ import {
   HeartIcon,
   HomeIcon,
   NewsIcon,
+  RocketIcon,
   SearchIcon,
   TrendIcon,
 } from "./icons";
@@ -26,7 +27,9 @@ import {
   BUDGETS,
   DATA_UPDATED,
   ROBOTS,
+  UPCOMING,
   countByBudget,
+  isUpcoming,
   pricePass,
   searchHaystack,
 } from "@/lib/robots";
@@ -69,6 +72,7 @@ function AppShell() {
   const [query, setQuery] = useState("");
   const [budget, setBudget] = useState<BudgetId>("all");
   const [cat, setCat] = useState<CategoryId | "all">("all");
+  const [upcomingOnly, setUpcomingOnly] = useState(false);
   const [favs, setFavs] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -192,12 +196,33 @@ function AppShell() {
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return ROBOTS.filter((robot) => {
+      if (upcomingOnly && !isUpcoming(robot)) return false;
       if (cat !== "all" && robot.cat !== cat) return false;
       if (!pricePass(robot, budget)) return false;
       if (!needle) return true;
       return searchHaystack(robot).includes(needle);
     });
-  }, [budget, cat, query]);
+  }, [budget, cat, query, upcomingOnly]);
+
+  /* 필터를 한 번에 되돌린다 — 0개일 때 눈에 띄는 버튼과 상단 칩이 같이 쓴다. */
+  const resetFilters = useCallback(() => {
+    setQuery("");
+    setBudget("all");
+    setCat("all");
+    setUpcomingOnly(false);
+  }, []);
+
+  const budgetLabel = (id: BudgetId) =>
+    id === "all" ? copy.all : id === "b2b" ? copy.b2b : id === "u2000" ? copy.u2000 : copy.u20000;
+
+  const filtersActive =
+    query.trim() !== "" || budget !== "all" || cat !== "all" || upcomingOnly;
+  const activeFilters = [
+    cat !== "all" ? CATS[cat][lang] : null,
+    budget !== "all" ? budgetLabel(budget) : null,
+    upcomingOnly ? copy.upcoming : null,
+    query.trim() ? `“${query.trim()}”` : null,
+  ].filter((value): value is string => Boolean(value));
 
   const saved = useMemo(() => ROBOTS.filter((r) => favs.includes(r.id)), [favs]);
   const compareRobots = useMemo(() => ROBOTS.filter((r) => compare.includes(r.id)), [compare]);
@@ -296,8 +321,7 @@ function AppShell() {
               </div>
               <div className="chips">
                 {BUDGETS.map((id) => {
-                  const label =
-                    id === "all" ? copy.all : id === "b2b" ? copy.b2b : id === "u2000" ? copy.u2000 : copy.u20000;
+                  const label = budgetLabel(id);
                   return (
                     <button
                       key={id}
@@ -339,6 +363,32 @@ function AppShell() {
                 )}
               </div>
             </div>
+
+            <div className="fblock">
+              <div className="filterLabel">
+                <RocketIcon />
+                {copy.releaseFilter}
+              </div>
+              <div className="chips">
+                <button
+                  type="button"
+                  className={`chip ${upcomingOnly ? "" : "on"}`}
+                  onClick={() => setUpcomingOnly(false)}
+                  aria-pressed={!upcomingOnly}
+                >
+                  {copy.all}
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${upcomingOnly ? "on" : ""}`}
+                  onClick={() => setUpcomingOnly(true)}
+                  aria-pressed={upcomingOnly}
+                >
+                  {copy.upcoming}
+                  <span className="n">{UPCOMING.length}</span>
+                </button>
+              </div>
+            </div>
           </section>
         ) : null}
 
@@ -361,9 +411,16 @@ function AppShell() {
               </>
             ) : null}
             </div>
-            <div className="stamp">
-              <CalendarIcon />
-              {DATA_UPDATED.replaceAll("-", ".")}
+            <div className="metaActions">
+              {filtersActive ? (
+                <button type="button" className="resetChip" onClick={resetFilters}>
+                  ↺ {copy.reset}
+                </button>
+              ) : null}
+              <div className="stamp">
+                <CalendarIcon />
+                {DATA_UPDATED.replaceAll("-", ".")}
+              </div>
             </div>
           </div>
         ) : null}
@@ -392,16 +449,13 @@ function AppShell() {
                   <div className="ico">🛰️</div>
                   <h3>{copy.noResultT}</h3>
                   <p>{copy.noResultP}</p>
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() => {
-                      setQuery("");
-                      setBudget("all");
-                      setCat("all");
-                    }}
-                  >
-                    {copy.reset}
+                  {activeFilters.length ? (
+                    <p className="emptyFilters">
+                      {copy.noResultActive} · {activeFilters.join(" · ")}
+                    </p>
+                  ) : null}
+                  <button type="button" className="btn resetAll" onClick={resetFilters}>
+                    ↺ {copy.resetAll}
                   </button>
                 </div>
               </div>

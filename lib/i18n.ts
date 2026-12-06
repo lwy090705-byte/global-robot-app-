@@ -152,6 +152,33 @@ type Dict = {
   noResultT: string;
   noResultP: string;
   reset: string;
+  resetAll: string;
+  noResultActive: string;
+  releaseFilter: string;
+  upcoming: string;
+  roiTitle: string;
+  roiLead: string;
+  roiCurrency: string;
+  roiKrw: string;
+  roiUsd: string;
+  roiCost: string;
+  roiSave: string;
+  roiMaint: string;
+  roiPayback: string;
+  roiMonths: string;
+  roiYears: string;
+  roiNoPayback: string;
+  roiNoPaybackNote: string;
+  roiAnnual: string;
+  roiThree: string;
+  roiMonthlyNet: string;
+  roiBar: string;
+  roiNote: string;
+  affTitle: string;
+  affCoupang: string;
+  affAmazon: string;
+  affNote: string;
+  affNotePlain: string;
   lOfficial: string;
   lTarget: string;
   lQuote: string;
@@ -260,6 +287,37 @@ export const T: Record<Locale, Dict> = {
     noResultT: "검색 결과가 없어요",
     noResultP: "다른 이름이나 제조사로 찾아보세요.",
     reset: "필터 초기화",
+    resetAll: "필터 모두 초기화",
+    noResultActive: "적용된 필터",
+    releaseFilter: "출시",
+    upcoming: "출시 예정",
+    roiTitle: "로봇 도입 ROI · 투자회수 계산기",
+    roiLead:
+      "도입가·월 절감액·유지비를 조절하면 몇 달 만에 본전을 뽑는지 바로 계산해요. 값은 모두 가정이니 직접 바꿔 보세요.",
+    roiCurrency: "통화",
+    roiKrw: "원화",
+    roiUsd: "달러",
+    roiCost: "로봇 도입가",
+    roiSave: "월 절감(인건비·시간 가치)",
+    roiMaint: "월 유지비(전기·구독·소모품)",
+    roiPayback: "손익분기",
+    roiMonths: "{n}개월",
+    roiYears: "약 {n}년",
+    roiNoPayback: "회수 불가",
+    roiNoPaybackNote: "월 유지비가 월 절감액보다 크면 아무리 오래 써도 본전을 못 뽑습니다.",
+    roiAnnual: "연간 순절감액",
+    roiThree: "3년 누적 효과",
+    roiMonthlyNet: "월 순절감",
+    roiBar: "3년간 도입가 회수율",
+    roiNote:
+      "입력값으로만 계산한 가정입니다. 세금·감가상각·보험·교육비는 넣지 않았으니 실제 견적과 함께 보세요.",
+    affTitle: "가격 확인 · 구매",
+    affCoupang: "쿠팡에서 검색·가격 보기",
+    affAmazon: "Amazon에서 검색·가격 보기",
+    affNote:
+      "제휴 링크입니다. 이 링크로 사면 앱이 수수료를 받을 수 있고, 사는 가격은 달라지지 않습니다. 새 창에서 판매처 검색 결과가 열립니다.",
+    affNotePlain:
+      "제조사 공식가와 판매처 가격은 다를 수 있어요. 새 창에서 판매처 검색 결과가 열립니다.",
     lOfficial: "지금 살 수 있는 제조사 공식 가격이에요.",
     lTarget: "판매가가 아니라 회사가 말한 목표가예요.",
     lQuote: "제조사 가격은 비공개, 공식 유통사 견적이에요.",
@@ -366,6 +424,37 @@ export const T: Record<Locale, Dict> = {
     noResultT: "No robots found",
     noResultP: "Try another name or maker.",
     reset: "Reset filters",
+    resetAll: "Reset all filters",
+    noResultActive: "Active filters",
+    releaseFilter: "Release",
+    upcoming: "Coming soon",
+    roiTitle: "Robot ROI & payback calculator",
+    roiLead:
+      "Adjust the cost, monthly savings and upkeep to see how many months until the robot pays for itself. Every number is an assumption you can change.",
+    roiCurrency: "Currency",
+    roiKrw: "KRW",
+    roiUsd: "USD",
+    roiCost: "Robot cost",
+    roiSave: "Monthly savings (labour, time)",
+    roiMaint: "Monthly upkeep (power, plan, parts)",
+    roiPayback: "Payback",
+    roiMonths: "{n} months",
+    roiYears: "about {n} years",
+    roiNoPayback: "Never pays back",
+    roiNoPaybackNote: "When upkeep is higher than savings, it never pays for itself.",
+    roiAnnual: "Net savings per year",
+    roiThree: "3-year net",
+    roiMonthlyNet: "Net per month",
+    roiBar: "Cost recovered in 3 years",
+    roiNote:
+      "Calculated from your assumptions only. Tax, depreciation, insurance and training are not included — compare with a real quote.",
+    affTitle: "Check price & buy",
+    affCoupang: "Search on Coupang",
+    affAmazon: "Search on Amazon",
+    affNote:
+      "Affiliate link: the app may earn a commission at no extra cost to you. A marketplace search opens in a new tab.",
+    affNotePlain:
+      "Marketplace prices can differ from the maker's official price. A marketplace search opens in a new tab.",
     lOfficial: "A maker's own price you can buy at today.",
     lTarget: "Not a sale price — a target the company has stated.",
     lQuote: "No maker list price; a quote from an official distributor.",

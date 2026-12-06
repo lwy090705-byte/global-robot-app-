@@ -6,6 +6,13 @@ import { photoOf } from "@/lib/photos";
 import { DATA_UPDATED, formatPiAmount, formatUsdRate, piConversion } from "@/lib/robots";
 import type { PiPriceState } from "@/lib/piPrice";
 import { youtubeEmbedUrl, youtubeWatchUrl, videoOf } from "@/lib/videos";
+import {
+  affiliateEnabled,
+  affiliateRel,
+  amazonSearchUrl,
+  coupangSearchUrl,
+  searchTerm,
+} from "@/lib/affiliate";
 import type { Locale, Robot } from "@/lib/types";
 import { CameraIcon, CompareIcon, ExternalIcon, PlayIcon, StarIcon } from "./icons";
 
@@ -34,6 +41,8 @@ export default function DetailSheet({
   const photo = photoOf(robot.id);
   const video = videoOf(robot.id);
   const pi = piConversion(robot, piPrice.usd);
+  const term = searchTerm(robot.name, robot.maker);
+  const affOn = affiliateEnabled();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -181,6 +190,31 @@ export default function DetailSheet({
               <ExternalIcon />
               {copy.official}
             </a>
+          </div>
+
+          <div className="affCard">
+            <div className="affTitle">{copy.affTitle}</div>
+            <div className="affBtns">
+              <a
+                className="affBtn coupang"
+                href={coupangSearchUrl(term)}
+                target="_blank"
+                rel={affiliateRel()}
+              >
+                <ExternalIcon />
+                {copy.affCoupang}
+              </a>
+              <a
+                className="affBtn amazon"
+                href={amazonSearchUrl(term)}
+                target="_blank"
+                rel={affiliateRel()}
+              >
+                <ExternalIcon />
+                {copy.affAmazon}
+              </a>
+            </div>
+            <p className="affNote">{affOn ? copy.affNote : copy.affNotePlain}</p>
           </div>
 
           <div className="sheetCtas">

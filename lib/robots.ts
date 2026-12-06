@@ -20,6 +20,16 @@ export function robotById(id: string): Robot | undefined {
   return ROBOTS.find((r) => r.id === id);
 }
 
+/**
+ * 아직 일반 판매 전인 로봇인지. robots.json의 availability 표시를 기준으로 하고,
+ * 그 근거는 각 로봇의 price.note(주문 페이지 없음·파일럿 공급·출시키)에 적혀 있다.
+ */
+export function isUpcoming(robot: Robot): boolean {
+  return robot.availability === "upcoming";
+}
+
+export const UPCOMING: Robot[] = ROBOTS.filter(isUpcoming);
+
 export type BudgetId = "all" | "u2000" | "u20000" | "b2b";
 
 export const BUDGETS: BudgetId[] = ["all", "u2000", "u20000", "b2b"];

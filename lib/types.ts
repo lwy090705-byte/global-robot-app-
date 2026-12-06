@@ -24,6 +24,11 @@ export interface Robot {
   cat: CategoryId;
   maker: string;
   name: string;
+  /**
+   * 아직 일반 판매 전인 로봇. 근거는 각 로봇의 price.note·specs.release.
+   * 값이 없으면 지금 판매·견적 문의가 가능한 로봇으로 본다.
+   */
+  availability?: "upcoming";
   tag: Localized;
   highlights: Localized[];
   specs: Array<[string, SpecValue]>;

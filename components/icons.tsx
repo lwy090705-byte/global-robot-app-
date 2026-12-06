@@ -67,6 +67,17 @@ export function HeartIcon() {
   );
 }
 
+export function RocketIcon() {
+  return (
+    <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 15.5c3.8-2 6-5.6 6-9.5-3.9 0-7.5 2.2-9.5 6" />
+      <path d="M8.5 12 6 12.5 4 16l3.5.5.5 3.5 3.5-2 .5-2.5" />
+      <circle cx="14.7" cy="9.3" r="1.4" />
+      <path d="M8.5 15.5 5 19" />
+    </svg>
+  );
+}
+
 export function RefreshIcon() {
   return (
     <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

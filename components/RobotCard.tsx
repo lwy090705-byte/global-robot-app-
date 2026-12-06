@@ -2,7 +2,7 @@
 
 import { photoOf } from "@/lib/photos";
 import { keyLabel, STATUS, t, tx } from "@/lib/i18n";
-import { formatPiAmount, piConversion } from "@/lib/robots";
+import { formatPiAmount, isUpcoming, piConversion } from "@/lib/robots";
 import type { Locale, Robot } from "@/lib/types";
 import { ChevronRightIcon, CompareIcon } from "./icons";
 import { SpecIcon, pickSpecs } from "./specIcons";
@@ -32,6 +32,7 @@ export default function RobotCard({
   const photo = photoOf(robot.id);
   const pi = piConversion(robot, piUsd);
   const specs = pickSpecs(robot);
+  const upcoming = isUpcoming(robot);
 
   return (
     <article
@@ -60,6 +61,7 @@ export default function RobotCard({
           />
         ) : null}
         <span className="artShade" aria-hidden="true" />
+        {upcoming ? <span className="upcomingBadge">{copy.upcoming}</span> : null}
         {fav ? (
           <span className="favMark" aria-hidden="true">
             ★
