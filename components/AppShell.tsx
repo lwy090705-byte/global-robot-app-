@@ -13,6 +13,7 @@ import RankStrip from "./RankStrip";
 import RankPanel from "./RankPanel";
 import ReportModal from "./ReportModal";
 import SiteFooter from "./SiteFooter";
+import IntroSplash from "./IntroSplash";
 import { RankProvider, useRank } from "./RankProvider";
 import { PiProvider, usePiEnv } from "./PiProvider";
 import { PI_COPY } from "@/lib/piI18n";
@@ -656,6 +657,9 @@ function AppShell() {
       <div className={`toast ${toast ? "show" : ""}`} role="status" aria-live="polite">
         {toast}
       </div>
+
+      {/* 첫 진입 오프닝 — 하루 1회, ?intro=1 로 다시 보기. 언어 복원이 끝난 뒤에 띄운다. */}
+      {ready ? <IntroSplash lang={lang} /> : null}
     </>
   );
 }

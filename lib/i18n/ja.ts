@@ -244,6 +244,7 @@ const ja: Dict = {
   piCmpPremiumCta: "プレミアムパスを見る",
   piCmpSwipe: "← 横にスワイプして全体比較 →",
   piFavLimit: "お気に入りは無料で5件まで保存できます。プレミアムパスで無制限になります。",
+  introSkip: "スキップ",
 };
 
 export default ja;

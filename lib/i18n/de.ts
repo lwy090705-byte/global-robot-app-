@@ -246,6 +246,7 @@ const de: Dict = {
   piCmpPremiumCta: "Premium-Pass ansehen",
   piCmpSwipe: "← wischen für alle →",
   piFavLimit: "Kostenlos lassen sich 5 Roboter merken. Der Premium-Pass macht es unbegrenzt.",
+  introSkip: "Überspringen",
 };
 
 export default de;

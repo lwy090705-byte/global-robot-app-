@@ -239,6 +239,7 @@ const zh: Dict = {
   piCmpPremiumCta: "查看高级通行证",
   piCmpSwipe: "← 左右滑动查看全部对比 →",
   piFavLimit: "免费收藏最多 5 个，使用高级通行证可无限收藏。",
+  introSkip: "跳过",
 };
 
 export default zh;

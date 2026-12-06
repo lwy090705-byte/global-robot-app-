@@ -244,6 +244,7 @@ const hi: Dict = {
   piCmpPremiumCta: "प्रीमियम पास देखें",
   piCmpSwipe: "← पूरी तुलना के लिए स्वाइप करें →",
   piFavLimit: "मुफ़्त में 5 रोबोट तक सहेज सकते हैं। प्रीमियम पास से असीमित।",
+  introSkip: "छोड़ें",
 };
 
 export default hi;

@@ -244,6 +244,7 @@ const vi: Dict = {
   piCmpPremiumCta: "Xem gói cao cấp",
   piCmpSwipe: "← vuốt để xem toàn bộ →",
   piFavLimit: "Lưu miễn phí tối đa 5 robot. Gói cao cấp cho lưu không giới hạn.",
+  introSkip: "Bỏ qua",
 };
 
 export default vi;

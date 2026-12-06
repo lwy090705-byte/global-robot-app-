@@ -241,6 +241,7 @@ const th: Dict = {
   piCmpPremiumCta: "ดูพรีเมียมพาส",
   piCmpSwipe: "← ปัดด้านข้างเพื่อดูทั้งหมด →",
   piFavLimit: "บันทึกฟรีได้ 5 ตัว พรีเมียมพาสทำให้ไม่จำกัด",
+  introSkip: "ข้าม",
 };
 
 export default th;

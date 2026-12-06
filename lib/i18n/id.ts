@@ -244,6 +244,7 @@ const id: Dict = {
   piCmpPremiumCta: "Lihat tiket premium",
   piCmpSwipe: "← geser untuk melihat semua →",
   piFavLimit: "Simpanan gratis dibatasi 5. Tiket premium membuatnya tanpa batas.",
+  introSkip: "Lewati",
 };
 
 export default id;

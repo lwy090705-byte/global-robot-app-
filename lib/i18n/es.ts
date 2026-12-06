@@ -245,6 +245,7 @@ const es: Dict = {
   piCmpPremiumCta: "Ver pase premium",
   piCmpSwipe: "← desliza para ver todo →",
   piFavLimit: "Los favoritos gratuitos se limitan a 5. El pase premium los hace ilimitados.",
+  introSkip: "Omitir",
 };
 
 export default es;

@@ -333,6 +333,7 @@ export type Dict = {
   piCmpPremiumCta: string;
   piCmpSwipe: string;
   piFavLimit: string;
+  introSkip: string;
 };
 
 const ko: Dict = {
@@ -578,6 +579,7 @@ const ko: Dict = {
   piCmpPremiumCta: "프리미엄 패스 보기",
   piCmpSwipe: "← 옆으로 밀어 전체 비교 →",
   piFavLimit: "찜은 무료로 5개까지 저장할 수 있어요. 프리미엄 패스로 무제한이 됩니다.",
+  introSkip: "건너뛰기",
 };
 
 const en: Dict = {
@@ -826,6 +828,7 @@ const en: Dict = {
   piCmpPremiumCta: "See premium pass",
   piCmpSwipe: "← swipe to see all →",
   piFavLimit: "Free saves are limited to 5. The premium pass makes them unlimited.",
+  introSkip: "Skip",
 };
 
 export const DICTS: Record<Locale, Dict> = {
