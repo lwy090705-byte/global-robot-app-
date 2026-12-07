@@ -263,6 +263,43 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
         <div className="bldStage">
           <RobotBlueprint parts={parts} accent={accent} />
 
+          {/* 미리보기 바로 아래 늘 보이는 컬러 팔레트 */}
+          <div className="bldPalette">
+            <div className="bldPaletteHead">
+              <span>🎨 {copy.bSlotColor}</span>
+              <b>{partLabel(partOf("color", parts.color), lang)}</b>
+            </div>
+            <div className="bldPaletteRow" role="group" aria-label={copy.bSlotColor}>
+              {partsInSlot("color").map((part) => {
+                const open = isPartOpen(part, level);
+                const on = parts.color === part.id;
+                return (
+                  <button
+                    key={part.id}
+                    type="button"
+                    className={`bldSwatchBtn ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                    style={{ background: part.hex }}
+                    aria-pressed={on}
+                    aria-label={partLabel(part, lang)}
+                    title={open ? partLabel(part, lang) : `${partLabel(part, lang)} · LV.${part.need}`}
+                    disabled={!open}
+                    onClick={() => choose("color", part.id)}
+                  >
+                    {open ? (
+                      on ? (
+                        <span aria-hidden="true">✓</span>
+                      ) : null
+                    ) : (
+                      <span className="lk" aria-hidden="true">
+                        🔒
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="bldResult">
             <div className="bldResultHead">
               <span>{copy.bResultTitle}</span>

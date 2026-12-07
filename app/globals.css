@@ -7861,3 +7861,84 @@ table.cmp .rm {
 .cmpStatus .dot.official {
   box-shadow: none;
 }
+
+/* 로봇 미리보기 아래 상시 컬러 팔레트 */
+.bldPalette {
+  padding: 9px 10px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.bldPaletteHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #eaf7ff;
+}
+
+.bldPaletteHead span {
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+
+.bldPaletteHead b {
+  color: #ffffff;
+  font-size: 10.5px;
+}
+
+.bldPaletteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bldSwatchBtn {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 3px 8px rgba(6, 30, 60, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+
+.bldSwatchBtn:active {
+  transform: scale(0.92);
+}
+
+.bldSwatchBtn.on {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45), 0 4px 10px rgba(6, 30, 60, 0.32);
+  transform: translateY(-1px);
+}
+
+.bldSwatchBtn.on span {
+  font-size: 13px;
+  font-weight: 900;
+  color: #0a2a4a;
+  text-shadow: 0 0 5px #ffffff, 0 0 10px rgba(255, 255, 255, 0.9);
+}
+
+.bldSwatchBtn.lock {
+  opacity: 0.5;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.bldSwatchBtn .lk {
+  font-size: 11px;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+}
