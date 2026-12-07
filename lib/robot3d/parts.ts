@@ -127,8 +127,9 @@ export function buildHead(id: string, kit: Kit): THREE.Group {
 
     /* 홀로그램 스크린 — 표정이 그려지는 발광 화면 */
     case "screen": {
-      g.add(put(rbox(0.305, 0.27, 0.18, 0.055, m.armor), 0, 0.185, 0));
-      g.add(put(rbox(0.265, 0.20, 0.035, 0.02, m.dark), 0, 0.19, 0.092));
+      g.add(put(rbox(0.305, 0.27, 0.19, 0.055, m.armor), 0, 0.185, 0));
+      g.add(put(rbox(0.285, 0.05, 0.09, 0.02, m.trim), 0, 0.318, 0.055));
+      g.add(put(rbox(0.265, 0.20, 0.035, 0.02, m.dark), 0, 0.19, 0.098));
       const face = new THREE.Mesh(
         new THREE.PlaneGeometry(0.235, 0.165),
         new THREE.MeshBasicMaterial({
@@ -146,12 +147,20 @@ export function buildHead(id: string, kit: Kit): THREE.Group {
       const mouth = put(box(0.075, 0.012, 0.004, m.neon), 0, 0.16, 0.115);
       g.add(eyeL, eyeR, mouth);
       for (const side of [-1, 1]) {
-        g.add(put(rbox(0.05, 0.16, 0.12, 0.02, m.trim), side * 0.165, 0.18, 0));
+        g.add(put(rbox(0.055, 0.17, 0.13, 0.02, m.trim), side * 0.168, 0.18, 0));
+        const fin = put(rbox(0.025, 0.20, 0.05, 0.008, m.armor), side * 0.188, 0.20, -0.055);
+        fin.rotation.z = side * -0.12;
+        g.add(fin);
+        g.add(put(box(0.01, 0.12, 0.012, m.neon), side * 0.20, 0.19, -0.02));
       }
+      for (const [bx, by] of [[-0.135, 0.275], [0.135, 0.275], [-0.135, 0.105], [0.135, 0.105]] as Array<[number, number]>) {
+        g.add(bolt(bx, by, 0.098, m, 0.009));
+      }
+      g.add(put(cyl(0.016, 0.016, 0.02, m.neon, 10), 0, 0.318, 0.105, Math.PI / 2, 0, 0));
       for (let i = 0; i < 3; i += 1) {
-        g.add(panelLine(0.16, 0.008, m, 0, 0.085 - i * 0.018, 0.155));
+        g.add(panelLine(0.16, 0.008, m, 0, 0.062 - i * 0.016, 0.158));
       }
-      g.add(put(rbox(0.20, 0.035, 0.06, 0.01, m.trim), 0, 0.055, 0.07));
+      g.add(put(rbox(0.20, 0.035, 0.06, 0.01, m.trim), 0, 0.045, 0.07));
       break;
     }
 
@@ -322,14 +331,32 @@ export function buildBody(id: string, kit: Kit): BodyBuild {
       const shell = put(cap(0.255, 0.14, m.armor, 20), 0, 0.41, 0);
       scale(shell, 1, 1, 0.86);
       g.add(shell);
-      g.add(put(rbox(0.30, 0.16, 0.06, 0.03, m.trim), 0, 0.36, 0.19));
-      g.add(put(rbox(0.20, 0.10, 0.02, 0.02, m.dark), 0, 0.36, 0.222));
-      g.add(put(box(0.13, 0.014, 0.008, m.neon), 0, 0.375, 0.234));
-      g.add(put(box(0.07, 0.012, 0.008, m.neon), 0, 0.34, 0.234));
-      g.add(put(torus(0.24, 0.012, m.trim), 0, 0.60, 0, Math.PI / 2, 0, 0));
-      g.add(put(rbox(0.16, 0.10, 0.16, 0.03, m.dark), 0, 0.10, 0));
+      /* 흉부 아크 리액터 — 둥근 몸통 한가운데의 발광 링 */
+      g.add(put(rbox(0.31, 0.23, 0.06, 0.045, m.trim), 0, 0.47, 0.185));
+      g.add(put(torus(0.082, 0.022, m.joint), 0, 0.47, 0.222));
+      g.add(put(torus(0.066, 0.009, m.neon), 0, 0.47, 0.238));
+      g.add(put(sph(0.046, m.neon, 16, 12), 0, 0.47, 0.224));
+      g.add(put(cyl(0.03, 0.03, 0.035, m.dark, 12), 0, 0.47, 0.252, Math.PI / 2, 0, 0));
+      /* 배 아래 표시창 */
+      g.add(put(rbox(0.22, 0.10, 0.03, 0.02, m.dark), 0, 0.28, 0.205));
+      g.add(put(box(0.13, 0.014, 0.008, m.neon), 0, 0.29, 0.222));
+      g.add(put(box(0.07, 0.012, 0.008, m.neon), 0, 0.26, 0.222));
+      /* 장갑 이음매 */
       for (const side of [-1, 1]) {
-        g.add(put(sph(0.062, m.trim, 16, 12), side * 0.265, 0.55, 0));
+        g.add(put(box(0.012, 0.22, 0.02, m.dark), side * 0.17, 0.44, 0.20, 0, 0, side * 0.35));
+        g.add(put(box(0.008, 0.14, 0.012, m.neon), side * 0.20, 0.44, 0.185, 0, 0, side * 0.35));
+      }
+      g.add(put(torus(0.24, 0.012, m.trim), 0, 0.60, 0, Math.PI / 2, 0, 0));
+      g.add(put(torus(0.215, 0.007, m.neon), 0, 0.57, 0, Math.PI / 2, 0, 0));
+      g.add(put(rbox(0.16, 0.10, 0.16, 0.03, m.dark), 0, 0.10, 0));
+      g.add(put(rbox(0.20, 0.09, 0.17, 0.025, m.trim), 0, 0.19, 0));
+      g.add(put(rbox(0.24, 0.17, 0.06, 0.02, m.dark), 0, 0.44, -0.22));
+      for (const side of [-1, 1]) {
+        g.add(put(sph(0.062, m.trim, 16, 12), side * 0.26, 0.55, 0));
+        const pad = put(rbox(0.115, 0.085, 0.17, 0.032, m.armor), side * 0.27, 0.585, 0);
+        pad.rotation.z = side * -0.3;
+        g.add(pad);
+        g.add(put(box(0.02, 0.05, 0.12, m.neon), side * 0.325, 0.585, 0.01));
       }
       break;
     }
@@ -557,14 +584,27 @@ export function buildArm(id: string, kit: Kit): THREE.Group {
 
     /* 리프트 — 유압 크레인 암 */
     case "lift": {
-      g.add(upperArm(m, 0.14, 0.27));
-      g.add(strut(new THREE.Vector3(0.075, -0.06, 0.055), new THREE.Vector3(0.075, -0.33, 0.075), 0.022, m.joint));
-      g.add(strut(new THREE.Vector3(-0.075, -0.06, 0.055), new THREE.Vector3(-0.075, -0.33, 0.075), 0.022, m.joint));
-      g.add(put(rbox(0.17, 0.24, 0.16, 0.03, m.armor), 0, -0.45, 0.02));
-      g.add(put(box(0.13, 0.02, 0.012, m.neon), 0, -0.42, 0.10));
-      g.add(put(rbox(0.05, 0.16, 0.06, 0.015, m.trim), -0.10, -0.64, 0.05));
-      g.add(put(rbox(0.05, 0.16, 0.06, 0.015, m.trim), 0.10, -0.64, 0.05));
-      g.add(put(rbox(0.22, 0.05, 0.10, 0.015, m.joint), 0, -0.58, 0.05));
+      g.add(upperArm(m, 0.145, 0.27));
+      g.add(put(rbox(0.175, 0.16, 0.185, 0.03, m.trim), 0, -0.16, 0.03));
+      g.add(strut(new THREE.Vector3(0.078, -0.06, 0.06), new THREE.Vector3(0.078, -0.33, 0.08), 0.022, m.joint));
+      g.add(strut(new THREE.Vector3(-0.078, -0.06, 0.06), new THREE.Vector3(-0.078, -0.33, 0.08), 0.022, m.joint));
+      g.add(put(rbox(0.19, 0.26, 0.18, 0.035, m.armor), 0, -0.45, 0.02));
+      g.add(put(rbox(0.13, 0.14, 0.045, 0.015, m.trim), 0, -0.45, 0.115));
+      for (let i = 0; i < 3; i += 1) {
+        g.add(put(box(0.09, 0.012, 0.01, i === 1 ? m.neon : m.dark), 0, -0.40 - i * 0.045, 0.14));
+      }
+      g.add(put(cyl(0.05, 0.05, 0.20, m.joint, 14), -0.105, -0.60, 0.05));
+      g.add(put(cyl(0.05, 0.05, 0.20, m.joint, 14), 0.105, -0.60, 0.05));
+      g.add(put(rbox(0.25, 0.07, 0.13, 0.02, m.joint), 0, -0.57, 0.05));
+      for (const side of [-1, 1]) {
+        const jaw = put(rbox(0.055, 0.18, 0.075, 0.015, m.trim), side * 0.105, -0.70, 0.05);
+        jaw.rotation.z = side * 0.12;
+        g.add(jaw);
+        for (let i = 0; i < 3; i += 1) {
+          g.add(put(rbox(0.028, 0.028, 0.05, 0.006, m.joint), side * (0.085 - i * 0.012), -0.77 + i * 0.03, 0.075));
+        }
+        g.add(put(box(0.012, 0.10, 0.012, m.neon), side * 0.135, -0.66, 0.05));
+      }
       break;
     }
 
@@ -693,16 +733,27 @@ export function buildLeg(id: string, kit: Kit): LegBuild {
       hipY = 0.64;
       stance = 0.24;
       g.add(hipBall(m));
-      g.add(put(rbox(0.13, 0.20, 0.13, 0.03, m.armor), 0, -0.12, 0));
+      g.add(put(rbox(0.135, 0.20, 0.14, 0.03, m.armor), 0, -0.12, 0));
       g.add(put(cyl(0.075, 0.075, 0.16, m.joint, 16), 0, -0.24, 0, 0, 0, Math.PI / 2));
+      g.add(strut(new THREE.Vector3(0, -0.22, 0.1), new THREE.Vector3(0, -0.36, 0.13), 0.022, m.joint));
       const wheel = put(torus(0.185, 0.065, m.dark, Math.PI * 2), 0, -0.44, 0);
       wheel.rotation.y = Math.PI / 2;
       g.add(wheel);
-      const hub = put(cyl(0.11, 0.11, 0.10, m.trim, 20), 0, -0.44, 0, 0, 0, Math.PI / 2);
+      const hub = put(cyl(0.115, 0.115, 0.11, m.trim, 20), 0, -0.44, 0, 0, 0, Math.PI / 2);
       g.add(hub);
-      const ring = put(torus(0.12, 0.012, m.neon), 0, -0.44, 0, 0, Math.PI / 2, 0);
-      g.add(ring);
-      g.add(put(rbox(0.16, 0.05, 0.10, 0.015, m.trim), 0, -0.32, 0.10));
+      for (let i = 0; i < 3; i += 1) {
+        const spoke = put(rbox(0.025, 0.19, 0.03, 0.008, m.armor), 0, -0.44, 0.01);
+        spoke.rotation.x = (i / 3) * Math.PI;
+        g.add(spoke);
+      }
+      g.add(put(torus(0.12, 0.012, m.neon), 0, -0.44, 0, 0, Math.PI / 2, 0));
+      g.add(put(cyl(0.035, 0.035, 0.14, m.neon, 12), 0, -0.44, 0, 0, 0, Math.PI / 2));
+      /* 흙받이 장갑 — 바퀴 위를 덮는 아치 */
+      const fender = put(torus(0.215, 0.03, m.armor, Math.PI * 1.05), 0, -0.43, 0, 0, 0, 0);
+      fender.rotation.set(0, Math.PI / 2, -0.02);
+      g.add(fender);
+      g.add(put(box(0.02, 0.05, 0.16, m.neon), 0.14, -0.36, 0.06));
+      g.add(put(rbox(0.16, 0.05, 0.10, 0.015, m.trim), 0, -0.30, 0.12));
       break;
     }
 

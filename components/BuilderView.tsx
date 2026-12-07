@@ -561,22 +561,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               <span className="bd3HeroName">{displayName}</span>
             </div>
 
-            {/* 모바일: 이름 · 4대 스탯 · 예상 가격 */}
-            <div className="bd3MobInfo">
-              <b>{displayName}</b>
-              <span>
-                <i className="p" />
-                {copy.bStatPowerOut} {stats.power}
-                <i className="a" />
-                {copy.bStatArmor} {stats.armor}
-                <i className="m" />
-                {copy.bStatMobility} {stats.mobility}
-                <i className="i" />
-                {copy.bStatAI} {stats.ai}
-              </span>
-              <em>${formatPoints(specs.cost)}</em>
-            </div>
-
             <div className="bd3Stats">
               <span>
                 <i style={{ background: "#ff9a5c" }} />
@@ -711,6 +695,22 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               {canDo}
             </p>
           </div>
+            {/* 모바일: 이름 · 4대 스탯 · 예상 가격 */}
+            <div className="bd3MobInfo">
+              <b>{displayName}</b>
+              <span>
+                <i className="p" />
+                {copy.bStatPowerOut} {stats.power}
+                <i className="a" />
+                {copy.bStatArmor} {stats.armor}
+                <i className="m" />
+                {copy.bStatMobility} {stats.mobility}
+                <i className="i" />
+                {copy.bStatAI} {stats.ai}
+              </span>
+              <em>${formatPoints(specs.cost)}</em>
+            </div>
+
         </section>
 
         {/* 오른쪽: 부위 탭 + 파츠 */}

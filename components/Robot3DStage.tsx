@@ -95,6 +95,7 @@ export default function Robot3DStage({
   const accentRef = useRef<{ ring: THREE.MeshStandardMaterial; disc: THREE.MeshBasicMaterial; light: THREE.PointLight } | null>(null);
   const initialRef = useRef({ robot, parts, color, partColors });
   const dragRef = useRef({ yaw: 0, down: false, x: 0, y: 0, movedAt: 0, pitch: 0 });
+  const fitRef = useRef({ height: 2.1, zoom: 1, apply: () => {} });
   const flashRef = useRef({ slot: flashSlot, tick: flashTick });
 
   /* ── 씬 초기화 (한 번만) ── */
@@ -142,17 +143,41 @@ export default function Robot3DStage({
       /* 환경맵이 없어도 조명으로 충분히 보인다 */
     }
 
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
-    camera.position.set(0, isCard ? 1.55 : 1.62, isCard ? 4.9 : 4.5);
-    const target = new THREE.Vector3(0, 1.12, 0);
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 40);
+    camera.position.set(0, 1.3, 4.2);
+    const target = new THREE.Vector3(0, 1.05, 0);
     camera.lookAt(target);
     cameraRef.current = camera;
     targetRef.current = target;
 
+    /* 로봇과 발판이 스테이지 세로를 85% 채우도록 카메라를 맞춘다.
+       가로로 넓은 스테이지에서는 발판 폭이, 세로로 긴 스테이지에서는 높이가 기준이다. */
+    const applyFit = () => {
+      const rect = host.getBoundingClientRect();
+      const width = Math.max(1, rect.width);
+      const height = Math.max(1, rect.height);
+      const aspect = width / height;
+      const vFov = (camera.fov * Math.PI) / 180;
+      const robotH = Math.max(0.9, fitRef.current.height);
+      const fitH = robotH * 1.02 + 0.16;
+      const ringW = 1.58;
+      const distH = fitH / 2 / Math.tan(vFov / 2) / (isCard ? 0.92 : 0.9);
+      const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+      const distW = ringW / 2 / Math.tan(hFov / 2) / 0.96;
+      const dist = Math.max(distH, distW) * fitRef.current.zoom;
+      const lookY = robotH * 0.48;
+      targetRef.current.set(0, lookY, 0);
+      camera.position.x = 0;
+      camera.position.y = lookY + robotH * 0.16;
+      camera.position.z = dist;
+      camera.lookAt(targetRef.current);
+    };
+    fitRef.current.apply = applyFit;
+
     /* ── 3점 메탈릭 라이팅 ── */
     scene.add(new THREE.HemisphereLight(0xa9d0ff, 0x05070c, 0.85));
 
-    const key = new THREE.DirectionalLight(0xffffff, 2.7);
+    const key = new THREE.DirectionalLight(0xffffff, 3.0);
     key.position.set(3.2, 6.5, 4.6);
     key.castShadow = !isCard;
     if (key.castShadow) {
@@ -172,13 +197,18 @@ export default function Robot3DStage({
     fill.position.set(-4.5, 3.2, 2.6);
     scene.add(fill);
 
-    const rim = new THREE.PointLight(0x53d8ff, 26, 9, 1.7);
+    const rim = new THREE.PointLight(0x53d8ff, 38, 11, 1.6);
     rim.position.set(-0.6, 3.1, -3.2);
     scene.add(rim);
 
     const accentLight = new THREE.PointLight(0x3a9dff, 5.5, 5.2, 2);
     accentLight.position.set(0.8, 0.25, 1.8);
     scene.add(accentLight);
+
+    /* 뒤쪽 림 라이트 — 장갑 가장자리를 훑어 실루엣을 살린다 */
+    const backRim = new THREE.PointLight(0x8fc8ff, 16, 10, 1.8);
+    backRim.position.set(2.6, 2.1, -2.6);
+    scene.add(backRim);
 
     /* ── 홀로그램 발판 ── */
     const accent = neonOf(colorOf(color).id);
@@ -262,9 +292,9 @@ export default function Robot3DStage({
       const height = Math.max(1, rect.height);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      /* 세로가 긴 모바일 스테이지에서도 로봇이 잘리지 않게 시야를 살짝 넓힌다 */
-      camera.fov = width / height < 0.85 ? 38 : 32;
+      camera.fov = width / height < 0.8 ? 36 : 32;
       camera.updateProjectionMatrix();
+      applyFit();
     };
     resize();
     const observer = new ResizeObserver(resize);
@@ -273,8 +303,18 @@ export default function Robot3DStage({
     /* ── 드래그 360° 회전 ── */
     const canvas = renderer.domElement;
     const drag = dragRef.current;
+    const pointers = new Map<number, { x: number; y: number }>();
+    let pinchStart = 0;
+    let pinchZoom = 1;
+
     const onPointerDown = (event: PointerEvent) => {
       if (!interactive) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
+        pinchZoom = fitRef.current.zoom;
+      }
       drag.down = true;
       drag.x = event.clientX;
       drag.y = event.clientY;
@@ -283,25 +323,45 @@ export default function Robot3DStage({
       canvas.classList.add("grabbing");
     };
     const onPointerMove = (event: PointerEvent) => {
+      if (pointers.has(event.pointerId)) pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      /* 두 손가락 핀치 — 확대/축소 */
+      if (pointers.size === 2 && pinchStart > 0) {
+        const [a, b] = [...pointers.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        fitRef.current.zoom = Math.max(0.5, Math.min(2.4, pinchZoom * (pinchStart / Math.max(1, dist))));
+        applyFit();
+        drag.movedAt = performance.now();
+        return;
+      }
       if (!drag.down) return;
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       drag.x = event.clientX;
       drag.y = event.clientY;
       drag.yaw += dx * 0.011;
-      drag.pitch = Math.max(-0.45, Math.min(0.45, drag.pitch + dy * 0.004));
+      drag.pitch = Math.max(-0.3, Math.min(0.3, drag.pitch + dy * 0.003));
       drag.movedAt = performance.now();
     };
-    const endDrag = () => {
-      drag.down = false;
+    const endDrag = (event?: PointerEvent) => {
+      if (event) pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinchStart = 0;
+      drag.down = pointers.size > 0;
       drag.movedAt = performance.now();
       canvas.classList.remove("grabbing");
+    };
+    const onWheel = (event: WheelEvent) => {
+      if (!interactive) return;
+      event.preventDefault();
+      fitRef.current.zoom = Math.max(0.5, Math.min(2.4, fitRef.current.zoom * Math.exp(event.deltaY * 0.0012)));
+      applyFit();
+      drag.movedAt = performance.now();
     };
     if (interactive) {
       canvas.addEventListener("pointerdown", onPointerDown);
       window.addEventListener("pointermove", onPointerMove);
       window.addEventListener("pointerup", endDrag);
       window.addEventListener("pointercancel", endDrag);
+      canvas.addEventListener("wheel", onWheel, { passive: false });
     }
 
     /* ── 렌더 루프 ── */
@@ -328,11 +388,9 @@ export default function Robot3DStage({
         const bob = isCard ? 0 : Math.sin(time * 1.05) * 0.012;
         current.group.position.y = (current.group.userData.baseLift as number ?? 0) + bob;
       }
-      camera.position.y = THREE.MathUtils.lerp(
-        camera.position.y,
-        (isCard ? 1.5 : 1.62) + drag.pitch * 2.2 + Math.max(0, targetRef.current.y - 1.12) * 0.5,
-        0.08,
-      );
+      const lookY = targetRef.current.y;
+      const baseY = lookY + Math.max(0.9, fitRef.current.height) * 0.16;
+      camera.position.y = THREE.MathUtils.lerp(camera.position.y, baseY + drag.pitch * 2.0, 0.1);
       camera.lookAt(targetRef.current);
       ring.rotation.z = time * 0.05;
       ring2.rotation.z = -time * 0.09;
@@ -359,6 +417,7 @@ export default function Robot3DStage({
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", endDrag);
       window.removeEventListener("pointercancel", endDrag);
+      canvas.removeEventListener("wheel", onWheel);
       rigRef.current?.destroy();
       rigRef.current = null;
       scene.traverse((object) => {
@@ -391,11 +450,8 @@ export default function Robot3DStage({
     const rig = buildRig({ robot, parts, color, partColors });
     scene.add(rig.group);
     rigRef.current = rig;
-    const camera = cameraRef.current;
-    if (camera) {
-      targetRef.current.y = Math.max(0.72, Math.min(1.24, rig.height * 0.54));
-      camera.position.z = Math.max(3.45, Math.min(4.55, 2.2 + rig.height * 1.05));
-    }
+    fitRef.current.height = rig.height;
+    fitRef.current.apply();
     if (flashSlot) rig.flash(flashSlot);
   }, [robot, parts, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -9731,18 +9731,34 @@ body:has(.bd3) .siteFooter {
     display: none;
   }
 
+  .bd3Center {
+    flex-direction: column;
+    gap: 5px;
+  }
+
   .bd3Stage {
-    padding: 6px 8px 7px;
+    position: relative;
+    padding: 0;
     border-radius: 16px;
-    gap: 3px;
+    gap: 0;
+    min-height: 0;
+    flex: 1 1 auto;
   }
 
   .bd3StageTop {
+    position: absolute;
+    top: 7px;
+    left: 10px;
+    right: 10px;
+    z-index: 3;
     font-size: 10px;
-    padding: 0 2px;
+    padding: 0;
+    pointer-events: none;
   }
 
   .bd3Hero {
+    position: absolute;
+    inset: 0;
     min-height: 0;
     flex: 1 1 auto;
   }
@@ -9762,8 +9778,12 @@ body:has(.bd3) .siteFooter {
 
   .bd3RotHint {
     position: absolute;
-    right: 6px;
-    top: 6px;
+    left: 9px;
+    bottom: 8px;
+    right: auto;
+    top: auto;
+    width: max-content;
+    height: auto;
     display: inline-flex;
     align-items: center;
     gap: 3px;
@@ -9789,10 +9809,14 @@ body:has(.bd3) .siteFooter {
     flex: 0 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
+    align-items: center;
     gap: 1px 8px;
-    padding: 4px 4px 0;
-    border-top: 1px solid rgba(112, 202, 255, 0.18);
+    padding: 6px 11px 7px;
+    border-radius: 12px;
+    border: 1px solid rgba(112, 202, 255, 0.24);
+    background:
+      radial-gradient(120% 100% at 50% 0%, rgba(38, 106, 176, 0.34), transparent 70%),
+      linear-gradient(180deg, rgba(11, 34, 58, 0.95), rgba(5, 17, 31, 0.95));
   }
 
   .bd3MobInfo b {
@@ -10390,5 +10414,120 @@ body:has(.bd3) .siteFooter {
   .bd3PickPic {
     width: 82px;
     height: 82px;
+  }
+}
+
+/* 짧은 화면(폰 브라우저 안의 앱 뷰포트·가로 태블릿)에서 3D 스테이지가 최대한 커지도록 */
+@media (max-width: 900px) and (max-height: 720px) {
+  .bd3 {
+    gap: 4px;
+    padding-top: calc(env(safe-area-inset-top) + 4px);
+  }
+
+  .bd3Top {
+    min-height: 30px;
+  }
+
+  .bd3MobTabs button {
+    height: 30px;
+    font-size: 11.5px;
+  }
+
+  .bd3MobPart {
+    height: 45px;
+  }
+
+  .bd3MobPart b {
+    font-size: 13.5px;
+  }
+
+  .bd3MobPart span {
+    font-size: 9.5px;
+  }
+
+  .bd3MobTools button {
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .bd3MobActions button {
+    height: 40px;
+    font-size: 12px;
+  }
+
+  .bd3MobDock {
+    gap: 4px;
+  }
+
+  .bd3MobInfo {
+    padding: 4px 9px 5px;
+  }
+
+  .bd3MobInfo b {
+    font-size: 14px;
+  }
+
+  .bd3MobInfo span {
+    font-size: 10px;
+  }
+
+  .bd3DrawerWrap {
+    height: clamp(270px, 50dvh, 340px);
+  }
+}
+
+/* 넓고 낮은 화면(태블릿 가로·접이식) — 스테이지를 왼쪽에 크게, 버튼은 오른쪽에 */
+@media (min-width: 560px) and (max-width: 900px) and (max-height: 760px) {
+  .bd3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.8fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 5px;
+  }
+
+  .bd3Top {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .bd3MobTabs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .bd3Main {
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 0;
+  }
+
+  .bd3MobDock {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    min-height: 0;
+  }
+
+  .bd3MobGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bd3MobPart {
+    height: 54px;
+  }
+
+  .bd3DrawerWrap {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 4px);
+    height: min(56vh, 340px);
+    z-index: 5;
+  }
+
+  .bd3Drawer {
+    border-radius: 16px;
+    border-bottom: 1px solid rgba(120, 214, 255, 0.42);
   }
 }
