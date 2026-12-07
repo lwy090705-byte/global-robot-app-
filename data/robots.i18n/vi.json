@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Giá và thông số được kiểm tra trực tiếp trên trang chính thức và thông cáo báo chí ngày 4 tháng 12 năm 2026. Số tiền yên và euro chỉ là quy đổi ước tính cho bộ lọc ngân sách và có thể khác số tiền thực tế.",
+  "checkedNote": "Giá và thông số được kiểm tra trực tiếp trên trang chính thức và thông cáo báo chí ngày 4 tháng 12 năm 2026. Số tiền yên và euro chỉ là quy đổi ước tính cho bộ lọc ngân sách và có thể khác số tiền thực tế. Ngày 07/12/2026 bổ sung 4 mẫu mới công bố (XPENG IRON, AirZero, Cinnamon 2 và Honghu); số yên, euro và nhân dân tệ cũng chỉ là quy đổi tham khảo cho bộ lọc ngân sách.",
   "robots": {
     "atlas": {
       "tag": "Humanoid điện công nghiệp",
@@ -180,6 +180,87 @@
       "note": "Việc sản xuất mới kết thúc năm 2020–21. Từ 02/02/2026, SoftBank Robotics Japan cho thuê “Pepper+” đã tân trang với giá 79.800 yên/tháng theo hợp đồng một năm. Máy cũ ở Anh giá 2.000~5.000 £; nhà bán lại Mỹ RobotLAB niêm yết từ 32.000 USD. Dịch vụ đám mây châu Âu đã dừng ngày 01/10/2026.",
       "specs": { "weight": "29 kg", "dof": "20 (20 động cơ)", "battery": "795 Wh · khoảng 12 giờ", "display": "10,1 inch cảm ứng", "speed": "Tối đa 2 km/h", "move": "3 bánh đa hướng" },
       "source": "SoftBank Robotics Japan · tổng hợp physicalailab.io (cập nhật 23/11/2026)"
+    }
+,
+    "xpeng-iron": {
+      "tag": "Humanoid đa dụng đang tiến tới sản xuất hàng loạt",
+      "hl": [
+        "76 bậc tự do · 21 khớp ngón tay mỗi bàn",
+        "Hơn 1.500 điểm cảm ứng · 2.250 TOPS",
+        "Sản xuất hàng loạt từ tháng 1/2027 · ra mắt quý II/2027"
+      ],
+      "badge": "Giá công bố · chưa bán",
+      "amount": "Trên 300.000 NDT (≈ 44.740 USD)",
+      "note": "Mức giá do CEO He Xiaopeng đưa ra (Securities Times, 03/12/2026) cho Trung Quốc, trước khi bán chính thức. IRON xuất hiện dạng sản xuất tại AI Day ngày 25/11/2026: sản xuất phần cứng từ tháng 1/2027, 'thực tập' tại cửa hàng trong quý I, ra mắt chính thức quý II, giao toàn cầu từ nửa cuối 2027. Khoảng 98% số máy dành cho đối tác thương mại (chào khách ở cửa hàng, thuyết minh bảo tàng).",
+      "specs": {
+        "height": "170 cm (AI Day, tháng 11/2026)",
+        "weight": "62 kg (như trên)",
+        "dof": "76 (21 khớp ngón tay mỗi bàn)",
+        "compute": "2.250 TOPS (3 chip Turing AI)",
+        "battery": "Pin thể rắn 300+ Wh/kg (+30% cùng khối lượng)",
+        "charge": "Sạc 20 phút ≈ làm việc 1,5 giờ",
+        "release": "Sản xuất phần cứng tháng 1/2027 · ra mắt quý II/2027 · toàn cầu từ nửa cuối 2027"
+      },
+      "source": "XPENG AI Day 2026 · Securities Times (đã kiểm tra ngày 07/12/2026)"
+    },
+    "airzero": {
+      "tag": "Robot hai tay phần thân trên dạng người, chạy bằng bánh",
+      "hl": [
+        "Bốn bánh lái độc lập, di chuyển mọi hướng",
+        "Cơ cấu nâng chạm từ sàn đến kệ trên cùng",
+        "Đặt hàng mới sản xuất · 2,75–7,15 triệu yên"
+      ],
+      "badge": "Ví dụ giá của nhà sản xuất",
+      "amount": "2,75–7,15 triệu yên (đã gồm thuế)",
+      "note": "Ví dụ cấu hình và giá từ công bố của Vstone (30/11/2026); robot sản xuất theo đơn đặt hàng. Cấu hình đầy đủ gồm xe 4WDS, cơ cấu nâng, PC GPU và 2 LiDAR 3D giá 7,15 triệu yên, cấu hình chân đế cố định 3,85 triệu yên, và phiên bản khuyến mãi ra mắt (đơn đến hết tháng 1/2027) 2,75 triệu yên, đã gồm thuế, bán qua Robot Shop của hãng. Kèm mô hình 3D cho Sim2Real; chạy được với ROS 2, MuJoCo và NVIDIA Isaac Sim. Chỉ dùng trong nhà.",
+      "specs": {
+        "size": "530×616×1.522 mm (đã nâng)",
+        "weight": "≈ 97 kg",
+        "dof": "28 (8 bánh / 7×2 tay / 1 nâng / 3 đầu / 1×2 kẹp)",
+        "battery": "LiFe 24 V / 1.200 Wh + AC 100 V",
+        "sensor": "Camera RGBD · LiDAR 2D/3D · camera RGB · mic",
+        "compute": "PC dùng NVIDIA Jetson Orin NX",
+        "move": "4 bánh lái độc lập (4WDS), bánh Ø 203 mm",
+        "release": "Bán từ 30/11/2026 · dự triển lãm RoboNext 2026 (2–4/12)"
+      },
+      "source": "Thông cáo của Vstone · trang sản phẩm (đã kiểm tra ngày 07/12/2026)"
+    },
+    "cinnamon2": {
+      "tag": "Humanoid làm việc bảo vệ và chăm sóc",
+      "hl": [
+        "Kích cỡ người lớn trưởng thành · đi êm hơn",
+        "Việc bảo vệ đã ở mức dùng được",
+        "≈ 15 triệu yên · thuê 250.000 yên/tháng"
+      ],
+      "badge": "Giá công bố",
+      "amount": "≈ 15.000.000 yên (thuê 250.000 yên/tháng)",
+      "note": "Humanoid mới trình làng tại sự kiện báo chí của Donut Robotics (Tokyo) ngày 02/12/2026. Có AI và trò chuyện được với người già. Việc bảo vệ đã ở mức dùng được; chăm sóc và điều khiển máy xây dựng nhắm hoàn thiện trong khoảng một năm. Thân máy sản xuất tại Trung Quốc, chạy bằng AI tự phát triển của hãng. CEO Daisuke Ono muốn giảm giá còn một phần ba vào 2029–30.",
+      "specs": {
+        "size": "Kích cỡ người trưởng thành",
+        "weight": "Chưa công bố",
+        "battery": "Chưa công bố",
+        "release": "Công bố 02/12/2026 · nhắm dùng được chăm sóc và xây dựng trong một năm"
+      },
+      "source": "Sự kiện Donut Robotics · Sankei News (đã kiểm tra ngày 07/12/2026)"
+    },
+    "honghu": {
+      "tag": "Humanoid hai chân cỡ thật cho gia đình và dịch vụ đời sống",
+      "hl": [
+        "Cao 174 cm · nặng 56 kg",
+        "Tầm với một tay 720 mm · cao làm việc 0–2,1 m",
+        "Hơn 2.000 TFLOPS tính toán AI trên máy"
+      ],
+      "badge": "Chưa công bố giá · bản ý tưởng",
+      "amount": "Chưa công bố giá",
+      "note": "Humanoid hai chân cỡ thật mà Changhong Holding Group công bố tại Hội nghị phát triển ngành robot Tứ Xuyên ngày 2–3/12/2026. Hướng tới kịch bản gia đình và dịch vụ đời sống, Changhong gọi đây là 'tàu đầu kỹ thuật' và 'bản mẫu ý tưởng'. Hãng cho biết máy chạy mô hình lớn nhúng ngay trên thiết bị, không cần mạng, phản hồi cấp mili giây. Giá, kế hoạch sản xuất và thời điểm ra mắt đều chưa công bố.",
+      "specs": {
+        "reach": "720 mm (một tay)",
+        "compute": "2.000+ TFLOPS (trên máy)",
+        "battery": "Bán-dẫn rắn tự phát triển · ≈ 4 giờ",
+        "move": "Đi hai chân · điều khiển dáng đi đa hướng",
+        "release": "Công bố 2–3/12/2026 · chưa công bố giá và thời điểm sản xuất"
+      },
+      "source": "Báo Sichuan Online · Chuanguan News (đã kiểm tra 2–3/12/2026)"
     }
   }
 }

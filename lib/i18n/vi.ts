@@ -228,7 +228,7 @@ const vi: Dict = {
   piReportKicker: "Báo cáo gợi ý robot",
   piReportHeading: "Chọn ngân sách và mục đích — chúng tôi xếp hạng top 3",
   piReportLead:
-    "Tính từ 20 robot đã kiểm tra trên trang chính thức ngày 04/12/2026, chấm theo độ phù hợp mục đích và ngân sách. Không tạo ra giá chưa kiểm chứng.",
+    "Tính từ 24 robot đã kiểm tra trên trang chính thức ngày 07/12/2026, chấm theo độ phù hợp mục đích và ngân sách. Không tạo ra giá chưa kiểm chứng.",
   piBudgetStep: "Ngân sách",
   piPurposeStep: "Mục đích",
   piTop3: "Top 3 gợi ý",
@@ -236,7 +236,7 @@ const vi: Dict = {
   piPreviewBadge: "Xem trước",
   piLockedNote: "Đây là bản xem trước. Thanh toán sẽ mở toàn bộ lý do và danh sách kiểm tra.",
   piReportNote:
-    "Giá tính đến 04/12/2026 và thay đổi theo người bán, tỷ giá, khuyến mãi. Hãy kiểm tra lại trên trang chính thức của hãng trước khi mua.",
+    "Giá tính đến 04/12/2026 (4 mẫu mới: 07/12/2026) và thay đổi theo người bán, tỷ giá, khuyến mãi. Hãy kiểm tra lại trên trang chính thức của hãng trước khi mua.",
   piMatchScore: "Độ phù hợp",
   piCmpPremiumHint: "Với gói cao cấp bạn có thể so sánh tới 4 robot cùng lúc.",
   piCmpPremiumOn: "Gói cao cấp đang dùng · tới 4 robot",

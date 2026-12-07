@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Harga dan spesifikasi diperiksa langsung di halaman resmi dan siaran pers pada 4 Desember 2026. Nilai yen dan euro hanya perkiraan konversi untuk filter anggaran dan bisa berbeda dari jumlah pembayaran sebenarnya.",
+  "checkedNote": "Harga dan spesifikasi diperiksa langsung di halaman resmi dan siaran pers pada 4 Desember 2026. Nilai yen dan euro hanya perkiraan konversi untuk filter anggaran dan bisa berbeda dari jumlah pembayaran sebenarnya. Pada 07/12/2026 ditambahkan empat model baru yang diumumkan (XPENG IRON, AirZero, Cinnamon 2 dan Honghu); nominal yen, euro, dan yuan juga hanya konversi acuan untuk filter anggaran.",
   "robots": {
     "atlas": {
       "tag": "Humanoid listrik industri",
@@ -180,6 +180,87 @@
       "note": "Produksi baru berakhir pada 2020–21. Sejak 02/02/2026 SoftBank Robotics Japan menyewakan “Pepper+” yang diperbarui seharga 79.800 yen per bulan dengan kontrak satu tahun. Unit bekas di Inggris £2.000~5.000; penjual AS RobotLAB mencantumkan mulai $32.000. Layanan cloud Eropa ditutup 01/10/2026.",
       "specs": { "weight": "29 kg", "dof": "20 (20 motor)", "battery": "795 Wh · sekitar 12 jam", "display": "10,1 inci sentuh", "speed": "Hingga 2 km/jam", "move": "3 roda segala arah" },
       "source": "SoftBank Robotics Japan · ringkasan physicalailab.io (diperbarui 23/11/2026)"
+    }
+,
+    "xpeng-iron": {
+      "tag": "Humanoid serbaguna menuju produksi massal",
+      "hl": [
+        "76 derajat kebebasan · 21 sendi jari per tangan",
+        "Lebih dari 1.500 titik taktil · 2.250 TOPS",
+        "Produksi massal Januari 2027 · peluncuran kuartal II/2027"
+      ],
+      "badge": "Harga diumumkan · belum dijual",
+      "amount": "300.000 yuan ke atas (≈ $44.740)",
+      "note": "Indikasi harga dari CEO He Xiaopeng (Securities Times, 3 Des 2026) untuk Tiongkok, sebelum peluncuran resmi. IRON tampil dalam bentuk produksi di AI Day 25 Nov 2026: produksi perangkat keras mulai Jan 2027, 'magang' di toko pada kuartal I, peluncuran resmi kuartal II, pengiriman global mulai paruh kedua 2027. Sekitar 98% unit menuju mitra komersial (menyambut pelanggan di toko, pemandu museum).",
+      "specs": {
+        "height": "170 cm (AI Day, Nov 2026)",
+        "weight": "62 kg (sama)",
+        "dof": "76 (21 sendi jari per tangan)",
+        "compute": "2.250 TOPS (3 chip Turing AI)",
+        "battery": "Baterai solid-state 300+ Wh/kg (+30% pada bobot sama)",
+        "charge": "Isi 20 menit ≈ kerja 1,5 jam",
+        "release": "Produksi perangkat keras Jan 2027 · rilis kuartal II/2027 · global mulai paruh kedua 2027"
+      },
+      "source": "XPENG AI Day 2026 · Securities Times (diperiksa 07/12/2026)"
+    },
+    "airzero": {
+      "tag": "Robot dua lengan berbadan humanoid di atas roda",
+      "hl": [
+        "Empat roda kemudi independen, melaju ke segala arah",
+        "Unit angkat menjangkau dari lantai ke rak atas",
+        "Dibuat pesanan · ¥2,75–7,15 juta"
+      ],
+      "badge": "Contoh harga pabrikan",
+      "amount": "¥2,75–7,15 juta (termasuk pajak)",
+      "note": "Contoh konfigurasi dan harga dari pengumuman Vstone (30 Nov 2026); robot dibuat pesanan. Konfigurasi lengkap dengan gerobak 4WDS, unit angkat, PC GPU dan dua LiDAR 3D harganya ¥7,15 juta, susunan tiang tetap ¥3,85 juta, dan spesifikasi promosi peluncuran (pesanan sampai akhir Januari 2027) ¥2,75 juta termasuk pajak, dijual lewat Robot Shop milik perusahaan. Datang dengan model 3D untuk Sim2Real; kompatibel ROS 2, MuJoCo dan NVIDIA Isaac Sim. Hanya untuk dalam ruangan.",
+      "specs": {
+        "size": "530×616×1.522 mm (angkat penuh)",
+        "weight": "≈ 97 kg",
+        "dof": "28 (8 roda / 7×2 lengan / 1 angkat / 3 kepala / 1×2 gripper)",
+        "battery": "LiFe 24 V / 1.200 Wh + AC 100 V",
+        "sensor": "Kamera RGBD · LiDAR 2D/3D · kamera RGB · mikrofon",
+        "compute": "PC dengan NVIDIA Jetson Orin NX",
+        "move": "4 roda kemudi independen (4WDS), roda Ø 203 mm",
+        "release": "Dijual sejak 30/11/2026 · pamer RoboNext 2026 (2–4 Des)"
+      },
+      "source": "Rilis pers Vstone · halaman produk (diperiksa 07/12/2026)"
+    },
+    "cinnamon2": {
+      "tag": "Humanoid untuk kerja keamanan dan perawatan",
+      "hl": [
+        "Ukuran pria dewasa · langkah makin mulus",
+        "Tugas keamanan sudah tahap praktis",
+        "≈ ¥15 juta · sewa ¥250 ribu/bulan"
+      ],
+      "badge": "Harga diumumkan",
+      "amount": "≈ ¥15.000.000 (sewa ¥250.000/bulan)",
+      "note": "Humanoid baru yang diperkenalkan pada acara pers Donut Robotics (Tokyo) 2 Des 2026. Dilengkapi AI dan bisa mengobrol dengan lansia. Kerja keamanan sudah tahap praktis; perawatan dan pengoperasian alat berat konstruksi ditargetkan praktis dalam sekitar setahun. Badannya dibuat di Tiongkok dan digerakkan AI kembangan sendiri perusahaan. CEO Daisuke Ono ingin memangkas harga jadi sepertiga pada 2029–30.",
+      "specs": {
+        "size": "Ukuran pria dewasa",
+        "weight": "Belum dipublikasikan",
+        "battery": "Belum dipublikasikan",
+        "release": "Diumumkan 2 Des 2026 · target perawatan & konstruksi terpakai dalam setahun"
+      },
+      "source": "Acara pers Donut Robotics · Sankei News (diperiksa 07/12/2026)"
+    },
+    "honghu": {
+      "tag": "Humanoid dua kaki berukuran penuh untuk rumah dan layanan hidup",
+      "hl": [
+        "Tinggi 174 cm · berat 56 kg",
+        "Jangkauan satu lengan 720 mm · tinggi kerja 0–2,1 m",
+        "Hitungan AI di perangkat 2.000+ TFLOPS"
+      ],
+      "badge": "Harga belum dipublikasikan · konsep",
+      "amount": "Harga belum dipublikasikan",
+      "note": "Humanoid dua kaki berukuran penuh yang diumumkan Changhong Holding Group pada Konferensi Pengembangan Industri Robot Sichuan 2–3 Des 2026. Diarahkan ke skenario rumah dan layanan hidup umum, Changhong memposisikannya sebagai 'kapal induk teknologi' dan 'model konsep'. Perusahaan mengaku menjalankan model besar tertanam di perangkat tanpa koneksi jaringan, respons level milidetik. Harga, jadwal produksi, dan waktu peluncuran semuanya belum dipublikasikan.",
+      "specs": {
+        "reach": "720 mm (satu lengan)",
+        "compute": "2.000+ TFLOPS (di perangkat)",
+        "battery": "Semi-solid-state buatan sendiri · ≈ 4 jam",
+        "move": "Berjalan dua kaki · kontrol langkah segala arah",
+        "release": "Diumumkan 2–3 Des 2026 · harga dan jadwal produksi belum dipublikasikan"
+      },
+      "source": "Laporan Sichuan Online · Chuanguan News (diperiksa 2–3 Des 2026)"
     }
   }
 }

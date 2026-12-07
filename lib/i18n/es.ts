@@ -229,7 +229,7 @@ const es: Dict = {
   piReportKicker: "Informe de recomendación de robots",
   piReportHeading: "Elige presupuesto y uso: clasificamos los 3 mejores",
   piReportLead:
-    "Calculado con 20 robots comprobados en páginas oficiales el 4/12/2026, puntuados por ajuste al uso y presupuesto. No se inventan precios sin verificar.",
+    "Calculado con 24 robots comprobados en páginas oficiales el 7/12/2026, puntuados por ajuste al uso y presupuesto. No se inventan precios sin verificar.",
   piBudgetStep: "Presupuesto",
   piPurposeStep: "Uso",
   piTop3: "Los 3 mejores",
@@ -237,7 +237,7 @@ const es: Dict = {
   piPreviewBadge: "Vista previa",
   piLockedNote: "Esto es una vista previa. El pago desbloquea todos los motivos y la lista de adopción.",
   piReportNote:
-    "Los precios son del 4/12/2026 y cambian según vendedor, moneda y promociones. Vuelve a comprobarlos en la página oficial antes de comprar.",
+    "Los precios son del 4/12/2026 (los 4 modelos nuevos, del 7/12/2026) y cambian según vendedor, moneda y promociones. Vuelve a comprobarlos en la página oficial antes de comprar.",
   piMatchScore: "Ajuste",
   piCmpPremiumHint: "Con el pase premium puedes comparar hasta 4 robots a la vez.",
   piCmpPremiumOn: "Pase premium activo · hasta 4 robots",

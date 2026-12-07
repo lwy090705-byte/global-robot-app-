@@ -230,7 +230,7 @@ const fr: Dict = {
   piReportKicker: "Rapport de recommandation de robots",
   piReportHeading: "Choisissez un budget et un usage : nous classons les 3 meilleurs",
   piReportLead:
-    "Calculé à partir de 20 robots vérifiés sur les pages officielles le 04/12/2026, notés selon l'usage et le budget. Aucun prix non vérifié n'est inventé.",
+    "Calculé à partir de 24 robots vérifiés sur les pages officielles le 07/12/2026, notés selon l'usage et le budget. Aucun prix non vérifié n'est inventé.",
   piBudgetStep: "Budget",
   piPurposeStep: "Usage",
   piTop3: "Top 3",
@@ -238,7 +238,7 @@ const fr: Dict = {
   piPreviewBadge: "Aperçu",
   piLockedNote: "Ceci est un aperçu. Le paiement débloque tous les motifs et la liste d'adoption.",
   piReportNote:
-    "Les prix datent du 04/12/2026 et varient selon le vendeur, la devise et les promotions. Revérifiez sur la page officielle avant d'acheter.",
+    "Les prix datent du 04/12/2026 (les 4 nouveaux modèles, du 07/12/2026) et varient selon le vendeur, la devise et les promotions. Revérifiez sur la page officielle avant d'acheter.",
   piMatchScore: "Adéquation",
   piCmpPremiumHint: "Avec le pass premium, vous pouvez comparer jusqu'à 4 robots à la fois.",
   piCmpPremiumOn: "Pass premium actif · jusqu'à 4 robots",

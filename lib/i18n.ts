@@ -563,7 +563,7 @@ const ko: Dict = {
   piReportKicker: "맞춤 로봇 추천 리포트",
   piReportHeading: "예산과 용도를 고르면 TOP 3를 골라 드립니다",
   piReportLead:
-    "2026-12-04에 공식 페이지로 확인한 20종 데이터에서 용도 적합도와 예산을 기준으로 계산합니다. 확인되지 않은 가격은 만들지 않습니다.",
+    "2026-12-07에 공식 페이지로 확인한 24종 데이터에서 용도 적합도와 예산을 기준으로 계산합니다. 확인되지 않은 가격은 만들지 않습니다.",
   piBudgetStep: "예산",
   piPurposeStep: "용도",
   piTop3: "추천 TOP 3",
@@ -571,7 +571,7 @@ const ko: Dict = {
   piPreviewBadge: "미리보기",
   piLockedNote: "미리보기입니다. 결제하면 추천 근거 전체와 도입 체크리스트가 열립니다.",
   piReportNote:
-    "가격은 확인일(2026-12-04) 기준이며 판매처·환율·프로모션에 따라 달라집니다. 구매 전 제조사 공식 페이지에서 다시 확인하세요.",
+    "가격은 확인일(2026-12-04 · 신규 4종은 2026-12-07) 기준이며 판매처·환율·프로모션에 따라 달라집니다. 구매 전 제조사 공식 페이지에서 다시 확인하세요.",
   piMatchScore: "적합도",
   piCmpPremiumHint: "프리미엄 패스로 최대 4종까지 동시 비교할 수 있어요.",
   piCmpPremiumOn: "프리미엄 패스 사용 중 · 최대 4종 비교",
@@ -812,7 +812,7 @@ const en: Dict = {
   piReportKicker: "Robot recommendation report",
   piReportHeading: "Pick a budget and use case — we rank the top 3",
   piReportLead:
-    "Computed from 20 robots checked against official pages on Dec 4, 2026, scored by use-case fit and budget. No unverified prices are invented.",
+    "Computed from 24 robots checked against official pages on Dec 7, 2026, scored by use-case fit and budget. No unverified prices are invented.",
   piBudgetStep: "Budget",
   piPurposeStep: "Use case",
   piTop3: "Top 3 picks",

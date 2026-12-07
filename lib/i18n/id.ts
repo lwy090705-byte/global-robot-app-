@@ -228,7 +228,7 @@ const id: Dict = {
   piReportKicker: "Laporan rekomendasi robot",
   piReportHeading: "Pilih anggaran dan penggunaan — kami peringkat 3 teratas",
   piReportLead:
-    "Dihitung dari 20 robot yang diperiksa di halaman resmi pada 04/12/2026, dinilai menurut kesesuaian penggunaan dan anggaran. Harga yang belum terverifikasi tidak dibuat-buat.",
+    "Dihitung dari 24 robot yang diperiksa di halaman resmi pada 07/12/2026, dinilai menurut kesesuaian penggunaan dan anggaran. Harga yang belum terverifikasi tidak dibuat-buat.",
   piBudgetStep: "Anggaran",
   piPurposeStep: "Penggunaan",
   piTop3: "3 teratas",
@@ -236,7 +236,7 @@ const id: Dict = {
   piPreviewBadge: "Pratinjau",
   piLockedNote: "Ini pratinjau. Pembayaran membuka semua alasan dan daftar periksa.",
   piReportNote:
-    "Harga per 04/12/2026 dan berubah menurut penjual, kurs, serta promosi. Periksa lagi di halaman resmi produsen sebelum membeli.",
+    "Harga per 04/12/2026 (4 model baru: 07/12/2026) dan berubah menurut penjual, kurs, serta promosi. Periksa lagi di halaman resmi produsen sebelum membeli.",
   piMatchScore: "Kesesuaian",
   piCmpPremiumHint: "Dengan tiket premium Anda bisa membandingkan hingga 4 robot sekaligus.",
   piCmpPremiumOn: "Tiket premium aktif · hingga 4 robot",

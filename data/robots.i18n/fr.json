@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Les prix et caractéristiques ont été vérifiés directement sur les pages officielles et les communiqués le 4 décembre 2026. Les montants en yens et en euros sont des conversions approximatives réservées au filtre de budget et peuvent différer du montant réel.",
+  "checkedNote": "Les prix et caractéristiques ont été vérifiés directement sur les pages officielles et les communiqués le 4 décembre 2026. Les montants en yens et en euros sont des conversions approximatives réservées au filtre de budget et peuvent différer du montant réel. Quatre modèles récemment annoncés (XPENG IRON, AirZero, Cinnamon 2 et Honghu) ont été ajoutés le 07/12/2026 ; les montants en yens, euros et yuans sont aussi des conversions de référence pour le filtre budgétaire.",
   "robots": {
     "atlas": {
       "tag": "Humanoïde électrique industriel",
@@ -180,6 +180,87 @@
       "note": "La production s'est arrêtée en 2020-21. Depuis le 02-02-2026, SoftBank Robotics Japan loue un « Pepper+ » rénové à 79 800 yens par mois sur un contrat d'un an. En occasion, comptez 2 000~5 000 £ au Royaume-Uni ; le revendeur américain RobotLAB affiche à partir de 32 000 $. Les services cloud européens ont fermé le 01-10-2026.",
       "specs": { "weight": "29 kg", "dof": "20 (20 moteurs)", "battery": "795 Wh · environ 12 h", "display": "10,1 pouces tactile", "speed": "Jusqu'à 2 km/h", "move": "3 roues omnidirectionnelles" },
       "source": "SoftBank Robotics Japan · synthèse physicalailab.io (mise à jour 23-11-2026)"
+    }
+,
+    "xpeng-iron": {
+      "tag": "Humanoïde polyvalent en route vers la production de masse",
+      "hl": [
+        "76 degrés de liberté · 21 articulations par main",
+        "Plus de 1 500 points tactiles · 2 250 TOPS",
+        "Production de masse en janvier 2027 · lancement au T2 2027"
+      ],
+      "badge": "Prix annoncé · pas encore en vente",
+      "amount": "300 000 yuans et plus (≈ 44 740 $)",
+      "note": "Indication de prix donnée par le PDG He Xiaopeng (Securities Times, 3 déc. 2026) pour la Chine, avant le lancement officiel. IRON a été présenté en version de production à l'IA Day du 25 nov. 2026 : production de masse à partir de janvier 2027, stages en magasin au T1, lancement officiel au T2, livraisons mondiales dès le S2 2027. Environ 98 % des unités sont destinées à des partenaires commerciaux (accueil en magasin, guidage au musée).",
+      "specs": {
+        "height": "170 cm (IA Day, nov. 2026)",
+        "weight": "62 kg (idem)",
+        "dof": "76 (21 articulations par main)",
+        "compute": "2 250 TOPS (3 puces Turing AI)",
+        "battery": "Batterie solide 300+ Wh/kg (+30 % à poids égal)",
+        "charge": "20 min de charge ≈ 1,5 h de travail",
+        "release": "Production de masse en janvier 2027 · lancement au T2 2027 · mondial dès le S2 2027"
+      },
+      "source": "XPENG IA Day 2026 · Securities Times (vérifié le 07/12/2026)"
+    },
+    "airzero": {
+      "tag": "Robot bibras au torse humanoïde sur roues",
+      "hl": [
+        "Quatre roues à direction indépendante, déplacement dans toutes les directions",
+        "Le vérin atteint du sol à l'étagère du haut",
+        "Fabriqué sur commande · 2,75–7,15 M ¥"
+      ],
+      "badge": "Exemples de prix du fabricant",
+      "amount": "2,75–7,15 M ¥ (TVA incluse)",
+      "note": "Exemples de configuration et de prix issus de l'annonce de Vstone (30/11/2026) ; le robot est fabriqué sur commande. La configuration complète avec chariot 4WDS, vérin, PC à GPU et deux LiDAR 3D coûte 7,15 M ¥, la station fixe 3,85 M ¥, et la version de l'offre de lancement (commandes jusqu'à fin janvier 2027) 2,75 M ¥, TVA incluse, vendue via le Robot Shop de la maison. Livré avec un modèle 3D pour le Sim2Real ; compatible ROS 2, MuJoCo et NVIDIA Isaac Sim. Usage intérieur uniquement.",
+      "specs": {
+        "size": "530×616×1 522 mm (vérin levé)",
+        "weight": "≈ 97 kg",
+        "dof": "28 (8 roues / 7×2 bras / 1 levage / 3 tête / 1×2 pinces)",
+        "battery": "LiFe 24 V / 1 200 Wh + 230 V CA",
+        "sensor": "Caméra RGBD · LiDAR 2D/3D · caméras RGB · micro",
+        "compute": "PC avec NVIDIA Jetson Orin NX",
+        "move": "4 roues à direction indépendante (4WDS), Ø 203 mm",
+        "release": "En vente depuis le 30/11/2026 · RoboNext 2026, 2–4 déc."
+      },
+      "source": "Communiqué de Vstone · page produit (vérifié le 07/12/2026)"
+    },
+    "cinnamon2": {
+      "tag": "Humanoïde pour la sécurité et le soin",
+      "hl": [
+        "Taille d'un homme adulte · marche améliorée",
+        "La sécurité déjà au stade pratique",
+        "≈ 15 M ¥ · location 250 000 ¥/mois"
+      ],
+      "badge": "Prix annoncé",
+      "amount": "≈ 15 000 000 ¥ (location 250 000 ¥/mois)",
+      "note": "Nouvel humanoïde présenté lors de l'événement presse de Donut Robotics (Tokyo) le 2 décembre 2026. Doté d'une IA, il peut converser avec des personnes âgées. La sécurité est déjà au stade pratique ; le soin et la conduite d'engins de chantier sont visés d'ici un an environ. Le châssis est fabriqué en Chine et fonctionne avec l'IA propre de l'entreprise. Le PDG Daisuke Ono souhaite réduire le prix d'un tiers d'ici 2029–2030.",
+      "specs": {
+        "size": "Taille d'un homme adulte",
+        "weight": "Non publié",
+        "battery": "Non publié",
+        "release": "Présenté le 02/12/2026 · soin et chantier visés sous un an"
+      },
+      "source": "Événement Donut Robotics · Sankei News (vérifié le 07/12/2026)"
+    },
+    "honghu": {
+      "tag": "Humanoïde bipède à taille réelle pour la maison et les services de vie",
+      "hl": [
+        "174 cm de haut · 56 kg",
+        "Portée d'un seul bras de 720 mm · hauteur de travail de 0 à 2,1 m",
+        "Plus de 2 000 TFLOPS de calcul IA embarqué"
+      ],
+      "badge": "Prix non publié · concept",
+      "amount": "Prix non publié",
+      "note": "Humanoïde bipède à taille réelle dévoilé par Changhong Holding Group à la Conférence de développement de l'industrie robotique du Sichuan les 2 et 3 décembre 2026. Orienté vers les scénarios domestiques et les services de vie en général, Changhong le positionne comme un « navire amiral technologique » et un « modèle conceptuel ». L'entreprise affirme qu'il exécute de grands modèles incorporés sur l'appareil sans connexion réseau, avec une réponse de l'ordre de la milliseconde. Le prix, le calendrier de production et la date de lancement ne sont pas communiqués.",
+      "specs": {
+        "reach": "720 mm (bras seul)",
+        "compute": "2 000+ TFLOPS (embarqué)",
+        "battery": "Semi-état solide maison · ≈ 4 h",
+        "move": "Marche bipède · contrôle de démarche omnidirectionnel",
+        "release": "Dévoilé les 2–3 déc. 2026 · prix et calendrier de production non communiqués"
+      },
+      "source": "Reports de Sichuan Online · Chuanguan News (vérifiés les 2–3 déc. 2026)"
     }
   }
 }

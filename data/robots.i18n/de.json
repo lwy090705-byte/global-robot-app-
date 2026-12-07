@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf den offiziellen Seiten und in Pressemitteilungen geprüft. Yen- und Euro-Beträge sind grobe Umrechnungen nur für den Budgetfilter und können vom tatsächlichen Betrag abweichen.",
+  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf den offiziellen Seiten und in Pressemitteilungen geprüft. Yen- und Euro-Beträge sind grobe Umrechnungen nur für den Budgetfilter und können vom tatsächlichen Betrag abweichen. Am 07.12.2026 kamen vier neu angekündigte Modelle hinzu (XPENG IRON, AirZero, Cinnamon 2 und Honghu); Yen-, Euro- und Yuan-Beträge sind ebenfalls nur Referenzumrechnungen für den Budgetfilter.",
   "robots": {
     "atlas": {
       "tag": "Industrieller elektrischer Humanoide",
@@ -180,6 +180,87 @@
       "note": "Die Produktion endete 2020–21. Seit dem 02.02.2026 vermietet SoftBank Robotics Japan einen überarbeiteten „Pepper+“ für 79.800 Yen pro Monat mit Einjahresvertrag. Gebraucht kosten sie in Großbritannien 2.000–5.000 £; der US-Händler RobotLAB listet ab 32.000 $. Die europäischen Cloud-Dienste wurden am 01.10.2026 eingestellt.",
       "specs": { "weight": "29 kg", "dof": "20 (20 Motoren)", "battery": "795 Wh · etwa 12 h", "display": "10,1 Zoll Touch", "speed": "Bis 2 km/h", "move": "3 omnidirektionale Räder" },
       "source": "SoftBank Robotics Japan · Zusammenfassung physicalailab.io (aktualisiert 23.11.2026)"
+    }
+,
+    "xpeng-iron": {
+      "tag": "Allzweck-Humanoid vor der Serienfertigung",
+      "hl": [
+        "76 Freiheitsgrade · 21 Fingergelenke pro Hand",
+        "Über 1.500 Taktilsensorpunkte · 2.250 TOPS",
+        "Serienfertigung ab Januar 2027 · Markstart im Q2 2027"
+      ],
+      "badge": "Genannter Preis · noch nicht im Verkauf",
+      "amount": "300.000 Yuan und mehr (≈ 44.740 $)",
+      "note": "Preisangabe von CEO He Xiaopeng (Securities Times, 3.12.2026) für China, vor dem offiziellen Verkaufsstart. IRON wurde am KI Day (25.11.2026) in Serienform gezeigt: Hardware-Serienfertigung ab Jan. 2027, Praxiseinsatz in Filialen im Q1, offizieller Markstart im Q2, weltweite Auslieferung ab H2 2027. Rund 98 % der Einheiten gehen an Geschäftspartner (Filialbegleitung, Museumsführung).",
+      "specs": {
+        "height": "170 cm (KI Day, Nov. 2026)",
+        "weight": "62 kg (dsgl.)",
+        "dof": "76 (21 Fingergelenke pro Hand)",
+        "compute": "2.250 TOPS (3 Turing-AI-Chips)",
+        "battery": "Feststoffakku 300+ Wh/kg (+30 % bei gleichem Gewicht)",
+        "charge": "20 Min. Laden ≈ 1,5 h Arbeit",
+        "release": "Hardware-Serienfertigung Jan. 2027 · Markstart Q2 2027 · weltweiter Start ab H2 2027"
+      },
+      "source": "XPENG KI Day 2026 · Securities Times (geprüft am 07.12.2026)"
+    },
+    "airzero": {
+      "tag": "Zweiarmsroboter mit humanoidem Oberkörper auf Rädern",
+      "hl": [
+        "Vier Räder mit unabhängiger Lenkung, Fahrten in alle Richtungen",
+        "Hubwerk reicht vom Boden bis ins oberste Regal",
+        "Auf Bestellung gefertigt · 2,75–7,15 Mio. ¥"
+      ],
+      "badge": "Hersteller-Preisbeispiele",
+      "amount": "2,75–7,15 Mio. ¥ (inkl. MwSt.)",
+      "note": "Konfigurations- und Preisbeispiele aus Vstones Ankündigung (30.11.2026); der Roboter wird auf Bestellung gefertigt. Der Gesamtaufbau mit 4WDS-Wagen, Hubwerk, GPU-PC und zwei 3D-LiDARs kostet 7,15 Mio. ¥, die feste Station 3,85 Mio. ¥, die Einführungsangebots-Variante (Bestellungen bis Ende Januar 2027) 2,75 Mio. ¥ inkl. Steuer, verkauft über den firmeneigenen Robot Shop. Mit 3D-Modell für Sim2Real; kompatibel mit ROS 2, MuJoCo und NVIDIA Isaac Sim. Nur für Innenräume.",
+      "specs": {
+        "size": "530×616×1.522 mm (Hubwerk oben)",
+        "weight": "≈ 97 kg",
+        "dof": "28 (8 Räder / 7×2 Arme / 1 Hub / 3 Kopf / 1×2 Greifer)",
+        "battery": "LiFe 24 V / 1.200 Wh + 230 V AC",
+        "sensor": "RGBD-Kamera · 2D/3D-LiDAR · RGB-Kameras · Mikrofon",
+        "compute": "PC mit NVIDIA Jetson Orin NX",
+        "move": "4 Räder, unabhängig gelenkt (4WDS), Ø 203 mm",
+        "release": "Verkauf ab 30.11.2026 · RoboNext 2026, 2.–4.12."
+      },
+      "source": "Vstone-Pressemitteilung · Produktseite (geprüft am 07.12.2026)"
+    },
+    "cinnamon2": {
+      "tag": "Humanoid für Sicherheits- und Pflegearbeit",
+      "hl": [
+        "Erwachsenengroß · flüssigeres Gehen",
+        "Sicherheitsaufgaben bereits einsatzreif",
+        "ca. 15 Mio. ¥ · Leasing 250.000 ¥/Monat"
+      ],
+      "badge": "Angekündigter Preis",
+      "amount": "ca. 15.000.000 ¥ (Leasing 250.000 ¥/Monat)",
+      "note": "Neuer humanoider Roboter, vorgestellt auf der Presseveranstaltung von Donut Robotics (Tokio) am 2. Dezember 2026. Mit KI ausgerüstet, kann er sich mit älteren Menschen unterhalten. Sicherheitsarbeiten sind bereits einsatzreif; Pflege und der Betrieb von Baumaschinen sollen in etwa einem Jahr praxistauglich werden. Der Körper stammt aus China und wird mit der unternehmenseigenen KI betrieben. CEO Daisuke Ono möchte den Preis bis 2029–30 auf ein Drittel senken.",
+      "specs": {
+        "size": "Erwachsenengröße",
+        "weight": "Nicht veröffentlicht",
+        "battery": "Nicht veröffentlicht",
+        "release": "Vorgestellt am 02.12.2026 · Pflege & Baumaschinen in ca. einem Jahr"
+      },
+      "source": "Donut Robotics Presseevent · Sankei News (geprüft am 07.12.2026)"
+    },
+    "honghu": {
+      "tag": "Zweibeiniger Humanoid in voller Größe für Haushalt und Lebensdienstleistungen",
+      "hl": [
+        "174 cm groß · 56 kg",
+        "720 mm Reichweite pro Arm · 0–2,1 m Arbeitshöhe",
+        "Über 2.000 TFLOPS KI-Rechenleistung am Gerät"
+      ],
+      "badge": "Preis nicht veröffentlicht · Konzept",
+      "amount": "Preis nicht veröffentlicht",
+      "note": "Zweibeiniger Humanoid in voller Größe, vorgestellt von Changhong Holding Group auf der Sichuan-Roboter-Branchenkonferenz am 2.–3. Dezember 2026. Ausgerichtet auf Haushalt und allgemeine Lebensdienstleistungen, positioniert Changhong ihn als technologisches Flaggschiff und Konzeptmodell. Das Unternehmen sagt, er führe verkörperte große Modelle ohne Netzverbindung am Gerät aus, mit Reaktion auf Millisekundenebene. Preis, Serienfertigungstermin und Markteinführung sind allesamt nicht bekannt gegeben.",
+      "specs": {
+        "reach": "720 mm (pro Arm)",
+        "compute": "Über 2.000 TFLOPS (am Gerät)",
+        "battery": "Eigener Feststoff-Akku · ca. 4 Std.",
+        "move": "Zweibeiniges Gehen · omnidirektionale Gangartsteuerung",
+        "release": "Vorgestellt am 2.–3.12.2026 · Preis und Serienfertigung ungenannt"
+      },
+      "source": "Sichuan Online · Chuanguan News Berichte (geprüft 02.–03.12.2026)"
     }
   }
 }

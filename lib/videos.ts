@@ -146,6 +146,30 @@ export const VIDEOS: Record<string, RobotVideo> = {
     channel: "ソフトバンク（SoftBank）",
     year: "2014",
   },
+  "xpeng-iron": {
+    youtubeId: "8F40ds2TBu0",
+    title: {
+      ko: "XPENG IRON, AI Day 무대에서 직접 발언하다",
+      en: "XPENG IRON Takes the Stage and Makes a Speech",
+    },
+    channel: "XPENG",
+    year: "2026",
+  },
+  airzero: {
+    youtubeId: "at93mwysgm4",
+    title: {
+      ko: "대차 이동형 양팔 로봇 VS-MPR-01 제품 영상",
+      en: "Mobile dual-arm robot VS-MPR-01 product video",
+    },
+    channel: "Vstone (ヴイストン)",
+    year: "2026",
+  },
+  cinnamon2: {
+    youtubeId: "QYKn59-dymY",
+    title: { ko: "donutAI cinnamon2 음료 시연", en: "donutAI cinnamon2 drink" },
+    channel: "donutrobotics Co., Ltd.",
+    year: "2026",
+  },
 };
 
 export function videoOf(id: string): RobotVideo | null {

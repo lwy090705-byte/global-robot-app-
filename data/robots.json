@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "checkedNote": {
-    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값입니다. 엔·유로 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
-    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026. Yen and euro amounts are rough conversions used only for the budget filter."
+    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 새로 공식 발표된 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu)을 추가했습니다. 엔·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
+    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four newly announced robots (XPeng IRON, AirZero, Cinnamon 2, Honghu) added on Dec 7, 2026. Yen, euro and yuan amounts are rough conversions used only for the budget filter."
   },
   "robots": [
     {
@@ -1846,6 +1846,367 @@
       },
       "url": "https://www.softbank.jp/robot/pepper/",
       "urlLabel": "softbank.jp/robot/pepper"
+    },
+    {
+      "id": "xpeng-iron",
+      "availability": "upcoming",
+      "cat": "humanoid",
+      "maker": "XPeng",
+      "name": "XPENG IRON",
+      "tag": {
+        "ko": "양산을 앞둔 범용 휴머노이드",
+        "en": "General-purpose humanoid heading to mass production"
+      },
+      "highlights": [
+        {
+          "ko": "전신 76관절 · 손가락 21관절",
+          "en": "76 DoF body · 21-joint hands"
+        },
+        {
+          "ko": "촉각 센서 1,500+ · 연산 2,250 TOPS",
+          "en": "1,500+ tactile points · 2,250 TOPS"
+        },
+        {
+          "ko": "2027년 1월 양산 시작 · 2분기 정식 출시",
+          "en": "Hardware MP from Jan 2027 · launch in Q2 2027"
+        }
+      ],
+      "specs": [
+        [
+          "height",
+          {
+            "ko": "170 cm (2026-11-25 AI Day 기준)",
+            "en": "170 cm (Nov 2026 AI Day spec)"
+          }
+        ],
+        [
+          "weight",
+          {
+            "ko": "62 kg (동일)",
+            "en": "62 kg (same source)"
+          }
+        ],
+        [
+          "dof",
+          {
+            "ko": "76 (손가락 관절 21×2)",
+            "en": "76 (21 finger joints per hand)"
+          }
+        ],
+        [
+          "compute",
+          {
+            "ko": "2,250 TOPS (튜링 AI 칩 3개)",
+            "en": "2,250 TOPS (3 Turing AI chips)"
+          }
+        ],
+        [
+          "battery",
+          {
+            "ko": "전고체 300 Wh/kg 이상 (동 무게 대비 +30%)",
+            "en": "Solid-state, 300+ Wh/kg (+30% by weight)"
+          }
+        ],
+        [
+          "charge",
+          {
+            "ko": "20분 충전 → 약 1.5시간 작업",
+            "en": "20 min charge ≈ 1.5 h work"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2027년 1월 하드웨어 양산 · Q2 정식 출시 · 하반기 글로벌 판매",
+            "en": "Hardware MP Jan 2027 · launch Q2 2027 · global H2 2027"
+          }
+        ]
+      ],
+      "price": {
+        "status": "target",
+        "badge": {
+          "ko": "발표가 · 미판매",
+          "en": "Announced price · not on sale"
+        },
+        "amount": {
+          "ko": "300,000위안 이상 (약 $44,740)",
+          "en": "CNY 300,000+ (≈ $44,740)"
+        },
+        "usd": 44740,
+        "note": {
+          "ko": "허샤오펑 CEO가 2026-12-03 증권시보 인터뷰에서 밝힌 중국 판매가 기준으로, 정식 출시 전의 참고값입니다. IRON은 2026-11-25 AI Day에서 양산형을 공개했고 2027년 1월 양산, 1분기 중국 매장 '인턴십', 2분기 정식 출시, 하반기 글로벌 판매 예정입니다. 마진은 약 50%를 목표로 하며 매장 안내·박물관 도슨트 등 상업 파트너에 약 98%가 공급될 예정입니다.",
+          "en": "Price indication given by CEO He Xiaopeng (Securities Times, Dec 3 2026) for China, before the official launch. IRON was shown in its production form at AI Day on Nov 25 2026: hardware mass production from Jan 2027, store 'internships' in Q1, official launch in Q2, global deliveries from H2 2027. About 98% of units go to commercial partners such as store greeters and museum guides."
+        },
+        "source": "XPENG AI Day 2026 발표 · 증권시보 보도 (2026-12-07 확인)"
+      },
+      "url": "https://www.xpeng.com/technology/ai_robot_iron",
+      "urlLabel": "xpeng.com/technology/ai_robot_iron"
+    },
+    {
+      "id": "airzero",
+      "cat": "humanoid",
+      "maker": "Vstone",
+      "name": "AirZero (VS-MPR-01)",
+      "tag": {
+        "ko": "상체는 휴머노이드·하체는 4륜 독립 조향의 양팔 로봇",
+        "en": "Wheeled dual-arm robot with a humanoid upper body"
+      },
+      "highlights": [
+        {
+          "ko": "4륜 독립 조향으로 전 방향 이동",
+          "en": "Four-wheel independent steering, all-direction travel"
+        },
+        {
+          "ko": "승강 장치로 바닥부터 선반 위까지 도달",
+          "en": "Lift unit reaches from floor to top shelf"
+        },
+        {
+          "ko": "주문생산 · 275만~715만 엔",
+          "en": "Built to order · ¥2.75M–7.15M"
+        }
+      ],
+      "specs": [
+        [
+          "size",
+          {
+            "ko": "530×616×1,522 mm (승강 최대 시)",
+            "en": "530×616×1,522 mm (lift raised)"
+          }
+        ],
+        [
+          "weight",
+          {
+            "ko": "약 97 kg",
+            "en": "≈ 97 kg"
+          }
+        ],
+        [
+          "dof",
+          {
+            "ko": "28 (바퀴 8/팔 7×2/승강 1/머리 3/그리퍼 1×2)",
+            "en": "28 (8 wheels / 7×2 arms / 1 lift / 3 head / 1×2 grippers)"
+          }
+        ],
+        [
+          "battery",
+          {
+            "ko": "LiFe 24 V / 1,200 Wh + AC 100 V",
+            "en": "LiFe 24 V / 1,200 Wh + AC 100 V"
+          }
+        ],
+        [
+          "sensor",
+          {
+            "ko": "RGBD 카메라 · 2D/3D 라이다 · RGB 카메라 · 마이크",
+            "en": "RGBD camera · 2D/3D LiDAR · RGB cameras · mic"
+          }
+        ],
+        [
+          "compute",
+          {
+            "ko": "NVIDIA Jetson Orin NX 탑재 PC",
+            "en": "PC with NVIDIA Jetson Orin NX"
+          }
+        ],
+        [
+          "move",
+          {
+            "ko": "4륜 독립 조향 (4WDS) · 바퀴 지름 203 mm",
+            "en": "4-wheel independent steering (4WDS), 203 mm wheels"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2026-11-30 판매 개시 · RoboNext 2026 출품 (12/2~4)",
+            "en": "On sale Nov 30 2026 · RoboNext 2026, Dec 2–4"
+          }
+        ]
+      ],
+      "price": {
+        "status": "official",
+        "badge": {
+          "ko": "제조사 가격 예시",
+          "en": "Maker price examples"
+        },
+        "amount": {
+          "ko": "275만~715만 엔 (소비세 포함)",
+          "en": "¥2.75M–7.15M (tax incl.)"
+        },
+        "usd": 17628,
+        "note": {
+          "ko": "브이스톤 공식 발표(2026-11-30)의 구성·가격 예시로, 주문생산 제품입니다. 4륜 이동 대차·승강 장치·GPU PC·3D 라이다 2개가 포함된 풀 구성이 715만 엔, 고정 스테이 구성이 385만 엔, 출시 기념 세일 사양(2027년 1월 말까지 주문분)이 275만 엔입니다. 공식 쇼핑몰 '로봇샵'에서 판매합니다. ROS 2·MuJoCo·NVIDIA Isaac Sim에 대응하고, 동봉된 3D 모델로 Sim2Real 학습이 가능합니다. 실내 전용입니다.",
+          "en": "Configuration and price examples from Vstone's announcement (Nov 30 2026); the robot is built to order. The full configuration with 4WDS cart, lift unit, GPU PC and two 3D LiDARs is ¥7.15M, a fixed-station setup is ¥3.85M, and the launch-sale spec (orders through end of Jan 2027) is ¥2.75M, tax included, sold via the company's Robot Shop. Comes with a 3D model for Sim2Real; works with ROS 2, MuJoCo and NVIDIA Isaac Sim. Indoor use only."
+        },
+        "source": "브이스톤 보도자료·제품 페이지 (2026-12-07 확인)"
+      },
+      "url": "https://www.vstone.co.jp/products/vs_mpr_01/index.html",
+      "urlLabel": "vstone.co.jp/products/vs_mpr_01"
+    },
+    {
+      "id": "cinnamon2",
+      "cat": "humanoid",
+      "maker": "Donut Robotics",
+      "name": "Cinnamon 2",
+      "tag": {
+        "ko": "경비·돌봄 현장에서 일하는 휴머노이드",
+        "en": "Humanoid for security and care work"
+      },
+      "highlights": [
+        {
+          "ko": "성인 남성 크기 · 보행 개선",
+          "en": "Adult-male size · smoother walking"
+        },
+        {
+          "ko": "경비 업무는 이미 실용 단계",
+          "en": "Security duties already at practical stage"
+        },
+        {
+          "ko": "약 1,500만 엔 · 월 25만 엔 리스",
+          "en": "≈ ¥15M · ¥250k/month lease"
+        }
+      ],
+      "specs": [
+        [
+          "size",
+          {
+            "ko": "성인 남성 크기",
+            "en": "Adult-male size"
+          }
+        ],
+        [
+          "weight",
+          {
+            "ko": "미공개",
+            "en": "Not published"
+          }
+        ],
+        [
+          "battery",
+          {
+            "ko": "미공개",
+            "en": "Not published"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2026-12-02 발표 · 1년 내 돌봄·건설 기능 실용화 목표",
+            "en": "Announced Dec 2 2026 · care & construction use targeted within a year"
+          }
+        ]
+      ],
+      "price": {
+        "status": "official",
+        "badge": {
+          "ko": "발표가",
+          "en": "Announced price"
+        },
+        "amount": {
+          "ko": "약 1,500만 엔 (월 25만 엔 리스)",
+          "en": "≈ ¥15,000,000 (¥250,000/month lease)"
+        },
+        "usd": 96154,
+        "note": {
+          "ko": "도넛 로보틱스(도쿄)가 2026년 12월 2일 도쿄에서 열린 발표회에서 공개한 신형 휴머노이드입니다. AI를 탑재해 고령자와 대화할 수 있습니다. 경비 업무는 이미 실용 단계에 이르렀고, 요양·건설 현장의 중장비 운전은 약 1년 내 실용화를 목표로 합니다. 기체는 중국산이며 자체 개발 AI와 결합해 움직입니다. 오노 다이스케 CEO는 가격을 '2029~30년까지 3분의 1로 낮추고 싶다'고 말했습니다.",
+          "en": "New humanoid shown at Donut Robotics' (Tokyo) press event on Dec 2 2026. It carries AI and can converse with elderly people. Security work is already at the practical stage; nursing care and construction-machinery operation are targeted for practical use within about a year. The body is made in China and runs on the company's own AI. CEO Daisuke Ono said he wants to cut the price to one third by 2029–30."
+        },
+        "source": "도넛 로보틱스 발표회 · 산케이뉴스 (2026-12-02 확인)"
+      },
+      "url": "https://www.donutrobotics.com/",
+      "urlLabel": "donutrobotics.com"
+    },
+    {
+      "id": "honghu",
+      "cat": "humanoid",
+      "maker": "Changhong",
+      "name": "Honghu (虹鹄)",
+      "tag": {
+        "ko": "가정·생활 서비스용 전신 이족보행 로봇",
+        "en": "Full-size bipedal humanoid for home and life services"
+      },
+      "highlights": [
+        {
+          "ko": "키 174 cm · 몸무게 56 kg",
+          "en": "174 cm tall · 56 kg"
+        },
+        {
+          "ko": "한팔 리치 720 mm · 작업 높이 0~2.1 m",
+          "en": "720 mm single-arm reach · 0–2.1 m work height"
+        },
+        {
+          "ko": "2,000 TFLOPS 이상 온디바이스 AI 연산",
+          "en": "2,000+ TFLOPS on-device AI compute"
+        }
+      ],
+      "specs": [
+        [
+          "height",
+          "174 cm"
+        ],
+        [
+          "weight",
+          "56 kg"
+        ],
+        [
+          "reach",
+          {
+            "ko": "720 mm (한팔)",
+            "en": "720 mm (single arm)"
+          }
+        ],
+        [
+          "compute",
+          {
+            "ko": "2,000 TFLOPS 이상 (온디바이스)",
+            "en": "2,000+ TFLOPS (on-device)"
+          }
+        ],
+        [
+          "battery",
+          {
+            "ko": "자체 개발 반고체 전지 · 약 4시간",
+            "en": "In-house semi-solid-state · ≈ 4 h"
+          }
+        ],
+        [
+          "dof",
+          "48"
+        ],
+        [
+          "move",
+          {
+            "ko": "이족보행 · 전 방향 보행 제어",
+            "en": "Bipedal walking · omnidirectional gait control"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2026년 12월 2~3일 공개 · 가격·양산 시기 미공개",
+            "en": "Unveiled Dec 2–3 2026 · price and production timing not disclosed"
+          }
+        ]
+      ],
+      "price": {
+        "status": "undisclosed",
+        "badge": {
+          "ko": "가격 미공개 · 콘셉트",
+          "en": "Undisclosed · concept"
+        },
+        "amount": {
+          "ko": "가격 미공개",
+          "en": "Price not published"
+        },
+        "usd": null,
+        "note": {
+          "ko": "쓰촨장룽(長虹) 홀딩스 그룹이 2026년 12월 2~3일 쓰촨성 로봇 산업 발전 대회에서 공개한 전신 이족보행 로봇입니다. 가정·생활 서비스 시나리오를 겨냥하며, 창홍은 이를 '기술 플래그십'이자 '콘셉트 모델'로 위치시켰습니다. 회사는 네트워크 연결 없이 온디바이스에서 임베디드 대형 모델을 실행하고 밀리초 수준의 응답을 낸다고 주장합니다. 가격·양산 시기·도입 일정은 모두 공개되지 않았습니다.",
+          "en": "Full-size bipedal humanoid unveiled by Changhong Holding Group at the Sichuan Robot Industry Development Conference on Dec 2–3 2026. Aimed at home and general life-service scenarios, Changhong positions it as a 'technology flagship' and 'concept model'. The company says it runs embodied large models on-device without a network connection with millisecond-level response. Price, production schedule and launch timing are all undisclosed."
+        },
+        "source": "쓰촨 온라인·촨관신문 보도 (2026-12-02~03 확인)"
+      },
+      "url": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
+      "urlLabel": "sichuan.scol.com.cn · robottoday.com"
     }
   ]
 }

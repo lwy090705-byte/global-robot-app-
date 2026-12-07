@@ -188,7 +188,7 @@ export default function IntroSplash({ lang }: { lang: Locale }) {
           <span>ROBOT HUB</span>
         </span>
         <span className="introRule" aria-hidden="true" />
-        <span className="introTagline">20+ Verified Robots · Live Pi &amp; Price</span>
+        <span className="introTagline">24 Verified Robots · Live Pi &amp; Price</span>
       </div>
 
       <button type="button" className="introSkip" onClick={finish}>
