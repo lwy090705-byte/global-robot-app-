@@ -7819,3 +7819,45 @@ select.legalLang {
   box-shadow: none;
   filter: none;
 }
+
+/* 비교 표도 밝은 유리 톤으로 */
+.cmpWrap {
+  border-color: rgba(20, 100, 180, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+table.cmp th,
+table.cmp td {
+  border-bottom-color: rgba(20, 100, 180, 0.12);
+}
+
+table.cmp thead th {
+  background: linear-gradient(180deg, #f4fbff, #e6f4ff);
+  color: #0a2c4e;
+}
+
+table.cmp tbody th {
+  color: #4a6b8d;
+  background: rgba(240, 249, 255, 0.9);
+}
+
+table.cmp td {
+  color: #17395c;
+}
+
+table.cmp .rm {
+  color: #a03030;
+}
+
+.cmpPrice.undisclosed,
+.cmpPrice.discontinued {
+  color: #6b8399;
+}
+
+.cmpStatus {
+  color: #5f7d9b;
+}
+
+.cmpStatus .dot.official {
+  box-shadow: none;
+}
