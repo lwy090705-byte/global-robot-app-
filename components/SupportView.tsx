@@ -49,7 +49,7 @@ export default function SupportView({ lang, onOpenRank, onOpenDesign }: Props) {
             {rankCopy.deckRanks}
           </button>
           <button type="button" onClick={onOpenDesign}>
-            {rankCopy.deckDesign}
+            🔧 {rankCopy.deckBuildRobot}
           </button>
         </div>
       </section>

@@ -286,7 +286,7 @@ export default function RankPanel({ lang, onClose, onDesign, onOpenReport, onToa
           </div>
 
           <button type="button" className="btn mrkDesignBtn" onClick={onDesign}>
-            ⌂ {copy.openDesign}
+            🔧 {copy.deckBuildRobot}
           </button>
           <p className="mrkNote foot">{copy.pointsNote}</p>
         </div>

@@ -1,0 +1,14 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/pi-price/route": "/api/pi-price",
+  "/api/pi/entitlements/route": "/api/pi/entitlements",
+  "/api/pi/login/route": "/api/pi/login",
+  "/api/pi/payments/approve/route": "/api/pi/payments/approve",
+  "/api/pi/payments/complete/route": "/api/pi/payments/complete",
+  "/api/pi/payments/incomplete/route": "/api/pi/payments/incomplete",
+  "/api/robot-news/route": "/api/robot-news",
+  "/page": "/",
+  "/privacy/page": "/privacy",
+  "/terms/page": "/terms"
+}

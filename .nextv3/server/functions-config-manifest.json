@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/pi/entitlements": {},
+    "/api/pi/payments/approve": {},
+    "/api/pi/payments/complete": {},
+    "/api/pi/payments/incomplete": {}
+  }
+}

@@ -1,0 +1,25 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+8:"/_next/static/chunks/1mjkonli7m6ut.js"
+9:"/_next/static/chunks/1vvw609hei1z7.js"
+a:"/_next/static/chunks/2-k35x6ov4g9y.js"
+b:I[59665,["$2","$8","$9","$a"],"default"]
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$2"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+:HL["/_next/static/chunks/28g80rolv0pbb.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Lb",null,{}],[["$","script","script-0",{"src":"/_next/static/chunks/1mjkonli7m6ut.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1vvw609hei1z7.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/2-k35x6ov4g9y.js","async":true}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$6"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/28g80rolv0pbb.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"ko","children":[["$","head",null,{"children":["$","script",null,{"id":"pi-sdk","src":"https://sdk.minepi.com/pi-sdk.js","async":true}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#eaf6ff"}],["$","meta","3",{"name":"color-scheme","content":"light"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Global Robot · 전세계 로봇"}],["$","meta","1",{"name":"description","content":"24종 로봇의 공식 스펙·가격을 한눈에. 제조사 공식 가격과 견적·목표가를 구분해 보여 주고, 현재 Pi 시세로 환산가를 참고 표시합니다."}],["$","meta","2",{"name":"application-name","content":"Global Robot"}],["$","meta","3",{"name":"keywords","content":"robot,로봇,humanoid,휴머노이드,Pi Network,Global Robot"}],["$","meta","4",{"property":"og:title","content":"Global Robot · 전세계 로봇"}],["$","meta","5",{"property":"og:description","content":"세계 최고의 로봇 24종을 스펙·가격으로 비교하세요."}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"Global Robot · 전세계 로봇"}],["$","meta","9",{"name":"twitter:description","content":"세계 최고의 로봇 24종을 스펙·가격으로 비교하세요."}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$6"}},"u":"$@15","b":"qIRUWfSv_xt4novUU2SrN"}
+e:null
+6:300
+15:true
+6:C
+5:"$undefined"
+14:"$undefined"
+f:"$undefined"

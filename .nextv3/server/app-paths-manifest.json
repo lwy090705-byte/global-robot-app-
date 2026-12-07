@@ -1,0 +1,14 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/pi-price/route": "app/api/pi-price/route.js",
+  "/api/pi/entitlements/route": "app/api/pi/entitlements/route.js",
+  "/api/pi/login/route": "app/api/pi/login/route.js",
+  "/api/pi/payments/approve/route": "app/api/pi/payments/approve/route.js",
+  "/api/pi/payments/complete/route": "app/api/pi/payments/complete/route.js",
+  "/api/pi/payments/incomplete/route": "app/api/pi/payments/incomplete/route.js",
+  "/api/robot-news/route": "app/api/robot-news/route.js",
+  "/page": "app/page.js",
+  "/privacy/page": "app/privacy/page.js",
+  "/terms/page": "app/terms/page.js"
+}
