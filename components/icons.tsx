@@ -59,9 +59,9 @@ export function NewsIcon() {
   );
 }
 
-export function HeartIcon() {
+export function HeartIcon({ filled = false }: { filled?: boolean } = {}) {
   return (
-    <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 20.3S3.8 15.6 3.8 9.7A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8.2 2.4c0 5.9-8.2 10.6-8.2 10.6Z" />
     </svg>
   );

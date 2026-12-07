@@ -15,6 +15,8 @@ import {
 } from "@/lib/affiliate";
 import type { Locale, Robot } from "@/lib/types";
 import { CameraIcon, CompareIcon, ExternalIcon, PlayIcon, StarIcon } from "./icons";
+import WishButton from "./WishButton";
+import { rc } from "@/lib/rankI18n";
 
 type Props = {
   robot: Robot;
@@ -22,9 +24,11 @@ type Props = {
   piPrice: PiPriceState;
   fav: boolean;
   inCompare: boolean;
+  wished: boolean;
   onClose: () => void;
   onToggleFav: (id: string) => void;
   onToggleCompare: (id: string) => void;
+  onToggleWish: (id: string) => void;
 };
 
 export default function DetailSheet({
@@ -33,11 +37,14 @@ export default function DetailSheet({
   piPrice,
   fav,
   inCompare,
+  wished,
   onClose,
   onToggleFav,
   onToggleCompare,
+  onToggleWish,
 }: Props) {
   const copy = t(lang);
+  const market = rc(lang);
   const photo = photoOf(robot.id);
   const video = videoOf(robot.id);
   const pi = piConversion(robot, piPrice.usd);
@@ -218,6 +225,13 @@ export default function DetailSheet({
           </div>
 
           <div className="sheetCtas">
+            <WishButton
+              variant="cta"
+              active={wished}
+              label={market.rmWish}
+              activeLabel={market.rmWished}
+              onToggle={() => onToggleWish(robot.id)}
+            />
             <button
               type="button"
               className={`cta ${fav ? "on" : ""}`}

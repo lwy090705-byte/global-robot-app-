@@ -6,6 +6,8 @@ import { formatPiAmount, isUpcoming, piConversion } from "@/lib/robots";
 import type { Locale, Robot } from "@/lib/types";
 import { ChevronRightIcon, CompareIcon } from "./icons";
 import { SpecIcon, pickSpecs } from "./specIcons";
+import WishButton from "./WishButton";
+import { rc } from "@/lib/rankI18n";
 
 type Props = {
   robot: Robot;
@@ -13,9 +15,11 @@ type Props = {
   piUsd: number | null;
   fav: boolean;
   inCompare: boolean;
+  wished: boolean;
   onOpen: (id: string) => void;
   onToggleFav: (id: string) => void;
   onToggleCompare: (id: string) => void;
+  onToggleWish: (id: string) => void;
 };
 
 export default function RobotCard({
@@ -24,11 +28,14 @@ export default function RobotCard({
   piUsd,
   fav,
   inCompare,
+  wished,
   onOpen,
   onToggleFav,
   onToggleCompare,
+  onToggleWish,
 }: Props) {
   const copy = t(lang);
+  const market = rc(lang);
   const photo = photoOf(robot.id);
   const pi = piConversion(robot, piUsd);
   const specs = pickSpecs(robot);
@@ -67,6 +74,14 @@ export default function RobotCard({
             ★
           </span>
         ) : null}
+        <span className="artWish">
+          <WishButton
+            active={wished}
+            label={market.rmWish}
+            activeLabel={market.rmWished}
+            onToggle={() => onToggleWish(robot.id)}
+          />
+        </span>
       </div>
 
       <div className="body">

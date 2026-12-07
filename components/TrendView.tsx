@@ -1,11 +1,15 @@
 "use client";
 
 import { STATUS, t } from "@/lib/i18n";
+import { rc } from "@/lib/rankI18n";
+import type { RentalState } from "@/lib/rentalMarket";
 import { DATA_UPDATED, ROBOTS, formatUsdRate } from "@/lib/robots";
 import type { PiPriceState } from "@/lib/piPrice";
 import type { Locale, PriceStatus } from "@/lib/types";
 import { usePiEnv } from "./PiProvider";
 import RoiCalculator from "./RoiCalculator";
+import RentalBanner from "./RentalBanner";
+import RentalRanking from "./RentalRanking";
 
 const CARDS: Array<[keyof ReturnType<typeof t>, keyof ReturnType<typeof t>]> = [
   ["trend1T", "trend1B"],
@@ -25,10 +29,16 @@ const LEGEND: Array<{ status: PriceStatus; label: "lOfficial" | "lTarget" | "lQu
 type Props = {
   lang: Locale;
   piPrice: PiPriceState;
+  rental: RentalState;
+  favs: string[];
+  compare: string[];
+  onToggleWish: (id: string) => void;
+  onOpenRobot: (id: string) => void;
 };
 
-export default function TrendView({ lang, piPrice }: Props) {
+export default function TrendView({ lang, piPrice, rental, favs, compare, onToggleWish, onOpenRobot }: Props) {
   const copy = t(lang);
+  const market = rc(lang);
   const official = ROBOTS.filter((r) => r.price.status === "official").length;
   const piEnv = usePiEnv();
 
@@ -46,6 +56,26 @@ export default function TrendView({ lang, piPrice }: Props) {
     <div className="panel">
       <h2>{copy.trendTitle}</h2>
       <p className="lead">{copy.trendLead}</p>
+
+      <RentalBanner
+        variant="trend"
+        kicker={market.rmKicker}
+        soon={market.rmSoon}
+        title={market.rmTitle}
+        body={market.rmBody}
+        cta={market.rmCta}
+        totalLabel={market.rmTotal.replace("{n}", String(rental.wishes.length))}
+        wishCount={rental.wishes.length}
+      />
+
+      <RentalRanking
+        lang={lang}
+        rental={rental}
+        favs={favs}
+        compare={compare}
+        onToggleWish={onToggleWish}
+        onOpenRobot={onOpenRobot}
+      />
 
       <div className="statRow">
         <div className="stat">

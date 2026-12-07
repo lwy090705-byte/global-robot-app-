@@ -23,6 +23,8 @@ type Props = {
   onOpen: (id: string) => void;
   onToggleFav: (id: string) => void;
   onToggleCompare: (id: string) => void;
+  wishes: string[];
+  onToggleWish: (id: string) => void;
 };
 
 /**
@@ -44,6 +46,8 @@ export default function SavedView({
   onOpen,
   onToggleFav,
   onToggleCompare,
+  wishes,
+  onToggleWish,
 }: Props) {
   const copy = t(lang);
 
@@ -106,9 +110,11 @@ export default function SavedView({
                 piUsd={piPrice.usd}
                 fav
                 inCompare={compareRobots.some((r) => r.id === robot.id)}
+                wished={wishes.includes(robot.id)}
                 onOpen={onOpen}
                 onToggleFav={onToggleFav}
                 onToggleCompare={onToggleCompare}
+                onToggleWish={onToggleWish}
               />
             ))}
           </div>

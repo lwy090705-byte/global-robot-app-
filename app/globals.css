@@ -11103,3 +11103,505 @@ body:has(.bd3) .siteFooter {
 .grCardSparks i {
   box-shadow: 0 0 12px rgba(140, 240, 255, 1);
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   투톤 컬러 · 렌탈 스킬 마켓(오픈 예정) · 빌려보고 싶어요
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 투톤 스와치: 주 색 / 보조 색을 대각선으로 나눠 보여 준다 ── */
+.bd3Sw i,
+.bd3Color i {
+  background: linear-gradient(135deg, var(--sw) 0 50%, var(--sw2, var(--sw)) 50% 100%);
+}
+
+.bd3Color {
+  min-width: 0;
+}
+
+.bd3Color b {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+}
+
+/* 보조 색 레이어 — 어깨·등에 얹혀 투톤 장갑처럼 보인다 */
+.rrTint2 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 1;
+}
+
+/* ── 렌탈 · 스킬 마켓 배너 ── */
+.rmBanner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 14px 14px 13px;
+  border-radius: 18px;
+  border: 1px solid rgba(110, 210, 255, 0.34);
+  background: linear-gradient(122deg, rgba(20, 64, 112, 0.94) 0%, rgba(11, 32, 62, 0.94) 62%, rgba(16, 48, 88, 0.94) 100%);
+  color: #e8f5ff;
+  text-align: left;
+  font-family: inherit;
+  overflow: hidden;
+  box-shadow: 0 16px 34px rgba(2, 12, 28, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.rmBanner.home {
+  cursor: pointer;
+}
+
+.rmBanner.home:active {
+  transform: scale(0.995);
+}
+
+.rmBanner.trend {
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 16px;
+}
+
+.rmGlow {
+  position: absolute;
+  top: -70px;
+  right: -50px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(92, 234, 255, 0.32), transparent 68%);
+  pointer-events: none;
+}
+
+.rmIcon {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(160deg, rgba(92, 234, 255, 0.28), rgba(63, 139, 255, 0.18));
+  border: 1px solid rgba(140, 230, 255, 0.45);
+  color: #bdf4ff;
+}
+
+.rmIcon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.rmBanner.trend .rmIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+}
+
+.rmBanner.trend .rmIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rmText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.rmKicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #9fe6ff;
+}
+
+.rmKicker em {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: #06192c;
+  background: linear-gradient(120deg, #7ef0ff, #4fc3ff);
+  box-shadow: 0 0 12px rgba(110, 226, 255, 0.55);
+}
+
+.rmText b {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #f4fbff;
+  line-height: 1.28;
+}
+
+.rmBody {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #a9c9e6;
+}
+
+.rmBanner.trend .rmText p {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #a2c3e0;
+}
+
+.rmCtaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.rmCta {
+  font-size: 11px;
+  font-weight: 800;
+  color: #8ef0ff;
+}
+
+.rmTotal {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 230, 255, 0.3);
+  background: rgba(8, 26, 48, 0.6);
+  font-size: 10px;
+  font-weight: 700;
+  color: #cfe8ff;
+  white-space: nowrap;
+}
+
+.rmTotal svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.rmBanner.trend .rmTotal {
+  flex: 0 0 auto;
+}
+
+/* ── 빌려보고 싶어요 버튼 ── */
+.wish {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.wish svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.wish.chip {
+  padding: 5px 9px;
+  font-size: 10px;
+  color: #d9ecff;
+  border: 1px solid rgba(130, 215, 255, 0.42);
+  background: rgba(6, 22, 42, 0.62);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+
+.wish.chip.on {
+  color: #ffd9ea;
+  border-color: rgba(255, 140, 190, 0.7);
+  background: rgba(96, 20, 52, 0.72);
+}
+
+.wish.chip.on svg {
+  fill: currentColor;
+}
+
+.wish:active {
+  transform: scale(0.96);
+}
+
+.wish.cta {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 12px;
+  font-size: 12.5px;
+  color: #d6f2ff;
+  border: 1px solid rgba(120, 215, 255, 0.5);
+  background: linear-gradient(120deg, rgba(24, 78, 132, 0.92), rgba(14, 44, 82, 0.92));
+  border-radius: 13px;
+}
+
+.wish.cta svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wish.cta.on {
+  color: #ffe1ef;
+  border-color: rgba(255, 150, 200, 0.75);
+  background: linear-gradient(120deg, rgba(122, 24, 66, 0.95), rgba(74, 14, 44, 0.95));
+  box-shadow: 0 0 18px rgba(255, 120, 180, 0.25);
+}
+
+.wish.cta.on svg {
+  fill: currentColor;
+}
+
+/* 카드 사진 위 — 왼쪽 아래 작게 */
+.artWish {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 3;
+}
+
+/* ── 렌탈 희망 인기순위 ── */
+.rmRank {
+  margin: 14px 0 4px;
+  padding: 14px 13px 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(110, 200, 255, 0.22);
+  background: rgba(8, 28, 54, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.rmRankHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rmRankHead h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #eaf7ff;
+}
+
+.rmRankBadge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #b9d8f2;
+  border: 1px solid rgba(130, 205, 255, 0.28);
+  background: rgba(10, 32, 58, 0.7);
+  white-space: nowrap;
+}
+
+.rmRankBadge.on {
+  color: #ffe1ef;
+  border-color: rgba(255, 150, 200, 0.6);
+  background: rgba(84, 18, 48, 0.66);
+}
+
+.rmRankLead {
+  margin: 5px 0 8px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #93b6d6;
+}
+
+.rmRankEmpty {
+  margin: 0 0 8px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px dashed rgba(130, 205, 255, 0.3);
+  background: rgba(12, 36, 64, 0.5);
+  font-size: 11px;
+  line-height: 1.5;
+  color: #a8c8e4;
+}
+
+.rmList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rmList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 13px;
+  border: 1px solid rgba(110, 200, 255, 0.14);
+  background: rgba(12, 34, 60, 0.66);
+}
+
+.rmList li.on {
+  border-color: rgba(255, 150, 200, 0.42);
+  background: linear-gradient(120deg, rgba(52, 18, 42, 0.6), rgba(14, 34, 58, 0.7));
+}
+
+.rmNo {
+  flex: 0 0 auto;
+  width: 17px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #7fd8ff;
+}
+
+.rmList li:nth-child(1) .rmNo {
+  color: #ffe08a;
+}
+
+.rmWho {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rmThumb {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a2040;
+  border: 1px solid rgba(120, 200, 255, 0.22);
+}
+
+.rmThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rmNameBox {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rmNameBox b {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #f0f9ff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rmNameBox i {
+  font-style: normal;
+  font-size: 9px;
+  color: #8fb2d2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rmBar {
+  display: block;
+  height: 3px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: rgba(120, 190, 240, 0.18);
+  overflow: hidden;
+}
+
+.rmBar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4fe6ff, #6fa8ff);
+}
+
+.rmList li.on .rmBar span {
+  background: linear-gradient(90deg, #ff8fc4, #ffc46b);
+}
+
+.rmScore {
+  flex: 0 0 auto;
+  min-width: 20px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 900;
+  color: #9fe6ff;
+}
+
+.rmList li.on .rmScore {
+  color: #ffc7e0;
+}
+
+.rmList .wish.chip {
+  flex: 0 0 auto;
+  font-size: 0;
+  padding: 5px 7px;
+}
+
+.rmList .wish.chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 380px) {
+  .rmText b {
+    font-size: 13px;
+  }
+
+  .rmBody {
+    font-size: 10.5px;
+  }
+
+  .rmBanner {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .rmIcon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .rmList li {
+    padding: 6px;
+    gap: 6px;
+  }
+}

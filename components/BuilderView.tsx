@@ -415,7 +415,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
           key={item.id}
           type="button"
           className={`bd3Color ${on ? "on" : ""} ${open ? "" : "lock"}`}
-          style={{ "--sw": item.hex } as CSSProperties}
+          style={{ "--sw": item.hex, "--sw2": item.hex2 } as CSSProperties}
           disabled={!open}
           aria-pressed={on}
           onClick={() => pickColor(item.id)}
@@ -575,7 +575,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                       key={item.id}
                       type="button"
                       className={`bd3Sw ${on ? "on" : ""} ${open ? "" : "lock"}`}
-                      style={{ "--sw": item.hex } as CSSProperties}
+                      style={{ "--sw": item.hex, "--sw2": item.hex2 } as CSSProperties}
                       aria-label={colorLabel(item, lang)}
                       aria-pressed={on}
                       disabled={!open}
@@ -722,7 +722,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                       disabled={!open}
                       onClick={() => pickColor(item.id)}
                     >
-                      <span className="bd3Sw" style={{ "--sw": item.hex } as CSSProperties} aria-hidden="true">
+                      <span className="bd3Sw" style={{ "--sw": item.hex, "--sw2": item.hex2 } as CSSProperties} aria-hidden="true">
                         <i />
                       </span>
                       <b>{colorLabel(item, lang)}</b>

@@ -3,13 +3,27 @@ import type { RobotId } from "./builder";
 /**
  * 설계실 완성 렌더 — 미리 뽑아 둔 영화 CG급 로봇 이미지 세트.
  *
- * 화면에서 파츠를 조립해 그리는 대신, 기종 · 신체 스타일 · 장착 장비 조합마다
- * 완성된 고화질 렌더 한 장을 매칭해 보여 준다. 컬러는 같은 렌더에 메탈릭 틴트를
- * 입혀 즉시 바꾼다(전용 렌더를 8색씩 뽑는 대신 필터 보정). 파일은 640×960 WebP.
+ * 기종(6) × 스타일(3~4) × 장착 장비(12, 기본형 포함) 조합마다 완성 렌더 한 장이
+ * 있다. 화면에서 파츠를 조립해 그리는 대신 이 렌더를 그대로 보여 주고, 컬러는
+ * 같은 렌더에 투톤 메탈릭 틴트를 입혀 즉시 바꾼다(전용 렌더를 컬러마다 뽑는 대신
+ * 필터 보정). 파일은 640×960 WebP, public/builder/renders/<id>.webp.
  */
 
 export type StyleId = "slim" | "titan" | "stealth" | "aero" | "cute";
-export type GearId = "none" | "rocket" | "cannon" | "drill" | "shield" | "radar";
+
+export type GearId =
+  | "none"
+  | "gatling"
+  | "plasma"
+  | "missile"
+  | "shield"
+  | "wing"
+  | "drill"
+  | "laser"
+  | "radar"
+  | "tray"
+  | "medic"
+  | "cargo";
 
 export type RobotRender = {
   /** 파일 이름이자 매칭 키 */
@@ -21,61 +35,59 @@ export type RobotRender = {
   file: string;
 };
 
-const R = (id: string, robot: RobotId, style: StyleId, gear: GearId): RobotRender => ({
-  id,
-  robot,
-  style,
-  gear,
-  file: `/builder/renders/${id}.webp`,
-});
+/** 기종마다 고를 수 있는 스타일 — 모두 렌더가 있다. */
+export const ROBOT_STYLES: Record<RobotId, StyleId[]> = {
+  humanoid: ["slim", "titan", "stealth", "aero"],
+  home: ["cute", "slim", "titan"],
+  quadruped: ["slim", "titan", "aero"],
+  industrial: ["titan", "slim", "stealth"],
+  special: ["stealth", "titan", "aero"],
+  drone: ["aero", "stealth", "slim"],
+};
 
-export const RENDERS: RobotRender[] = [
-  /* ── 휴머노이드 ── */
-  R("hum-slim-base", "humanoid", "slim", "none"),
-  R("hum-slim-rocket", "humanoid", "slim", "rocket"),
-  R("hum-slim-cannon", "humanoid", "slim", "cannon"),
-  R("hum-slim-drill", "humanoid", "slim", "drill"),
-  R("hum-slim-shield", "humanoid", "slim", "shield"),
-  R("hum-titan-base", "humanoid", "titan", "none"),
-  R("hum-titan-cannon", "humanoid", "titan", "cannon"),
-  R("hum-titan-shield", "humanoid", "titan", "shield"),
-  R("hum-stealth-base", "humanoid", "stealth", "none"),
-  R("hum-stealth-rocket", "humanoid", "stealth", "rocket"),
-  R("hum-aero-base", "humanoid", "aero", "none"),
-  R("hum-aero-cannon", "humanoid", "aero", "cannon"),
-
-  /* ── 가정용 도우미 ── */
-  R("home-base", "home", "cute", "none"),
-  R("home-radar", "home", "cute", "radar"),
-  R("home-shield", "home", "cute", "shield"),
-
-  /* ── 로봇견 ── */
-  R("dog-base", "quadruped", "slim", "none"),
-  R("dog-cannon", "quadruped", "slim", "cannon"),
-  R("dog-rocket", "quadruped", "slim", "rocket"),
-  R("dog-radar", "quadruped", "slim", "radar"),
-
-  /* ── 산업용 ── */
-  R("ind-base", "industrial", "titan", "none"),
-  R("ind-drill", "industrial", "titan", "drill"),
-  R("ind-cannon", "industrial", "titan", "cannon"),
-  R("ind-shield", "industrial", "titan", "shield"),
-
-  /* ── 전투·전술 ── */
-  R("combat-base", "special", "stealth", "none"),
-  R("combat-cannon", "special", "stealth", "cannon"),
-  R("combat-shield", "special", "stealth", "shield"),
-  R("combat-rocket", "special", "stealth", "rocket"),
-  R("combat-drill", "special", "stealth", "drill"),
-
-  /* ── 항공 드론 ── */
-  R("drone-base", "drone", "aero", "none"),
-  R("drone-rocket", "drone", "aero", "rocket"),
-  R("drone-cannon", "drone", "aero", "cannon"),
-  R("drone-radar", "drone", "aero", "radar"),
+/** 장비 순서 = 화면에 보이는 순서. 기본형이 맨 앞. */
+export const GEAR_IDS: GearId[] = [
+  "none",
+  "gatling",
+  "plasma",
+  "missile",
+  "shield",
+  "wing",
+  "drill",
+  "laser",
+  "radar",
+  "tray",
+  "medic",
+  "cargo",
 ];
 
-/** 기종별 기본 스타일 · 기본 장비 — 렌더가 반드시 있는 조합. */
+/** 파일 이름 접두어 */
+export const ROBOT_PREFIX: Record<RobotId, string> = {
+  humanoid: "hum",
+  home: "home",
+  quadruped: "dog",
+  industrial: "ind",
+  special: "combat",
+  drone: "drone",
+};
+
+function buildRenders(): RobotRender[] {
+  const out: RobotRender[] = [];
+  for (const robot of Object.keys(ROBOT_STYLES) as RobotId[]) {
+    for (const style of ROBOT_STYLES[robot]) {
+      for (const gear of GEAR_IDS) {
+        const id = `${ROBOT_PREFIX[robot]}-${style}-${gear}`;
+        out.push({ id, robot, style, gear, file: `/builder/renders/${id}.webp` });
+      }
+    }
+  }
+  return out;
+}
+
+/** 6기종 × 19스타일 × 12장비 = 228장. 모든 조합에 전용 렌더가 있다. */
+export const RENDERS: RobotRender[] = buildRenders();
+
+/** 기종별 기본 스타일 · 기본 장비 */
 export const DEFAULT_STYLE: Record<RobotId, StyleId> = {
   humanoid: "slim",
   home: "cute",
@@ -90,7 +102,7 @@ export const DEFAULT_GEAR: Record<RobotId, GearId> = {
   home: "none",
   quadruped: "none",
   industrial: "drill",
-  special: "cannon",
+  special: "none",
   drone: "none",
 };
 
@@ -98,9 +110,17 @@ function poolOf(robot: RobotId): RobotRender[] {
   return RENDERS.filter((render) => render.robot === robot);
 }
 
+export function renderOf(robot: RobotId, style: StyleId, gear: GearId): RobotRender | null {
+  return (
+    RENDERS.find(
+      (render) => render.robot === robot && render.style === style && render.gear === gear,
+    ) ?? null
+  );
+}
+
 /** 이 기종 · 스타일 · 장비 조합에 딱 맞는 렌더가 있는가 */
 export function hasRender(robot: RobotId, style: StyleId, gear: GearId): boolean {
-  return poolOf(robot).some((render) => render.style === style && render.gear === gear);
+  return renderOf(robot, style, gear) !== null;
 }
 
 export function stylesOf(robot: RobotId): StyleId[] {
@@ -111,39 +131,34 @@ export function stylesOf(robot: RobotId): StyleId[] {
   return out;
 }
 
+/** 이 기종의 모든 스타일에서 장비는 전부 고를 수 있다. */
 export function gearsOf(robot: RobotId, style: StyleId): GearId[] {
-  return poolOf(robot)
-    .filter((render) => render.style === style)
-    .map((render) => render.gear);
+  const pool = poolOf(robot);
+  const out: GearId[] = [];
+  for (const gear of GEAR_IDS) {
+    if (pool.some((render) => render.gear === gear)) out.push(gear);
+  }
+  return out;
 }
 
 /**
- * 가장 잘 맞는 완성 렌더를 고른다.
- * 장비 일치(100) > 스타일 일치(60) 순서라, 장비를 바꾸면 그 장비가 실제로 보이고
- * 같은 장비 안에서는 고른 스타일이 우선한다. 기종은 절대 섞이지 않는다.
+ * 조합에 맞는 완성 렌더를 고른다.
+ * 모든 조합에 전용 렌더가 있으므로 정확히 일치하는 한 장이 나오고,
+ * 혹시 빠진 조합이 생기면 같은 스타일의 기본형 → 같은 기종의 기본형 순으로 메운다.
  */
 export function pickRender(robot: RobotId, style: StyleId, gear: GearId): RobotRender {
-  const pool = poolOf(robot);
-  let best = pool[0];
-  let bestScore = -1;
-  for (const render of pool) {
-    let score = 0;
-    if (render.style === style) score += 60;
-    if (render.gear === gear) score += 100;
-    if (render.gear === "none") score += 4;
-    if (render.style === DEFAULT_STYLE[robot]) score += 2;
-    if (score > bestScore) {
-      best = render;
-      bestScore = score;
-    }
-  }
-  return best;
+  return (
+    renderOf(robot, style, gear) ??
+    renderOf(robot, style, "none") ??
+    renderOf(robot, DEFAULT_STYLE[robot], gear) ??
+    renderOf(robot, DEFAULT_STYLE[robot], "none") ??
+    poolOf(robot)[0]
+  );
 }
 
 /**
  * 마지막으로 만진 선택이 화면에 그대로 보이도록 조합을 정리한다.
- * 스타일을 고르면 그 스타일에 없는 장비는 기본형으로, 장비를 고르면 그 장비가 있는
- * 스타일로 옮긴다(마지막 동작이 이긴다).
+ * 모든 스타일에 모든 장비가 있으므로 보통은 고른 그대로 돌려준다.
  */
 export function resolveLoadout(
   robot: RobotId,
@@ -151,11 +166,10 @@ export function resolveLoadout(
   gear: GearId,
   last: "style" | "gear",
 ): { style: StyleId; gear: GearId } {
+  if (hasRender(robot, style, gear)) return { style, gear };
   if (last === "style") {
-    if (hasRender(robot, style, gear)) return { style, gear };
     return { style, gear: "none" };
   }
-  if (hasRender(robot, style, gear)) return { style, gear };
   const fallback = poolOf(robot).find((render) => render.gear === gear);
   if (fallback) return { style: fallback.style, gear };
   return { style, gear: "none" };

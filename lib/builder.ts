@@ -115,11 +115,17 @@ export type GearType = {
 
 export const GEARS: GearType[] = [
   { id: "none", need: 6, labelKey: "bGearNone", emoji: "🛡", power: 0, armor: 0, mobility: 0, ai: 0, cost: 0 },
-  { id: "rocket", need: 6, labelKey: "bGearRocket", emoji: "🚀", power: 2, armor: 0, mobility: 18, ai: 0, cost: 2800 },
-  { id: "drill", need: 6, labelKey: "bGearDrill", emoji: "🪛", power: 14, armor: 8, mobility: -4, ai: 0, cost: 2600 },
-  { id: "shield", need: 6, labelKey: "bGearShield", emoji: "🔵", power: 0, armor: 20, mobility: -4, ai: 0, cost: 2400 },
-  { id: "cannon", need: 5, labelKey: "bGearCannon", emoji: "💥", power: 18, armor: 2, mobility: 0, ai: 0, cost: 3400 },
-  { id: "radar", need: 5, labelKey: "bGearRadar", emoji: "📡", power: 0, armor: 0, mobility: 2, ai: 16, cost: 1800 },
+  { id: "gatling", need: 6, labelKey: "bGearGatling", emoji: "🌀", power: 20, armor: 0, mobility: -2, ai: 0, cost: 3600 },
+  { id: "plasma", need: 5, labelKey: "bGearPlasma", emoji: "💥", power: 24, armor: 2, mobility: -2, ai: 0, cost: 4200 },
+  { id: "missile", need: 4, labelKey: "bGearMissile", emoji: "🚀", power: 18, armor: 0, mobility: -2, ai: 2, cost: 3400 },
+  { id: "shield", need: 6, labelKey: "bGearShield", emoji: "🔵", power: 0, armor: 22, mobility: -4, ai: 0, cost: 2600 },
+  { id: "wing", need: 5, labelKey: "bGearWing", emoji: "✈", power: 2, armor: 0, mobility: 20, ai: 2, cost: 3000 },
+  { id: "drill", need: 6, labelKey: "bGearDrill", emoji: "🪛", power: 16, armor: 8, mobility: -4, ai: 0, cost: 2400 },
+  { id: "laser", need: 5, labelKey: "bGearLaser", emoji: "🔺", power: 12, armor: 0, mobility: 0, ai: 4, cost: 2800 },
+  { id: "radar", need: 5, labelKey: "bGearRadar", emoji: "📡", power: 0, armor: 0, mobility: 2, ai: 18, cost: 1900 },
+  { id: "tray", need: 6, labelKey: "bGearTray", emoji: "🍽", power: 0, armor: 4, mobility: -2, ai: 8, cost: 1200 },
+  { id: "medic", need: 4, labelKey: "bGearMedic", emoji: "✚", power: 0, armor: 6, mobility: 0, ai: 12, cost: 2200 },
+  { id: "cargo", need: 6, labelKey: "bGearCargo", emoji: "📦", power: 10, armor: 12, mobility: -6, ai: 0, cost: 2000 },
 ];
 
 export function gearOf(id: string): GearType {
@@ -142,32 +148,53 @@ export function gearsFor(robot: RobotId, style: StyleId): GearType[] {
 
 /* ── 슈트 컬러 ─────────────────────────────────────────────── */
 
-export type ColorId = "pearl" | "iron" | "blue" | "mint" | "titan" | "gold" | "crimson" | "stealth";
+export type ColorId =
+  | "pearl-cyan"
+  | "stealth-gold"
+  | "iron-titanium"
+  | "cobalt-silver"
+  | "emerald-gunmetal"
+  | "purple-pink"
+  | "desert-black"
+  | "titanium-orange"
+  | "rose-white"
+  | "crimson-obsidian"
+  | "ice-chrome"
+  | "volt-carbon";
 
 export type SuitColor = {
   id: ColorId;
   need: number;
   labelKey: string;
-  /** 팔레트 스와치 · 뱃지에 쓰는 대표색 */
+  /** 주 색 — 몸체 전체에 color 블렌드로 얹는다 */
   hex: string;
-  /** 완성 렌더 위에 color 블렌드로 얹는 색의 진하기 (0~1) */
+  /** 보조 색 — 어깨·등·관절 쪽에 한 번 더 얹어 투톤을 만든다 */
+  hex2: string;
+  /** 주 색 진하기 (0~1) */
   tint: number;
+  /** 보조 색 진하기 (0~1) */
+  tint2: number;
   /** 어두운 색은 렌더 자체를 어둡게 해야 색이 산다 (CSS filter) */
   dim: string;
 };
 
+/** 투톤 12종 — 앞 색이 주 색(몸체), 뒤 색이 보조 색(장갑판·등)이다. */
 export const COLORS: SuitColor[] = [
-  { id: "pearl", need: 6, labelKey: "bColPearl", hex: "#eaf3ff", tint: 0, dim: "none" },
-  { id: "iron", need: 6, labelKey: "bColIron", hex: "#c8322a", tint: 0.92, dim: "none" },
-  { id: "blue", need: 6, labelKey: "bColBlue", hex: "#2f8dff", tint: 0.9, dim: "none" },
-  { id: "mint", need: 6, labelKey: "bColMint", hex: "#3fd9a8", tint: 0.9, dim: "none" },
-  { id: "titan", need: 5, labelKey: "bColTitan", hex: "#b6c8dd", tint: 0.55, dim: "none" },
-  { id: "gold", need: 4, labelKey: "bColGold", hex: "#e9c27a", tint: 0.9, dim: "none" },
-  { id: "crimson", need: 3, labelKey: "bColCrimson", hex: "#8c0f22", tint: 0.95, dim: "brightness(0.72) contrast(1.08)" },
-  { id: "stealth", need: 2, labelKey: "bColStealth", hex: "#1c222c", tint: 0.95, dim: "brightness(0.62) contrast(1.14)" },
+  { id: "pearl-cyan", need: 6, labelKey: "bCol1", hex: "#eaf3ff", hex2: "#22d3ee", tint: 0.16, tint2: 0.5, dim: "none" },
+  { id: "stealth-gold", need: 2, labelKey: "bCol2", hex: "#242a33", hex2: "#f0c46a", tint: 0.94, tint2: 0.55, dim: "brightness(0.62) contrast(1.14)" },
+  { id: "iron-titanium", need: 6, labelKey: "bCol3", hex: "#c8322a", hex2: "#c9d3de", tint: 0.9, tint2: 0.5, dim: "none" },
+  { id: "cobalt-silver", need: 6, labelKey: "bCol4", hex: "#2f6dff", hex2: "#dfe7f0", tint: 0.88, tint2: 0.45, dim: "none" },
+  { id: "emerald-gunmetal", need: 5, labelKey: "bCol5", hex: "#1fbf82", hex2: "#4b5563", tint: 0.86, tint2: 0.55, dim: "brightness(0.9) contrast(1.05)" },
+  { id: "purple-pink", need: 3, labelKey: "bCol6", hex: "#7a3cff", hex2: "#ff4fd8", tint: 0.88, tint2: 0.6, dim: "none" },
+  { id: "desert-black", need: 4, labelKey: "bCol7", hex: "#d9b98a", hex2: "#22262c", tint: 0.8, tint2: 0.55, dim: "none" },
+  { id: "titanium-orange", need: 5, labelKey: "bCol8", hex: "#b8c2cf", hex2: "#ff7a18", tint: 0.55, tint2: 0.62, dim: "none" },
+  { id: "rose-white", need: 4, labelKey: "bCol9", hex: "#e8a08c", hex2: "#f6f1ea", tint: 0.78, tint2: 0.42, dim: "none" },
+  { id: "crimson-obsidian", need: 3, labelKey: "bCol10", hex: "#a3101f", hex2: "#12161c", tint: 0.92, tint2: 0.6, dim: "brightness(0.74) contrast(1.1)" },
+  { id: "ice-chrome", need: 6, labelKey: "bCol11", hex: "#a8e6ff", hex2: "#cfd8e3", tint: 0.6, tint2: 0.5, dim: "none" },
+  { id: "volt-carbon", need: 2, labelKey: "bCol12", hex: "#ffe23d", hex2: "#1a1d22", tint: 0.85, tint2: 0.55, dim: "brightness(0.9) contrast(1.05)" },
 ];
 
-export const DEFAULT_COLOR: ColorId = "pearl";
+export const DEFAULT_COLOR: ColorId = "pearl-cyan";
 
 export function colorOf(id: string): SuitColor {
   return COLORS.find((color) => color.id === id) ?? COLORS[0];
@@ -313,18 +340,18 @@ const OLD_STYLE: Record<string, StyleId> = {
 };
 
 const OLD_GEAR: Record<string, GearId> = {
-  rocket: "rocket",
-  thruster: "rocket",
-  wing: "rocket",
-  spring: "rocket",
-  hover: "rocket",
-  cannon: "cannon",
-  beam: "cannon",
-  dual: "cannon",
+  rocket: "wing",
+  thruster: "wing",
+  wing: "wing",
+  spring: "wing",
+  hover: "wing",
+  cannon: "plasma",
+  beam: "laser",
+  dual: "gatling",
   drill: "drill",
-  blade: "drill",
+  blade: "laser",
   claw: "drill",
-  lift: "drill",
+  lift: "cargo",
   shield: "shield",
   radar: "radar",
   sense: "radar",
@@ -357,7 +384,7 @@ function migrateV3(): Design[] {
         robot,
         style: fixed.style,
         gear: fixed.gear,
-        color: (COLORS.some((c) => c.id === color) ? color : "pearl") as ColorId,
+        color: (COLORS.some((c) => c.id === color) ? color : DEFAULT_COLOR) as ColorId,
       });
     }
     return out.slice(0, MAX_DESIGNS);

@@ -14,6 +14,7 @@ import RankPanel from "./RankPanel";
 import ReportModal from "./ReportModal";
 import SiteFooter from "./SiteFooter";
 import IntroSplash from "./IntroSplash";
+import RentalBanner from "./RentalBanner";
 import { RankProvider, useRank } from "./RankProvider";
 import { PiProvider, usePiEnv } from "./PiProvider";
 import { PI_COPY } from "@/lib/piI18n";
@@ -33,6 +34,8 @@ import {
 import { CATS, t, tx } from "@/lib/i18n";
 import { BUDGETS, DATA_UPDATED, ROBOTS, UPCOMING, countByBudget, isUpcoming, pricePass, searchHaystack } from "@/lib/robots";
 import { PI_PRICE_INITIAL, fetchPiPrice, type PiPriceState } from "@/lib/piPrice";
+import { bumpOpen, emptyRental, loadRental, saveRental, toggleWish, wishTotal, type RentalState } from "@/lib/rentalMarket";
+import { rc } from "@/lib/rankI18n";
 import type { BudgetId } from "@/lib/robots";
 import { LOCALE_CODES, LOCALE_NAMES, LOCALES, isLocale, type CategoryId, type Locale } from "@/lib/types";
 
@@ -79,6 +82,7 @@ function AppShell() {
   const [upcomingOnly, setUpcomingOnly] = useState(false);
   const [favs, setFavs] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
+  const [rental, setRental] = useState<RentalState>(emptyRental);
   const [openId, setOpenId] = useState<string | null>(null);
   const [rankOpen, setRankOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
@@ -103,6 +107,7 @@ function AppShell() {
     }
     setFavs(readList(FAV_KEY));
     setCompare(readList(CMP_KEY).slice(0, CMP_PREMIUM_LIMIT));
+    setRental(loadRental());
     const storedView = sessionStorage.getItem(VIEW_KEY);
     if (
       storedView === "home" ||
@@ -239,13 +244,32 @@ function AppShell() {
     [cmpLimit, compare, copy.cmpAdded, copy.cmpLimit, copy.cmpRemoved, lang, premium, rank, showToast],
   );
 
-  /* 로봇 상세를 열면 경험치를 소소하게 적립한다(하루 상한까지). */
+  /* 로봇 상세를 열면 경험치를 소소하게 적립하고, 렌탈 인기순위의 열람 점수도 올린다. */
   const openRobot = useCallback(
     (id: string) => {
       setOpenId(id);
       rank.award();
+      setRental((prev) => {
+        const next = bumpOpen(prev, id);
+        saveRental(next);
+        return next;
+      });
     },
     [rank],
+  );
+
+  /* 빌려보고 싶어요 — 기기에 저장하고 바로 순위에 반영한다. */
+  const toggleWishFor = useCallback(
+    (id: string) => {
+      const market = rc(lang);
+      setRental((prev) => {
+        const next = toggleWish(prev, id);
+        saveRental(next);
+        showToast(next.wishes.includes(id) ? market.rmWished : market.rmWish);
+        return next;
+      });
+    },
+    [lang, showToast],
   );
 
   const filtered = useMemo(() => {
@@ -413,6 +437,20 @@ function AppShell() {
         ) : null}
 
         {view === "home" ? (
+          <RentalBanner
+            variant="home"
+            kicker={rc(lang).rmKicker}
+            soon={rc(lang).rmSoon}
+            title={rc(lang).rmTitle}
+            body={rc(lang).rmBody}
+            cta={rc(lang).rmCta}
+            totalLabel={rc(lang).rmTotal.replace("{n}", String(wishTotal(rental)))}
+            wishCount={wishTotal(rental)}
+            onOpen={() => setView("trend")}
+          />
+        ) : null}
+
+        {view === "home" ? (
           <section className="controls" aria-label={`${copy.budget} · ${copy.cat}`}>
             <div className="fblock">
               <div className="filterLabel">
@@ -529,9 +567,11 @@ function AppShell() {
                     piUsd={piPrice.usd}
                     fav={favs.includes(robot.id)}
                     inCompare={compare.includes(robot.id)}
+                    wished={rental.wishes.includes(robot.id)}
                     onOpen={openRobot}
                     onToggleFav={toggleFav}
                     onToggleCompare={toggleCompare}
+                    onToggleWish={toggleWishFor}
                   />
                 ))}
               </div>
@@ -570,12 +610,24 @@ function AppShell() {
               onOpen={openRobot}
               onToggleFav={toggleFav}
               onToggleCompare={toggleCompare}
+              wishes={rental.wishes}
+              onToggleWish={toggleWishFor}
             />
           ) : null}
 
           {view === "news" ? <NewsView lang={lang} /> : null}
 
-          {view === "trend" ? <TrendView lang={lang} piPrice={piPrice} /> : null}
+          {view === "trend" ? (
+            <TrendView
+              lang={lang}
+              piPrice={piPrice}
+              rental={rental}
+              favs={favs}
+              compare={compare}
+              onToggleWish={toggleWishFor}
+              onOpenRobot={openRobot}
+            />
+          ) : null}
 
           {view === "support" ? (
             <SupportView
@@ -631,9 +683,11 @@ function AppShell() {
           piPrice={piPrice}
           fav={favs.includes(openRobots.id)}
           inCompare={compare.includes(openRobots.id)}
+          wished={rental.wishes.includes(openRobots.id)}
           onClose={() => setOpenId(null)}
           onToggleFav={toggleFav}
           onToggleCompare={toggleCompare}
+          onToggleWish={toggleWishFor}
         />
       ) : null}
 
