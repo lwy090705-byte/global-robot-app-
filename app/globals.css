@@ -11660,3 +11660,35 @@ body:has(.bd3) .siteFooter {
 .bd3PalHint {
   word-break: keep-all;
 }
+
+/* 짧은 화면(예: 360×560)에서는 장비 카드를 더 납작하게 — 스크롤 부담 줄이기 */
+@media (max-height: 640px) and (max-width: 900px) {
+  .bd3PickRow.gearGrid {
+    gap: 5px;
+    max-height: 42vh;
+  }
+
+  .bd3PickRow.gearGrid .bd3Pick {
+    padding: 4px 3px 3px;
+    gap: 1px;
+  }
+
+  .bd3PickRow.gearGrid .bd3PickPic {
+    height: 34px;
+  }
+
+  .bd3PickRow.gearGrid .bd3Pick b {
+    font-size: 8px;
+    line-height: 1.1;
+  }
+
+  .bd3PickRow.gearGrid .bd3PickStat {
+    font-size: 7.5px;
+  }
+
+  .bd3PickRow.gearGrid .bd3PickOn,
+  .bd3PickRow.gearGrid .bd3PickLock {
+    font-size: 7.5px;
+    padding: 0 4px;
+  }
+}
