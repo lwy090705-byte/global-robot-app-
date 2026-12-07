@@ -7,12 +7,14 @@ import {
   DEFAULT_COLOR,
   DEFAULT_PARTS,
   MAX_ABILITIES,
+  PARTS,
   ROBOTS,
   SLOTS,
   SLOT_LABEL,
   abilityLabel,
   abilityOf,
   accentOf,
+  alphaOf,
   autoName,
   buildSpecs,
   buildStats,
@@ -20,6 +22,7 @@ import {
   colorLabel,
   colorOf,
   designCard,
+  designCode,
   designJson,
   designKey,
   loadDesigns,
@@ -30,6 +33,7 @@ import {
   partLabel,
   partOf,
   partsInSlot,
+  presetParts,
   randomName,
   robotLabel,
   robotOf,
@@ -43,6 +47,8 @@ import { t } from "@/lib/i18n";
 import { MAX_DESIGNS, RANKS, formatPoints } from "@/lib/rank";
 import { fill, rc } from "@/lib/rankI18n";
 import type { Locale } from "@/lib/types";
+import CompletionCard from "./CompletionCard";
+import RobotFigure from "./RobotFigure";
 import { useRank } from "./RankProvider";
 
 type Props = {
@@ -80,11 +86,6 @@ async function writeClipboard(text: string): Promise<boolean> {
 /** 등급 번호 → 그 등급이 열리는 포인트 (잠금 조건 표시용) */
 const NEED_POINTS: Record<number, number> = Object.fromEntries(RANKS.map((rank) => [rank.level, rank.need]));
 
-/** 컬러 라이팅 레이어 — 단색 rgba도 background-image로 쓸 수 있게 감싼다. */
-function tintLayer(tint: string): string {
-  return tint.includes("gradient") ? tint : `linear-gradient(${tint}, ${tint})`;
-}
-
 const STEPS = [
   { id: "bldx-robot", key: "bStepRobot" },
   { id: "bldx-parts", key: "bStepParts" },
@@ -113,6 +114,9 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
   const [ready, setReady] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [step, setStep] = useState(1);
+  const [flash, setFlash] = useState<{ slot: SlotId; tick: number }>({ slot: "head", tick: 0 });
+  const [card, setCard] = useState<{ design: Design; mode: "draft" | "saved" } | null>(null);
+  const [cardSaved, setCardSaved] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
   const stats = useMemo(() => buildStats(robot, parts, abilities), [robot, parts, abilities]);
@@ -154,12 +158,41 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /* 완성 카드가 열려 있는 동안 뒤 화면은 잠그고, ESC로 닫는다. */
+  useEffect(() => {
+    if (!card) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setCard(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [card]);
+
+  /* 부품 그림은 한 번 받아 두면 교체가 즉시 된다 — 첫 화면 뒤에 조용히 미리 받는다. */
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      PARTS.forEach((part) => {
+        const img = new Image();
+        img.src = alphaOf(part);
+      });
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const goStep = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY - 96;
     window.scrollTo({ top, behavior: "smooth" });
   };
+
+  /** 부위가 방금 교체됐다는 신호 — 키가 바뀌어 찰칵 애니메이션이 다시 돈다. */
+  const pulse = (slot: SlotId) => setFlash((prev) => ({ slot, tick: prev.tick + 1 }));
 
   const chooseRobot = (id: RobotId) => {
     const target = robotOf(id);
@@ -168,6 +201,9 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
       return;
     }
     setRobot(id);
+    setParts(presetParts(id, level));
+    pulse("body");
+    setCard(null);
   };
 
   const chooseColor = (id: string) => {
@@ -186,6 +222,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
       return;
     }
     setParts((prev) => ({ ...prev, [slot]: id }));
+    pulse(slot);
   };
 
   const toggleAbility = (id: string) => {
@@ -208,6 +245,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
   const reset = () => {
     setRobot("humanoid");
     setParts({ ...DEFAULT_PARTS });
+    setCard(null);
     setColor(DEFAULT_COLOR);
     setAbilities([]);
     setName("");
@@ -221,12 +259,13 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     saveDesigns(next);
   };
 
-  const save = () => {
+  /** 지금 화면의 조합을 그대로 저장한다. 저장본을 돌려주고, 한도에 걸리면 null. */
+  const persistDesign = (savedName: string): Design | null => {
     if (designs.length >= MAX_DESIGNS) {
       onToast(copy.bFull);
-      return;
+      return null;
     }
-    const trimmed = name.trim().slice(0, 28);
+    const trimmed = savedName.trim().slice(0, 28);
     const design: Design = {
       id: designKey(),
       name: trimmed || autoName(robot, level, lang),
@@ -237,26 +276,44 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
       abilities: [...abilities],
     };
     persist([design, ...designs]);
-    setName("");
     const earned = rank.award();
     onToast(earned > 0 ? `${copy.bSaved} · +${earned}P` : copy.bSaved);
+    return design;
   };
 
-  const assemble = () => {
-    setCompleted(true);
-    onToast(`${copy.bCompleteTitle} · ${displayName}`);
-    goStep("bldx-done");
+  const save = () => {
+    if (persistDesign(name)) setName("");
   };
 
-  const completeDesign = (): Design => ({
-    id: "draft",
+  /** 완성 카드용 초안 — 아직 저장하지 않은 지금 조합. */
+  const draftDesign = (): Design => ({
+    id: designCode(parts, colorOf(color).id, robot),
     name: displayName,
     created: new Date().toISOString(),
     robot,
     color: colorOf(color).id,
-    parts,
-    abilities,
+    parts: { ...parts },
+    abilities: [...abilities],
   });
+
+  /** '조립 완성!' — 완성 카드 모달을 띄운다. */
+  const assemble = () => {
+    setCompleted(true);
+    setCardSaved(false);
+    setCard({ design: draftDesign(), mode: "draft" });
+  };
+
+  const saveFromCard = () => {
+    const saved = persistDesign(name);
+    if (saved) {
+      setCardSaved(true);
+      setName("");
+    }
+  };
+
+  const closeCard = () => setCard(null);
+
+  const completeDesign = draftDesign;
 
   const copyJson = async () => {
     const target = designs[0] ?? completeDesign();
@@ -266,13 +323,12 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     onToast(ok ? copy.bCopied : copy.bCopyFail);
   };
 
-  const copyCard = async () => {
-    const target = designs[0] ?? completeDesign();
+  const copyDesignCard = async (design: Design) => {
     const ok = await writeClipboard(
       designCard(
-        target,
-        buildSpecs(target.robot, target.parts, target.abilities),
-        buildStats(target.robot, target.parts, target.abilities),
+        design,
+        buildSpecs(design.robot, design.parts, design.abilities),
+        buildStats(design.robot, design.parts, design.abilities),
         lang,
         level,
       ),
@@ -280,15 +336,28 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     onToast(ok ? copy.bCopied : copy.bCopyFail);
   };
 
-  const loadDesign = (design: Design) => {
+  const copyCard = () => copyDesignCard(designs[0] ?? completeDesign());
+
+  const applyDesign = (design: Design) => {
     setRobot(design.robot ?? "humanoid");
     setParts({ ...design.parts });
     setColor(design.color ?? DEFAULT_COLOR);
     setAbilities([...design.abilities]);
     setName(design.name);
     setCompleted(true);
+  };
+
+  const loadDesign = (design: Design) => {
+    applyDesign(design);
     onToast(copy.bLoad);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  /** 격납고 카드 — 조합을 스테이지에 다시 올리고, 그 조합의 완성 카드를 연다. */
+  const openSavedCard = (design: Design) => {
+    applyDesign(design);
+    setCardSaved(true);
+    setCard({ design, mode: "saved" });
   };
 
   const removeDesign = (id: string) => {
@@ -329,7 +398,13 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
       </div>
 
       {/* ── 격납고 스테이지 ── */}
-      <section id="bldx-robot" className={`bldxStage ${completed ? "done" : ""}`} ref={stageRef} aria-label={copy.bTitle}>
+      <section
+        id="bldx-robot"
+        className={`bldxStage ${completed ? "done" : ""}`}
+        data-base={robot}
+        ref={stageRef}
+        aria-label={copy.bTitle}
+      >
         <div className="bldxStageHead">
           <span className="bldxBay">
             <i aria-hidden="true" />
@@ -346,15 +421,19 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
           <div className="bldxArc" style={{ "--accent": accent } as CSSProperties} aria-hidden="true" />
           <div className="bldxFloor" style={{ "--accent": accent } as CSSProperties} aria-hidden="true" />
 
-          <div className="bldxHero" style={{ filter: suit.filter }}>
-            <div
-              className="bldxHeroImg"
-              style={{
-                backgroundImage: `${tintLayer(suit.tint)}, url(${baseRobot.img})`,
-                backgroundBlendMode: "color, normal",
-              }}
-              role="img"
-              aria-label={`${robotLabel(baseRobot, lang)} · ${colorLabel(suit, lang)}`}
+          <div
+            className="bldxHero"
+            role="img"
+            aria-label={`${robotLabel(baseRobot, lang)} · ${colorLabel(suit, lang)} · ${SLOTS.map((slot) =>
+              partLabel(partOf(slot, parts[slot]), lang),
+            ).join(" · ")}`}
+          >
+            <RobotFigure
+              parts={parts}
+              color={color}
+              robot={robot}
+              flashSlot={flash.slot}
+              flashTick={flash.tick}
             />
           </div>
 
@@ -680,13 +759,15 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               const itemStats = buildStats(design.robot, design.parts, design.abilities);
               return (
                 <li key={design.id}>
-                  <span
-                    className="bldxListPic"
-                    style={{
-                      backgroundImage: `url(${robotOf(design.robot).img})`,
-                    }}
-                    aria-hidden="true"
-                  />
+                  <span className="bldxListPic" aria-hidden="true">
+                    <RobotFigure
+                      variant="mini"
+                      parts={design.parts}
+                      color={design.color}
+                      robot={design.robot}
+                      showFrame={false}
+                    />
+                  </span>
                   <div className="bldxListBody">
                     <div className="bldxListTop">
                       <b>{design.name}</b>
@@ -699,6 +780,9 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                       <span>🧠 {itemStats.ai}</span>
                     </div>
                     <div className="bldxListBtns">
+                      <button type="button" className="card" onClick={() => openSavedCard(design)}>
+                        🪪 {copy.bCardOpen}
+                      </button>
                       <button type="button" onClick={() => loadDesign(design)}>
                         {copy.bLoad}
                       </button>
@@ -731,6 +815,22 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
           💾 {copy.bSaveShort}
         </button>
       </div>
+
+      {/* ── 완성 카드 모달 ── */}
+      {card ? (
+        <CompletionCard
+          design={card.design}
+          mode={card.mode}
+          name={name}
+          saved={cardSaved}
+          lang={lang}
+          copy={copy}
+          onName={setName}
+          onSave={saveFromCard}
+          onCopy={() => copyDesignCard(card.design)}
+          onClose={closeCard}
+        />
+      ) : null}
     </div>
   );
 }

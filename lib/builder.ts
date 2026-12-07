@@ -176,6 +176,32 @@ export function isPartOpen(part: Part, userLevel: number): boolean {
   return userLevel <= part.need;
 }
 
+/** 조립 스테이지용 투명 파츠 — public/builder/parts-alpha/*.webp (배경 제거본) */
+export function alphaOf(part: Part): string {
+  return part.img.replace("/builder/parts/", "/builder/parts-alpha/").replace(/\.png$/, ".webp");
+}
+
+/** 로봇 종류별 초기 프리셋 — 베이스를 고르면 그 컨셉의 파츠로 맞춰 준다. */
+const ROBOT_PARTS: Record<RobotId, Parts> = {
+  humanoid: { head: "visor", body: "slim", arm: "hand", leg: "biped", module: "core" },
+  home: { head: "screen", body: "round", arm: "hand", leg: "wheel", module: "sense" },
+  quadruped: { head: "scan", body: "round", arm: "tool", leg: "quad", module: "sense" },
+  industrial: { head: "cmd", body: "tank", arm: "lift", leg: "track", module: "shield" },
+  drone: { head: "scan", body: "reactor", arm: "beam", leg: "quad", module: "thruster" },
+  special: { head: "cmd", body: "reactor", arm: "beam", leg: "track", module: "shield" },
+};
+
+/** 등급 때문에 잠긴 파츠는 기본 파츠로 대신한 프리셋. */
+export function presetParts(robotId: string, userLevel: number): Parts {
+  const preset = ROBOT_PARTS[robotOf(robotId).id];
+  const out: Parts = { ...DEFAULT_PARTS };
+  for (const slot of SLOTS) {
+    const part = partOf(slot, preset[slot]);
+    out[slot] = isPartOpen(part, userLevel) ? part.id : DEFAULT_PARTS[slot];
+  }
+  return out;
+}
+
 export function partLabel(part: Part, lang: Locale): string {
   return rc(lang)[part.labelKey] ?? part.id;
 }
@@ -192,6 +218,8 @@ export type SuitColor = {
   tint: string;
   /** 아머 명암 · 발광을 살리는 CSS 필터 (hue-rotate · saturate · brightness · contrast) */
   filter: string;
+  /** 조립 파츠(PNG)용 필터 — 원본 렌더가 밝은 금속이라 사진용 filter보다 약하게 쓴다. */
+  rig: string;
 };
 
 export const COLORS: SuitColor[] = [
@@ -202,14 +230,16 @@ export const COLORS: SuitColor[] = [
     hex: "#eaf3ff",
     tint: "rgba(232, 244, 255, 0.16)",
     filter: "hue-rotate(0deg) saturate(1) brightness(1) contrast(1)",
+    rig: "saturate(1.04) brightness(1.02) contrast(1.03)",
   },
   {
     id: "iron",
     need: 6,
     labelKey: "bColIron",
     hex: "#d33a2c",
-    tint: "rgba(210, 56, 42, 0.64)",
+    tint: "rgba(212, 48, 36, 0.78)",
     filter: "sepia(0.28) hue-rotate(-12deg) saturate(1.35) brightness(1.03) contrast(1.06)",
+    rig: "saturate(1.3) brightness(1.16) contrast(1.06)",
   },
   {
     id: "blue",
@@ -218,6 +248,7 @@ export const COLORS: SuitColor[] = [
     hex: "#2f8dff",
     tint: "rgba(40, 130, 255, 0.6)",
     filter: "hue-rotate(6deg) saturate(1.2) brightness(1) contrast(1.04)",
+    rig: "saturate(1.22) brightness(1.08) contrast(1.05)",
   },
   {
     id: "mint",
@@ -226,6 +257,7 @@ export const COLORS: SuitColor[] = [
     hex: "#43e3b0",
     tint: "rgba(60, 230, 178, 0.55)",
     filter: "hue-rotate(48deg) saturate(1.1) brightness(1.02) contrast(1.02)",
+    rig: "saturate(1.18) brightness(1.1) contrast(1.03)",
   },
   {
     id: "titan",
@@ -234,6 +266,7 @@ export const COLORS: SuitColor[] = [
     hex: "#b6c8dd",
     tint: "rgba(178, 198, 222, 0.42)",
     filter: "hue-rotate(-10deg) saturate(0.55) brightness(0.98) contrast(1.08)",
+    rig: "saturate(0.78) brightness(1.06) contrast(1.05)",
   },
   {
     id: "gold",
@@ -242,6 +275,7 @@ export const COLORS: SuitColor[] = [
     hex: "#f7dba6",
     tint: "rgba(244, 206, 132, 0.66)",
     filter: "hue-rotate(22deg) saturate(1.15) brightness(1.04) contrast(1.04)",
+    rig: "saturate(1.15) brightness(1.14) contrast(1.03)",
   },
   {
     id: "crimson",
@@ -250,6 +284,7 @@ export const COLORS: SuitColor[] = [
     hex: "#a2102a",
     tint: "rgba(150, 14, 40, 0.74)",
     filter: "hue-rotate(-14deg) saturate(1.35) brightness(0.94) contrast(1.1)",
+    rig: "saturate(1.35) brightness(1.1) contrast(1.08)",
   },
   {
     id: "stealth",
@@ -258,6 +293,7 @@ export const COLORS: SuitColor[] = [
     hex: "#2a2f3a",
     tint: "rgba(18, 22, 30, 0.82)",
     filter: "hue-rotate(190deg) saturate(0.35) brightness(0.72) contrast(1.22)",
+    rig: "saturate(0.55) brightness(0.8) contrast(1.14)",
   },
 ];
 
@@ -657,4 +693,15 @@ export function designCard(design: Design, specs: Specs, stats: Stats, lang: Loc
 
 export function designKey(): string {
   return `gr-${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
+}
+
+/** 조합 고유 코드 — 같은 파츠·색이면 언제나 같은 코드가 나온다. 완성 카드에 찍는다. */
+export function designCode(parts: Parts, colorId: string, robotId: string): string {
+  const raw = `${robotId}|${SLOTS.map((slot) => parts[slot]).join(",")}|${colorId}`;
+  let h = 2166136261;
+  for (let i = 0; i < raw.length; i += 1) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `GR-${(h >>> 0).toString(16).toUpperCase().padStart(8, "0").slice(0, 6)}`;
 }
