@@ -1,26 +1,34 @@
 "use client";
 
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  SLOTS,
-  SLOT_LABEL,
   buildStats,
   canDoLine,
   colorLabel,
   colorOf,
   designCode,
-  partLabel,
-  partOf,
+  gearLabel,
+  gearOf,
   robotLabel,
   robotOf,
-  slotColor,
+  styleLabel,
+  styleOf,
   type Design,
 } from "@/lib/builder";
+import type { RobotId } from "@/lib/builder";
 import type { Locale } from "@/lib/types";
-import Robot3DViewer from "./Robot3DViewer";
+import RobotRender from "./RobotRender";
 
 /**
  * [나만의 커스텀 로봇 완성 카드] — '조립 완성!'을 누르면 화면 한가운데 뜨는 결과 카드.
- * 방금 조립한 파츠 조합을 그대로 크게 보여 주고, 이름 · 고유 코드 · 사양 · 저장/복사/닫기를 담는다.
+ *
+ * 카드가 열리면 로봇이 묵직하게 착지하며 네온 스파크가 터지고 홀로그램 스캔 라인이
+ * 한 번 훑는다. 평소에는 숨 쉬듯 떠 있고, 로봇을 터치하면 가동음과 함께 짧은
+ * 상태 대사가 뜬다(비용 0원 — Web Audio 로 그 자리에서 합성).
+ *
+ * 모달 폭은 vw/dvw 가 아니라 부모 기준 100% 로 잡는다. Pi 브라우저 iframe 처럼
+ * 뷰포트 단위가 실제 화면보다 크게 잡히는 환경에서도 오른쪽 X 버튼과 스탯 숫자가
+ * 잘리지 않게 하기 위함이다.
  */
 
 type Props = {
@@ -43,6 +51,60 @@ const STAT_COLORS: Array<[keyof ReturnType<typeof buildStats>, string]> = [
   ["ai", "#c79bff"],
 ];
 
+const BOOT_KEY: Record<RobotId, string> = {
+  humanoid: "bBootHumanoid",
+  home: "bBootHome",
+  quadruped: "bBootQuadruped",
+  industrial: "bBootIndustrial",
+  special: "bBootCombat",
+  drone: "bBootDrone",
+};
+
+/** 가동음 — 오실레이터 두 개로 짧은 상승음을 만든다. 사용자가 눌렀을 때만 울린다. */
+function playBootSound(): void {
+  try {
+    const Ctor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) return;
+    const ctx = new Ctor();
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(0.07, now + 0.04);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
+    master.connect(ctx.destination);
+
+    const body = ctx.createOscillator();
+    body.type = "triangle";
+    body.frequency.setValueAtTime(190, now);
+    body.frequency.exponentialRampToValueAtTime(780, now + 0.16);
+    body.frequency.exponentialRampToValueAtTime(560, now + 0.4);
+    body.connect(master);
+
+    const shine = ctx.createOscillator();
+    shine.type = "sine";
+    shine.frequency.setValueAtTime(940, now + 0.1);
+    shine.frequency.exponentialRampToValueAtTime(1560, now + 0.3);
+    const shineGain = ctx.createGain();
+    shineGain.gain.setValueAtTime(0.0001, now);
+    shineGain.gain.exponentialRampToValueAtTime(0.035, now + 0.16);
+    shineGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
+    shine.connect(shineGain);
+    shineGain.connect(ctx.destination);
+
+    body.start(now);
+    body.stop(now + 0.54);
+    shine.start(now + 0.1);
+    shine.stop(now + 0.46);
+    window.setTimeout(() => {
+      void ctx.close();
+    }, 900);
+  } catch {
+    /* 소리가 안 나도 카드는 그대로 동작한다 */
+  }
+}
+
 export default function CompletionCard({
   design,
   mode,
@@ -55,15 +117,69 @@ export default function CompletionCard({
   onCopy,
   onClose,
 }: Props) {
-  const stats = buildStats(design.robot, design.parts, design.abilities);
+  const stats = buildStats(design.robot, design.style, design.gear);
+  const code = designCode(design.robot, design.style, design.gear, design.color);
+  const canDo = canDoLine(design.robot, design.style, design.gear, lang);
+  const robotType = robotOf(design.robot);
+  const style = styleOf(design.style);
+  const gear = gearOf(design.gear);
   const suit = colorOf(design.color);
-  const code = designCode(design.parts, design.color, design.robot, design.partColors);
-  const canDo = canDoLine(design.robot, design.parts, design.abilities, lang);
+
+  const [bootLine, setBootLine] = useState<string | null>(null);
+  const [tapping, setTapping] = useState(false);
+  const [scanTick, setScanTick] = useState(1);
+  const tapTimer = useRef<number>(0);
+  const bootTimer = useRef<number>(0);
+
+  /* 카드가 열릴 때 한 번 스캔 */
+  useEffect(() => {
+    const timer = window.setTimeout(() => setScanTick((value) => value + 1), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(tapTimer.current);
+      window.clearTimeout(bootTimer.current);
+    },
+    [],
+  );
+
+  const sparks = useMemo(
+    () =>
+      Array.from({ length: 16 }, (_, index) => {
+        const angle = (index / 16) * Math.PI * 2 + Math.random() * 0.5;
+        const distance = 46 + Math.random() * 62;
+        return {
+          id: index,
+          dx: Math.round(Math.cos(angle) * distance),
+          dy: Math.round(Math.sin(angle) * distance * 0.62),
+          delay: Math.round(Math.random() * 180),
+          size: 4 + Math.random() * 5,
+        };
+      }),
+    [],
+  );
+
   const labels: Record<string, string> = {
     power: copy.bStatPowerOut,
     armor: copy.bStatArmor,
     mobility: copy.bStatMobility,
     ai: copy.bStatAI,
+  };
+
+  const wake = () => {
+    playBootSound();
+    setBootLine(copy[BOOT_KEY[robotType.id]] ?? copy.bCardTitle);
+    setScanTick((value) => value + 1);
+    window.clearTimeout(bootTimer.current);
+    bootTimer.current = window.setTimeout(() => setBootLine(null), 2800);
+    setTapping(false);
+    window.clearTimeout(tapTimer.current);
+    window.requestAnimationFrame(() => {
+      setTapping(true);
+      tapTimer.current = window.setTimeout(() => setTapping(false), 640);
+    });
   };
 
   return (
@@ -102,30 +218,68 @@ export default function CompletionCard({
         <div className="grCardStage">
           <span className="grCardGrid" aria-hidden="true" />
           <span className="grCardRing" aria-hidden="true" />
-          <Robot3DViewer
-            variant="card"
-            interactive={false}
-            parts={design.parts}
-            color={design.color}
-            partColors={design.partColors}
-            robot={design.robot}
-          />
+          <span key={`land-${scanTick}`} className="grCardShock" aria-hidden="true" />
+
+          <button
+            type="button"
+            className={`grCardRobot ${tapping ? "tap" : ""}`}
+            onClick={wake}
+            aria-label={copy.bTapRobot}
+          >
+            <span className={`grCardRobotFig ${tapping ? "tap" : ""}`}>
+              <RobotRender
+                variant="card"
+                robot={design.robot}
+                style={design.style}
+                gear={design.gear}
+                color={design.color}
+                scan={scanTick}
+              />
+            </span>
+            <span key={`scan-${scanTick}`} className="grCardScan" aria-hidden="true" />
+            <span className="grCardSparks" aria-hidden="true">
+              {sparks.map((spark) => (
+                <i
+                  key={spark.id}
+                  style={{
+                    width: spark.size,
+                    height: spark.size,
+                    animationDelay: `${spark.delay}ms`,
+                    ["--dx" as string]: `${spark.dx}px`,
+                    ["--dy" as string]: `${spark.dy}px`,
+                  }}
+                />
+              ))}
+            </span>
+          </button>
+
           <span className="grCardTag">
-            {robotLabel(robotOf(design.robot), lang)} · {colorLabel(suit, lang)}
+            {robotLabel(robotType, lang)} · {colorLabel(suit, lang)}
+          </span>
+          <span className="grCardTapHint">{copy.bTapRobot}</span>
+          <span className={`grCardBoot ${bootLine ? "on" : ""}`} role="status" aria-live="polite">
+            {bootLine ?? ""}
           </span>
         </div>
 
         <ul className="grCardParts">
-          {SLOTS.map((slot) => {
-            const own = slotColor(slot, design.color, design.partColors);
-            return (
-              <li key={slot} className={`s-${slot}`}>
-                <i>{copy[SLOT_LABEL[slot]]}</i>
-                <b>{partLabel(partOf(slot, design.parts[slot]), lang)}</b>
-                <em className="grCardDot" style={{ background: own.hex }} title={colorLabel(own, lang)} />
-              </li>
-            );
-          })}
+          <li>
+            <i>{copy.bStepRobot}</i>
+            <b>{robotLabel(robotType, lang)}</b>
+          </li>
+          <li>
+            <i>{copy.bStyleName}</i>
+            <b>{styleLabel(style, lang)}</b>
+          </li>
+          <li>
+            <i>{copy.bGearName}</i>
+            <b>{gearLabel(gear, lang)}</b>
+          </li>
+          <li>
+            <i>{copy.bSlotColor}</i>
+            <b>{colorLabel(suit, lang)}</b>
+            <em className="grCardDot" style={{ background: suit.hex }} />
+          </li>
         </ul>
 
         <ul className="grCardStats">
