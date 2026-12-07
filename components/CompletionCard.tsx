@@ -12,6 +12,7 @@ import {
   partOf,
   robotLabel,
   robotOf,
+  slotColor,
   type Design,
 } from "@/lib/builder";
 import type { Locale } from "@/lib/types";
@@ -56,7 +57,7 @@ export default function CompletionCard({
 }: Props) {
   const stats = buildStats(design.robot, design.parts, design.abilities);
   const suit = colorOf(design.color);
-  const code = designCode(design.parts, design.color, design.robot);
+  const code = designCode(design.parts, design.color, design.robot, design.partColors);
   const canDo = canDoLine(design.robot, design.parts, design.abilities, lang);
   const labels: Record<string, string> = {
     power: copy.bStatPowerOut,
@@ -105,6 +106,7 @@ export default function CompletionCard({
             variant="card"
             parts={design.parts}
             color={design.color}
+            partColors={design.partColors}
             robot={design.robot}
             showFrame={false}
           />
@@ -114,12 +116,16 @@ export default function CompletionCard({
         </div>
 
         <ul className="grCardParts">
-          {SLOTS.map((slot) => (
-            <li key={slot} className={`s-${slot}`}>
-              <i>{copy[SLOT_LABEL[slot]]}</i>
-              <b>{partLabel(partOf(slot, design.parts[slot]), lang)}</b>
-            </li>
-          ))}
+          {SLOTS.map((slot) => {
+            const own = slotColor(slot, design.color, design.partColors);
+            return (
+              <li key={slot} className={`s-${slot}`}>
+                <i>{copy[SLOT_LABEL[slot]]}</i>
+                <b>{partLabel(partOf(slot, design.parts[slot]), lang)}</b>
+                <em className="grCardDot" style={{ background: own.hex }} title={colorLabel(own, lang)} />
+              </li>
+            );
+          })}
         </ul>
 
         <ul className="grCardStats">

@@ -471,6 +471,28 @@ const ROWS: Record<string, Row12> = {
   bPresetPet: ["반려 펫형", "Companion pet", "ペット型", "宠物陪伴型", "Mascota", "Animal de compagnie", "Haustier", "Pet", "पालतू", "Thú cưng", "สัตว์เลี้ยง", "Hewan peliharaan"],
   bPresetGuardian: ["미래형 AI 가디언", "Future AI guardian", "未来AIガーディアン", "未来AI守护者", "Guardián IA", "Gardien IA", "KI-Wächter", "Guardião IA", "AI रक्षक", "Vệ binh AI", "ผู้พิทักษ์ AI", "Penjaga AI"],
 
+  /* ── 설계실: 확장 파츠 이름 (bColorTargetAll · 부위별 컬러 포함) ── */
+  bColorTargetAll: ["전체", "All", "全体", "全部", "Todo", "Tout", "Alle", "Tudo", "सभी", "Tất cả", "ทั้งหมด", "Semua"],
+  bColorSlotHint: ["부위를 골라 색을 바꿔 보세요", "Pick a part to recolor", "部位を選んで色を変える", "选择部位换色", "Elige una parte y cambia el color", "Choisissez une partie à recolorer", "Teil wählen und einfärben", "Escolha uma parte e mude a cor", "हिस्सा चुनकर रंग बदलें", "Chọn bộ phận để đổi màu", "เลือกชิ้นส่วนเพื่อเปลี่ยนสี", "Pilih bagian untuk ganti warna"],
+  bHeadCyclops: ["사이클롭스 아이", "Cyclops eye head", "サイクロプスアイ", "独眼传感器头", "Cabeza ojo cíclope", "Tête cyclope", "Zyklopenauge-Kopf", "Cabeça olho ciclope", "साइक्लोप्स आँख", "Đầu mắt một mắt", "หัวตาไซคลอปส์", "Kepala mata siklop"],
+  bHeadKnight: ["사이버 나이트 헬름", "Cyber knight helm", "サイバーナイトヘルム", "赛博骑士头盔", "Yelmo caballero cyber", "Heaume chevalier cyber", "Cyber-Ritterhelm", "Elmo cavaleiro cyber", "साइबर नाइट हेल्म", "Mũ hiệp sĩ cyber", "หมวกอัศวินไซเบอร์", "Helm ksatria cyber"],
+  bHeadStealth: ["스텔스 바이저", "Stealth visor", "ステルスバイザー", "隐形面罩头", "Visor sigiloso", "Visière furtive", "Tarnvisier", "Visor furtivo", "स्टेल्थ वाइज़र", "Mặt nạ tàng hình", "ไวเซอร์พราง", "Visor siluman"],
+  bHeadTitan: ["타이탄 헤드", "Titan head", "タイタンヘッド", "泰坦重装头", "Cabeza titán", "Tête titan", "Titanenkopf", "Cabeça titã", "टाइटन हेड", "Đầu titan", "หัวไททัน", "Kepala titan"],
+  bBodyAero: ["슬림 에어로 바디", "Slim aero body", "スリムエアロボディ", "纤巧航空身体", "Cuerpo aero esbelto", "Corps aéro fin", "Schlanker Aero-Körper", "Corpo aero esguio", "स्लिम एयरो बॉडी", "Thân khí động mảnh", "ตัวแอโรเพรียว", "Tubuh aero ramping"],
+  bBodyHex: ["헥사 플레이트 바디", "Hex plate body", "ヘックスプレートボディ", "六边形装甲身体", "Cuerpo placas hex", "Corps plaques hex", "Hex-Platten-Körper", "Corpo placas hex", "हेक्स प्लेट बॉडी", "Thân tấm lục giác", "ตัวแผ่นหกเหลี่ยม", "Tubuh pelat heksa"],
+  bBodyOrb: ["오브 드론 바디", "Orb drone body", "オーブドローンボディ", "球形无人机身体", "Cuerpo orbe dron", "Corps orbe drone", "Kugel-Drohnen-Körper", "Corpo orbe drone", "ऑर्ब ड्रोन बॉडी", "Thân cầu drone", "ตัวออร์บโดรน", "Tubuh orb drone"],
+  bBodyTitan: ["중장갑 타이탄 코어", "Heavy titan core", "重装タイタンコア", "重装泰坦核心", "Núcleo titán pesado", "Cœur titan lourd", "Schwerer Titanenkern", "Núcleo titã pesado", "हेवी टाइटन कोर", "Lõi titan hạng nặng", "แกนไททันหนัก", "Inti titan berat"],
+  bArmGrapple: ["그래플 훅 암", "Grapple hook arm", "グラップルフックアーム", "抓钩手臂", "Brazo garfio", "Bras grappin", "Greifhakenarm", "Braço gancho", "ग्रैपल हुक आर्म", "Tay móc kéo", "แขนตะขอเกี่ยว", "Lengan kait"],
+  bArmBlade: ["에너지 블레이드 암", "Energy blade arm", "エナジーブレードアーム", "能量刀刃手臂", "Brazo hoja de energía", "Bras lame d'énergie", "Energieklingenarm", "Braço lâmina de energia", "एनर्जी ब्लेड आर्म", "Tay lưỡi năng lượng", "แขนใบมีดพลังงาน", "Lengan bilah energi"],
+  bLegSpider: ["멀티레그 스파이더", "Multi-leg spider", "マルチレッグスパイダー", "多足蜘蛛腿", "Araña multípeda", "Araignée multipatte", "Multibein-Spinne", "Aranha multípede", "मल्टी-लेग स्पाइडर", "Chân nhện nhiều chân", "ขาแมงมุมหลายขา", "Kaki laba-laba multi"],
+  bLegMecha: ["중장갑 메카 2족", "Heavy mecha biped", "重装メカ二足", "重装机甲双足", "Bípedo mecha pesado", "Bipède méca lourd", "Schwerer Mecha-Zweibeiner", "Bípede mecha pesado", "हेवी मेका द्विपाद", "Chân mecha hạng nặng", "ขาเมกะสองขา", "Biped mecha berat"],
+  bModRadar: ["레이더 돔", "Radar dome", "レーダードーム", "雷达穹顶", "Cúpula radar", "Dôme radar", "Radarkuppel", "Domo radar", "रडार डोम", "Vòm radar", "โดมเรดาร์", "Kubah radar"],
+  bModJammer: ["전자전 재머", "Jammer module", "電子戦ジャマー", "电子干扰模块", "Módulo inhibidor", "Module brouilleur", "Störmodul", "Módulo bloqueador", "जैमर मॉड्यूल", "Mô-đun gây nhiễu", "โมดูลรบกวน", "Modul jammer"],
+  bModDrone: ["보조 드론", "Companion drone", "随伴ドローン", "辅助无人机", "Dron acompañante", "Drone compagnon", "Begleitdrohne", "Drone companheiro", "साथी ड्रोन", "Drone đồng hành", "โดรนคู่หู", "Drone pendamping"],
+  bModWing: ["에너지 윙", "Energy wing", "エナジーウィング", "能量之翼", "Ala de energía", "Aile d'énergie", "Energieschwinge", "Asa de energia", "एनर्जी विंग", "Cánh năng lượng", "ปีกพลังงาน", "Sayap energi"],
+  deckBuildRobot: ["내 로봇 만들기", "Build my robot", "自分のロボットを作る", "制作我的机器人", "Crear mi robot", "Créer mon robot", "Eigenen Roboter bauen", "Criar meu robô", "मेरा रोबोट बनाएँ", "Tạo robot của tôi", "สร้างหุ่นยนต์ของฉัน", "Buat robot saya"],
+  deckBuildLead: ["포인트 모아 나만의 3D 로봇을 직접 조립해 보세요!", "Collect points and assemble your own 3D robot!", "ポイントを貯めて自分だけの3Dロボットを組み立てよう！", "攒积分，亲手组装属于你的3D机器人！", "¡Junta puntos y monta tu propio robot 3D!", "Cumulez des points et assemblez votre robot 3D !", "Sammle Punkte und baue deinen eigenen 3D-Roboter!", "Junte pontos e monte seu próprio robô 3D!", "पॉइंट जोड़कर अपना 3D रोबोट बनाएँ!", "Tích điểm và tự lắp robot 3D của bạn!", "สะสมคะแนนแล้วประกอบหุ่นยนต์ 3D ของคุณเอง!", "Kumpulkan poin dan rakit robot 3D Anda sendiri!"],
+
   /* ── 설계실 3D 격납고 ── */
   bStepRobot: ["로봇 종류", "Robot type", "機体タイプ", "机型", "Tipo de robot", "Type de robot", "Robotertyp", "Tipo de robô", "रोबोट प्रकार", "Loại robot", "ประเภทหุ่น", "Jenis robot"],
   bStepParts: ["부품 선택", "Pick parts", "パーツ選択", "选择部件", "Elegir piezas", "Choisir les pièces", "Teile wählen", "Escolher peças", "पार्ट चुनें", "Chọn linh kiện", "เลือกชิ้นส่วน", "Pilih komponen"],

@@ -63,6 +63,11 @@ export default function RankStrip({ lang, onOpen, onDesign, onToast }: Props) {
         </div>
       </div>
 
+      <p className="mrkCta">
+        <span aria-hidden="true">🔧</span>
+        {copy.deckBuildLead}
+      </p>
+
       <div className="mrkActs">
         <button
           type="button"
@@ -81,9 +86,9 @@ export default function RankStrip({ lang, onOpen, onDesign, onToast }: Props) {
           <span aria-hidden="true">≡</span>
           {copy.deckRanks}
         </button>
-        <button type="button" className="mrkAct" onClick={onDesign}>
-          <span aria-hidden="true">⌂</span>
-          {copy.deckDesign}
+        <button type="button" className="mrkAct build" onClick={onDesign}>
+          <span aria-hidden="true">🔧</span>
+          {copy.deckBuildRobot}
         </button>
       </div>
     </section>

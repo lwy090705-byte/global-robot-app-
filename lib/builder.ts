@@ -107,31 +107,51 @@ export const PARTS: Part[] = [
   P("visor", "head", 6, "bHeadVisor", IMG("head_visor"), { ai: 10, armor: 4 }, 400),
   P("scan", "head", 6, "bHeadScan", IMG("head_scan"), { ai: 8, mobility: 4 }, 600),
   P("screen", "head", 6, "bHeadScreen", IMG("head_screen"), { ai: 6, armor: 8 }, 500),
+  P("cyclops", "head", 5, "bHeadCyclops", IMG("head_cyclops"), { ai: 14, armor: 2 }, 1500),
+  P("knight", "head", 4, "bHeadKnight", IMG("head_knight"), { armor: 10, ai: 4 }, 2000),
   P("cmd", "head", 3, "bHeadCommander", IMG("head_cmd"), { ai: 12, armor: 6 }, 3800),
+  P("stealth", "head", 2, "bHeadStealth", IMG("head_stealth"), { ai: 16, mobility: 6 }, 5200),
+  P("titanh", "head", 1, "bHeadTitan", IMG("head_titan"), { armor: 18, ai: 6 }, 7000),
 
   /* ── 몸통 ── */
   P("slim", "body", 6, "bBodySlim", IMG("body_slim"), { mobility: 8, ai: 4 }, 600),
-  P("tank", "body", 6, "bBodyTank", IMG("body_tank"), { armor: 16, power: 6 }, 900),
   P("round", "body", 6, "bBodyRound", IMG("body_round"), { ai: 6, armor: 6 }, 500),
+  P("tank", "body", 6, "bBodyTank", IMG("body_tank"), { armor: 16, power: 6 }, 900),
+  P("aero", "body", 5, "bBodyAero", IMG("body_aero"), { mobility: 12, power: 2 }, 1200),
   P("reactor", "body", 4, "bBodyReactor", IMG("body_reactor"), { power: 14, ai: 6 }, 2400),
+  P("hex", "body", 3, "bBodyHex", IMG("body_hex"), { armor: 12, ai: 8 }, 2600),
+  P("orb", "body", 2, "bBodyOrb", IMG("body_orb"), { ai: 10, mobility: 6 }, 3600),
+  P("titanb", "body", 1, "bBodyTitan", IMG("body_titan"), { armor: 22, power: 10 }, 6800),
 
   /* ── 팔 ── */
   P("hand", "arm", 6, "bArmHand", IMG("arm_hand"), { ai: 6, armor: 2 }, 400),
   P("tool", "arm", 6, "bArmTool", IMG("arm_tool"), { power: 8, ai: 4 }, 600),
   P("lift", "arm", 6, "bArmLift", IMG("arm_lift"), { power: 16 }, 800),
+  P("grapple", "arm", 5, "bArmGrapple", IMG("arm_grapple"), { power: 6, mobility: 4 }, 1100),
+  P("dual", "arm", 4, "bArmDual", IMG("arm_dual"), { power: 14, armor: 4 }, 1900),
   P("beam", "arm", 3, "bArmBeam", IMG("arm_beam"), { power: 12, mobility: 4 }, 2600),
+  P("claw", "arm", 2, "bArmClaw", IMG("arm_claw"), { power: 18, mobility: 2 }, 3400),
+  P("blade", "arm", 1, "bArmBlade", IMG("arm_blade"), { power: 20, mobility: 6 }, 5600),
 
   /* ── 다리 · 이동 ── */
   P("biped", "leg", 6, "bLegBiped", IMG("leg_biped"), { mobility: 10, armor: 2 }, 600),
   P("wheel", "leg", 6, "bLegWheel", IMG("leg_wheel"), { mobility: 14 }, 500),
   P("quad", "leg", 6, "bLegQuad", IMG("leg_quad"), { mobility: 12, power: 4 }, 900),
+  P("spider", "leg", 5, "bLegSpider", IMG("leg_spider"), { mobility: 16, armor: 2 }, 1400),
   P("track", "leg", 4, "bLegTrack", IMG("leg_track"), { armor: 10, mobility: 4 }, 1800),
+  P("mecha", "leg", 3, "bLegMecha", IMG("leg_mecha"), { armor: 16, power: 6 }, 3000),
+  P("hover", "leg", 2, "bLegHover", IMG("leg_hover"), { mobility: 18, ai: 4 }, 4200),
+  P("spring", "leg", 1, "bLegSpring", IMG("leg_spring"), { mobility: 12, power: 6 }, 5200),
 
   /* ── 특수기능 모듈 ── */
   P("core", "module", 6, "bModCore", IMG("mod_core"), { ai: 16 }, 1600),
   P("sense", "module", 6, "bModScan", IMG("mod_scan"), { ai: 8, mobility: 6 }, 1200),
-  P("shield", "module", 4, "bModShield", IMG("mod_shield"), { armor: 14 }, 2600),
+  P("shield", "module", 5, "bModShield", IMG("mod_shield"), { armor: 14 }, 2600),
+  P("radar", "module", 4, "bModRadar", IMG("mod_radar"), { ai: 10, mobility: 4 }, 1700),
+  P("jammer", "module", 3, "bModJammer", IMG("mod_jammer"), { ai: 12, armor: 4 }, 2400),
+  P("drone", "module", 3, "bModDrone", IMG("mod_drone"), { mobility: 8, ai: 8 }, 2200),
   P("thruster", "module", 2, "bModThruster", IMG("mod_thruster"), { mobility: 16 }, 2800),
+  P("wing", "module", 1, "bModWing", IMG("mod_wing"), { mobility: 20, ai: 4 }, 4800),
 ];
 
 export const SLOTS: SlotId[] = ["head", "body", "arm", "leg", "module"];
@@ -311,6 +331,42 @@ export function colorLabel(color: SuitColor, lang: Locale): string {
   return rc(lang)[color.labelKey] ?? color.id;
 }
 
+/* ── 부위별 컬러 ────────────────────────────────────────────── */
+
+/** 부위마다 따로 고른 색. 비어 있으면 전체 색(color)을 따른다. */
+export type PartColors = Partial<Record<SlotId, ColorId>>;
+
+/** 부위별 컬러를 고를 수 있는 자리 — 머리 · 몸통 · 팔 · 다리 · 모듈 */
+export const COLOR_SLOTS: SlotId[] = ["head", "body", "arm", "leg", "module"];
+
+/** 이 부위에 실제로 칠할 색 */
+export function slotColor(slot: SlotId, base: ColorId, partColors?: PartColors): SuitColor {
+  return colorOf(partColors?.[slot] ?? base);
+}
+
+/** 부위별 색을 하나도 고르지 않았는지(전체 통일 상태) */
+export function isUnifiedColor(partColors?: PartColors): boolean {
+  return !partColors || COLOR_SLOTS.every((slot) => !partColors[slot]);
+}
+
+/** 전체 색을 바꾸면 부위별 지정을 모두 지워 다시 한 색으로 통일한다. */
+export function withUnifiedColor(partColors: PartColors | undefined, color: ColorId): PartColors {
+  const next: PartColors = { ...(partColors ?? {}) };
+  for (const slot of COLOR_SLOTS) delete next[slot];
+  void color;
+  return next;
+}
+
+/** 저장본 · 초안에 담을 부위별 색 — 실제로 지정된 부위만 남긴다. */
+export function cleanPartColors(partColors?: PartColors): PartColors {
+  const out: PartColors = {};
+  for (const slot of COLOR_SLOTS) {
+    const id = partColors?.[slot];
+    if (id) out[slot] = id;
+  }
+  return out;
+}
+
 /* ── 특별 능력 ─────────────────────────────────────────────── */
 
 export type Ability = {
@@ -477,6 +533,8 @@ export type Design = {
   created: string;
   robot: RobotId;
   color: ColorId;
+  /** 부위별로 고른 색 — 없으면 color 하나로 통일. */
+  partColors?: PartColors;
   parts: Parts;
   abilities: string[];
 };
@@ -636,6 +694,12 @@ export function designJson(design: Design, specs: Specs, stats: Stats, lang: Loc
         [copy.bSlotModule]: part("module"),
         [copy.bSlotColor]: colorLabel(colorOf(design.color), lang),
       },
+      colors: {
+        [copy.bColorTargetAll]: colorLabel(colorOf(design.color), lang),
+        ...Object.fromEntries(
+          COLOR_SLOTS.map((slot) => [copy[SLOT_LABEL[slot]], colorLabel(slotColor(slot, design.color, design.partColors), lang)]),
+        ),
+      },
       abilities: design.abilities.map((id) => {
         const ability = abilityOf(id);
         return ability ? abilityLabel(ability, lang) : id;
@@ -675,6 +739,9 @@ export function designCard(design: Design, specs: Specs, stats: Stats, lang: Loc
     `${copy.bSlotLeg}  ${part("leg")}`,
     `${copy.bSlotModule}  ${part("module")}`,
     `${copy.bSlotColor}  ${colorLabel(colorOf(design.color), lang)}`,
+    ...COLOR_SLOTS.filter((slot) => design.partColors?.[slot]).map(
+      (slot) => `${copy[SLOT_LABEL[slot]]} ${copy.bSlotColor}  ${colorLabel(slotColor(slot, design.color, design.partColors), lang)}`,
+    ),
     `${copy.bAbilityTitle}  ${abilities || "-"}`,
     "",
     `${copy.bStatPowerOut}  ${stats.power}`,
@@ -696,8 +763,9 @@ export function designKey(): string {
 }
 
 /** 조합 고유 코드 — 같은 파츠·색이면 언제나 같은 코드가 나온다. 완성 카드에 찍는다. */
-export function designCode(parts: Parts, colorId: string, robotId: string): string {
-  const raw = `${robotId}|${SLOTS.map((slot) => parts[slot]).join(",")}|${colorId}`;
+export function designCode(parts: Parts, colorId: string, robotId: string, partColors?: PartColors): string {
+  const perSlot = COLOR_SLOTS.map((slot) => partColors?.[slot] ?? "-").join(",");
+  const raw = `${robotId}|${SLOTS.map((slot) => parts[slot]).join(",")}|${colorId}|${perSlot}`;
   let h = 2166136261;
   for (let i = 0; i < raw.length; i += 1) {
     h ^= raw.charCodeAt(i);
