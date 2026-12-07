@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   ABILITIES,
+  COLORS,
+  DEFAULT_COLOR,
   DEFAULT_PARTS,
   MAX_ABILITIES,
-  PRESETS,
+  ROBOTS,
   SLOTS,
   SLOT_LABEL,
-  SLOT_STEP,
   abilityLabel,
   abilityOf,
   accentOf,
@@ -16,31 +17,32 @@ import {
   buildSpecs,
   buildStats,
   canDoLine,
+  colorLabel,
+  colorOf,
   designCard,
   designJson,
   designKey,
-  designSummary,
-  isAbilityOpen,
-  isPartOpen,
   loadDesigns,
+  isAbilityOpen,
+  isColorOpen,
+  isPartOpen,
+  isRobotOpen,
   partLabel,
   partOf,
   partsInSlot,
-  presetLabel,
   randomName,
-  robotRole,
-  roleLabel,
+  robotLabel,
+  robotOf,
   saveDesigns,
   type Design,
   type Parts,
+  type RobotId,
   type SlotId,
-  type Stats,
 } from "@/lib/builder";
 import { t } from "@/lib/i18n";
 import { MAX_DESIGNS, RANKS, formatPoints } from "@/lib/rank";
 import { fill, rc } from "@/lib/rankI18n";
 import type { Locale } from "@/lib/types";
-import RobotBlueprint from "./RobotBlueprint";
 import { useRank } from "./RankProvider";
 
 type Props = {
@@ -78,32 +80,96 @@ async function writeClipboard(text: string): Promise<boolean> {
 /** 등급 번호 → 그 등급이 열리는 포인트 (잠금 조건 표시용) */
 const NEED_POINTS: Record<number, number> = Object.fromEntries(RANKS.map((rank) => [rank.level, rank.need]));
 
+/** 컬러 라이팅 레이어 — 단색 rgba도 background-image로 쓸 수 있게 감싼다. */
+function tintLayer(tint: string): string {
+  return tint.includes("gradient") ? tint : `linear-gradient(${tint}, ${tint})`;
+}
+
+const STEPS = [
+  { id: "bldx-robot", key: "bStepRobot" },
+  { id: "bldx-parts", key: "bStepParts" },
+  { id: "bldx-func", key: "bStepFuncColor" },
+  { id: "bldx-done", key: "bStepDone" },
+] as const;
+
 /**
- * 커스텀 로봇 설계실 — 부위별 파츠를 고르면 미리보기가 바로 조립된다.
- * 머리 · 몸통 · 팔 · 다리 · 컬러 · 특별 능력 · 이름 순서로 누구나 쉽게 만든다.
+ * 커스텀 로봇 설계실 — 3D 아이언맨 격납고.
+ * 로봇 종류를 고르고 부위별 3D 부품을 붙이면, 스테이지의 3D 로봇과 네 스탯,
+ * 스펙이 그 자리에서 다시 계산된다. 컬러를 누르면 CSS 필터와 컬러 라이팅으로
+ * 아머 색이 즉시 바뀐다.
  */
 export default function BuilderView({ lang, onBack, onToast }: Props) {
   const copy = rc(lang);
   const rank = useRank();
   const level = rank.level;
 
+  const [robot, setRobot] = useState<RobotId>("humanoid");
   const [parts, setParts] = useState<Parts>(DEFAULT_PARTS);
+  const [color, setColor] = useState<string>(DEFAULT_COLOR);
   const [abilities, setAbilities] = useState<string[]>([]);
   const [name, setName] = useState("");
+  const [tab, setTab] = useState<SlotId>("head");
   const [designs, setDesigns] = useState<Design[]>([]);
   const [ready, setReady] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [step, setStep] = useState(1);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
-  const stats = useMemo(() => buildStats(parts, abilities), [parts, abilities]);
-  const specs = useMemo(() => buildSpecs(parts, abilities), [parts, abilities]);
-  const accent = useMemo(() => accentOf(parts), [parts]);
-  const summary = useMemo(() => designSummary(parts, stats, lang), [parts, stats, lang]);
-  const canDo = useMemo(() => canDoLine(parts, abilities, lang), [parts, abilities, lang]);
-  const displayName = name.trim() || autoName(parts, level, lang);
+  const stats = useMemo(() => buildStats(robot, parts, abilities), [robot, parts, abilities]);
+  const specs = useMemo(() => buildSpecs(robot, parts, abilities), [robot, parts, abilities]);
+  const accent = useMemo(() => accentOf(color), [color]);
+  const suit = useMemo(() => colorOf(color), [color]);
+  const canDo = useMemo(() => canDoLine(robot, parts, abilities, lang), [robot, parts, abilities, lang]);
+  const displayName = name.trim() || autoName(robot, level, lang);
+  const baseRobot = robotOf(robot);
+  const moduleLabel = partLabel(partOf("module", parts.module), lang);
+  const firstAbility = abilities.length > 0 ? abilityLabel(abilityOf(abilities[0])!, lang) : "";
 
   useEffect(() => {
     setDesigns(loadDesigns());
     setReady(true);
   }, []);
+
+  /* 스크롤에 따라 상단 단계 바를 갱신한다. */
+  useEffect(() => {
+    const onScroll = () => {
+      let current = 1;
+      STEPS.forEach((item, index) => {
+        const el = document.getElementById(item.id);
+        if (!el) return;
+        if (el.getBoundingClientRect().top <= 150) current = index + 1;
+      });
+      setStep(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const goStep = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 96;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+
+  const chooseRobot = (id: RobotId) => {
+    const target = robotOf(id);
+    if (!isRobotOpen(target, level)) {
+      onToast(fill(copy.bLockedWhy, { n: target.need }));
+      return;
+    }
+    setRobot(id);
+  };
+
+  const chooseColor = (id: string) => {
+    const target = colorOf(id);
+    if (!isColorOpen(target, level)) {
+      onToast(fill(copy.bLockedWhy, { n: target.need }));
+      return;
+    }
+    setColor(id);
+  };
 
   const choose = (slot: SlotId, id: string) => {
     const part = partOf(slot, id);
@@ -131,19 +197,16 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     });
   };
 
-  const applyPreset = (presetId: string) => {
-    const preset = PRESETS.find((item) => item.id === presetId);
-    if (!preset) return;
-    setParts({ ...preset.parts });
-    setAbilities(preset.abilities.filter((id) => isPartOpenColorSafe(id, level)));
-    onToast(presetLabel(preset, lang));
+  const reset = () => {
+    setRobot("humanoid");
+    setParts({ ...DEFAULT_PARTS });
+    setColor(DEFAULT_COLOR);
+    setAbilities([]);
+    setName("");
+    setCompleted(false);
+    onToast(copy.bReset);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  /** 프리셋 능력 중 잠긴 것은 빼고 넣는다. */
-  function isPartOpenColorSafe(id: string, userLevel: number): boolean {
-    const ability = abilityOf(id);
-    return ability ? isAbilityOpen(ability, userLevel) : false;
-  }
 
   const persist = (next: Design[]) => {
     setDesigns(next);
@@ -158,8 +221,10 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     const trimmed = name.trim().slice(0, 28);
     const design: Design = {
       id: designKey(),
-      name: trimmed || autoName(parts, level, lang),
+      name: trimmed || autoName(robot, level, lang),
       created: new Date().toISOString(),
+      robot,
+      color: colorOf(color).id,
       parts: { ...parts },
       abilities: [...abilities],
     };
@@ -169,33 +234,37 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     onToast(earned > 0 ? `${copy.bSaved} · +${earned}P` : copy.bSaved);
   };
 
+  const assemble = () => {
+    setCompleted(true);
+    onToast(`${copy.bCompleteTitle} · ${displayName}`);
+    goStep("bldx-done");
+  };
+
+  const completeDesign = (): Design => ({
+    id: "draft",
+    name: displayName,
+    created: new Date().toISOString(),
+    robot,
+    color: colorOf(color).id,
+    parts,
+    abilities,
+  });
+
   const copyJson = async () => {
-    const target: Design = designs[0] ?? {
-      id: "draft",
-      name: displayName,
-      created: new Date().toISOString(),
-      parts,
-      abilities,
-    };
+    const target = designs[0] ?? completeDesign();
     const ok = await writeClipboard(
-      designJson(target, buildSpecs(target.parts, target.abilities), buildStats(target.parts, target.abilities), lang),
+      designJson(target, buildSpecs(target.robot, target.parts, target.abilities), buildStats(target.robot, target.parts, target.abilities), lang),
     );
     onToast(ok ? copy.bCopied : copy.bCopyFail);
   };
 
   const copyCard = async () => {
-    const target: Design = designs[0] ?? {
-      id: "draft",
-      name: displayName,
-      created: new Date().toISOString(),
-      parts,
-      abilities,
-    };
+    const target = designs[0] ?? completeDesign();
     const ok = await writeClipboard(
       designCard(
         target,
-        buildSpecs(target.parts, target.abilities),
-        buildStats(target.parts, target.abilities),
+        buildSpecs(target.robot, target.parts, target.abilities),
+        buildStats(target.robot, target.parts, target.abilities),
         lang,
         level,
       ),
@@ -204,10 +273,14 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
   };
 
   const loadDesign = (design: Design) => {
+    setRobot(design.robot ?? "humanoid");
     setParts({ ...design.parts });
+    setColor(design.color ?? DEFAULT_COLOR);
     setAbilities([...design.abilities]);
     setName(design.name);
+    setCompleted(true);
     onToast(copy.bLoad);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const removeDesign = (id: string) => {
@@ -220,329 +293,411 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
   };
 
+  const tabParts = partsInSlot(tab);
+
   return (
-    <div className="bldWrap">
-      <div className="bldTop">
-        <button type="button" className="bldBack" onClick={onBack}>
-          ← {t(lang).home}
-        </button>
-        <span className="bldLv">LV.{level}</span>
+    <div className="bldx">
+      <div className="bldxHead">
+        <div className="bldxTop">
+          <button type="button" className="bldxBack" onClick={onBack}>
+            ← {t(lang).home}
+          </button>
+          <span className="bldxLv">LV.{level}</span>
+        </div>
+
+        <nav className="bldxSteps" aria-label={copy.bTitle}>
+          {STEPS.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`bldxStep ${step >= index + 1 ? "on" : ""} ${step === index + 1 ? "cur" : ""}`}
+              onClick={() => goStep(item.id)}
+            >
+              <i aria-hidden="true">{index + 1}</i>
+              <span>{copy[item.key]}</span>
+            </button>
+          ))}
+        </nav>
       </div>
 
-      <section className="panel bldPanel">
-        <span className="bldKicker">{copy.bKicker}</span>
-        <h2>{copy.bTitle}</h2>
-        <p className="bldIntro">{copy.bIntro}</p>
-
-        <div className="bldLevelNote">
-          {level > 1 ? fill(copy.bLevelNote, { cur: level, next: level - 1 }) : copy.pMax}
+      {/* ── 격납고 스테이지 ── */}
+      <section id="bldx-robot" className={`bldxStage ${completed ? "done" : ""}`} ref={stageRef} aria-label={copy.bTitle}>
+        <div className="bldxStageHead">
+          <span className="bldxBay">
+            <i aria-hidden="true" />
+            IRON HANGAR · BAY 07
+          </span>
+          <span className="bldxStageLv">
+            {completed ? "✓ " : ""}
+            {robotLabel(baseRobot, lang)}
+          </span>
         </div>
 
-        {/* ── 원터치 빠른 시작 ── */}
-        <div className="bldPresets">
-          <div className="bldPresetHead">
-            <b>⚡ {copy.bPresetTitle}</b>
-            <span>{copy.bPresetHint}</span>
-          </div>
-          <div className="bldPresetRow">
-            {PRESETS.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                className="bldPresetBtn"
-                onClick={() => applyPreset(preset.id)}
-              >
-                <span aria-hidden="true">{preset.emoji}</span>
-                {presetLabel(preset, lang)}
-              </button>
-            ))}
-          </div>
-        </div>
+        <div className="bldxStageBody">
+          <div className="bldxGridBg" aria-hidden="true" />
+          <div className="bldxArc" style={{ "--accent": accent } as CSSProperties} aria-hidden="true" />
+          <div className="bldxFloor" style={{ "--accent": accent } as CSSProperties} aria-hidden="true" />
 
-        {/* ── 미리보기 + 결과 ── */}
-        <div className="bldStage">
-          <RobotBlueprint parts={parts} accent={accent} />
-
-          {/* 미리보기 바로 아래 늘 보이는 컬러 팔레트 */}
-          <div className="bldPalette">
-            <div className="bldPaletteHead">
-              <span>🎨 {copy.bSlotColor}</span>
-              <b>{partLabel(partOf("color", parts.color), lang)}</b>
-            </div>
-            <div className="bldPaletteRow" role="group" aria-label={copy.bSlotColor}>
-              {partsInSlot("color").map((part) => {
-                const open = isPartOpen(part, level);
-                const on = parts.color === part.id;
-                return (
-                  <button
-                    key={part.id}
-                    type="button"
-                    className={`bldSwatchBtn ${on ? "on" : ""} ${open ? "" : "lock"}`}
-                    style={{ background: part.hex }}
-                    aria-pressed={on}
-                    aria-label={partLabel(part, lang)}
-                    title={open ? partLabel(part, lang) : `${partLabel(part, lang)} · LV.${part.need}`}
-                    disabled={!open}
-                    onClick={() => choose("color", part.id)}
-                  >
-                    {open ? (
-                      on ? (
-                        <span aria-hidden="true">✓</span>
-                      ) : null
-                    ) : (
-                      <span className="lk" aria-hidden="true">
-                        🔒
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="bldxHero" style={{ filter: suit.filter }}>
+            <div
+              className="bldxHeroImg"
+              style={{
+                backgroundImage: `${tintLayer(suit.tint)}, url(${baseRobot.img})`,
+                backgroundBlendMode: "color, normal",
+              }}
+              role="img"
+              aria-label={`${robotLabel(baseRobot, lang)} · ${colorLabel(suit, lang)}`}
+            />
           </div>
 
-          <div className="bldResult">
-            <div className="bldResultHead">
-              <span>{copy.bResultTitle}</span>
-              <b>
-                <i className="bldNameDot" style={{ background: accent }} aria-hidden="true" />
-                {displayName}
-              </b>
-            </div>
+          <div className="bldxRim" style={{ "--accent": accent } as CSSProperties} aria-hidden="true" />
+          <div className="bldxScanline" aria-hidden="true" />
 
-            <p className="bldCanDo">
-              <span>{copy.bCanDo}</span>
-              {canDo}
-            </p>
+          <div className="bldxBadges">
+            <span className="bldxBadge b1">⚙ {fill(copy.bBadgeEquip, { name: moduleLabel })}</span>
+            {firstAbility ? (
+              <span className="bldxBadge b2">✦ {fill(copy.bBadgeEquip, { name: firstAbility })}</span>
+            ) : (
+              <span className="bldxBadge b2">🔧 {fill(copy.bBadgeEquip, { name: partLabel(partOf("arm", parts.arm), lang) })}</span>
+            )}
+            {abilities[1] ? (
+              <span className="bldxBadge b3">✦ {fill(copy.bBadgeEquip, { name: abilityLabel(abilityOf(abilities[1])!, lang) })}</span>
+            ) : (
+              <span className="bldxBadge b3">🦿 {fill(copy.bBadgeEquip, { name: partLabel(partOf("leg", parts.leg), lang) })}</span>
+            )}
+          </div>
 
-            <div className="bldStats">
-              <StatBar label={copy.bStatPower} value={stats.strength} icon="💪" color="#ff9a5c" />
-              <StatBar label={copy.bStatBrain} value={stats.brain} icon="🧠" color="#7fb4ff" />
-              <StatBar label={copy.bStatSpeed} value={stats.speed} icon="⚡" color="#4fe0b4" />
-              <StatBar label={copy.bStatCharm} value={stats.charm} icon="💗" color="#ff8fc4" />
-            </div>
+          <span className="bldxC tl" aria-hidden="true" />
+          <span className="bldxC tr" aria-hidden="true" />
+          <span className="bldxC bl" aria-hidden="true" />
+          <span className="bldxC br" aria-hidden="true" />
 
-            <div className="bldSpecs">
-              <div className="bldSpec">
-                <span>{copy.bPower}</span>
-                <b>
-                  {specs.power}
-                  <i>kW</i>
-                </b>
-              </div>
-              <div className="bldSpec">
-                <span>{copy.bPayload}</span>
-                <b>
-                  {specs.payload}
-                  <i>kg</i>
-                </b>
-              </div>
-              <div className="bldSpec">
-                <span>{copy.bRuntime}</span>
-                <b>
-                  {specs.runtime}
-                  <i>h</i>
-                </b>
-              </div>
-              <div className="bldSpec">
-                <span>{copy.bCost}</span>
-                <b>${formatPoints(specs.cost)}</b>
-              </div>
-            </div>
-            <p className="bldSummary">{summary}</p>
+          <div className="bldxHeroName">
+            <span>{copy.bResultTitle}</span>
+            <b>{displayName}</b>
           </div>
         </div>
 
-        {/* ── 부위별 파츠 ── */}
-        {SLOTS.map((slot, index) => {
-          const selected = partOf(slot, parts[slot]);
-          return (
-            <div className="bldStep" key={slot}>
-              <div className="bldStepHead">
-                <span className="bldStepNo" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <div>
-                  <b>{copy[SLOT_STEP[slot]]}</b>
-                  <span>{copy[`${SLOT_STEP[slot]}Hint`]}</span>
-                </div>
-              </div>
-
-              <div className="bldSlot">
-                <div className="bldSlotHead">
-                  <b>{copy[SLOT_LABEL[slot]]}</b>
-                  <span style={{ color: slot === "color" ? accent : undefined }}>
-                    {slot === "color" ? (
-                      <>
-                        <i className="bldSwatch" style={{ background: accent }} aria-hidden="true" />
-                      </>
-                    ) : null}
-                    {partLabel(selected, lang)}
-                  </span>
-                </div>
-
-                <div className={`bldOpts ${slot === "color" ? "colors" : ""}`}>
-                  {partsInSlot(slot).map((part) => {
-                    const open = isPartOpen(part, level);
-                    const on = parts[slot] === part.id;
-                    const points = NEED_POINTS[part.need] ?? 0;
-                    return (
-                      <button
-                        key={part.id}
-                        type="button"
-                        className={`bldOpt ${on ? "on" : ""} ${open ? "" : "lock"}`}
-                        aria-pressed={on}
-                        disabled={!open}
-                        onClick={() => choose(slot, part.id)}
-                      >
-                        <span className="bldOptIco" aria-hidden="true">
-                          {slot === "color" ? (
-                            <i className="bldSwatch big" style={{ background: part.hex }} />
-                          ) : (
-                            part.emoji
-                          )}
-                        </span>
-                        <span className="lbl">{partLabel(part, lang)}</span>
-                        {open ? (
-                          on ? (
-                            <span className="ck" aria-hidden="true">
-                              ✓
-                            </span>
-                          ) : null
-                        ) : (
-                          <span className="need">
-                            🔒 LV.{part.need} · {formatPoints(points)}P
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          );
-        })}
-
-        {/* ── 특별 능력 ── */}
-        <div className="bldStep">
-          <div className="bldStepHead">
-            <span className="bldStepNo" aria-hidden="true">
-              {SLOTS.length + 1}
-            </span>
-            <div>
-              <b>{copy.bStepAbility}</b>
-              <span>{copy.bAbilityHint}</span>
-            </div>
-            <em className="bldPickCount">{fill(copy.bPickCount, { n: abilities.length })}</em>
+        {/* 미리보기 바로 아래 컬러 팔레트 */}
+        <div className="bldxPalette">
+          <div className="bldxPaletteHead">
+            <span>🎨 {copy.bSlotColor}</span>
+            <b>{colorLabel(suit, lang)}</b>
           </div>
-
-          <div className="bldAbilities">
-            {ABILITIES.map((ability) => {
-              const open = isAbilityOpen(ability, level);
-              const on = abilities.includes(ability.id);
-              const points = NEED_POINTS[ability.need] ?? 0;
+          <div className="bldxPaletteRow" role="group" aria-label={copy.bSlotColor}>
+            {COLORS.map((item) => {
+              const open = isColorOpen(item, level);
+              const on = color === item.id;
               return (
                 <button
-                  key={ability.id}
+                  key={item.id}
                   type="button"
-                  className={`bldAbility ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                  className={`bldxSw ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                  style={{ "--sw": item.hex } as CSSProperties}
                   aria-pressed={on}
+                  aria-label={open ? colorLabel(item, lang) : `${colorLabel(item, lang)} · LV.${item.need}`}
+                  title={open ? colorLabel(item, lang) : `${colorLabel(item, lang)} · LV.${item.need}`}
                   disabled={!open}
-                  onClick={() => toggleAbility(ability.id)}
+                  onClick={() => chooseColor(item.id)}
                 >
-                  <span aria-hidden="true">{ability.emoji}</span>
-                  {abilityLabel(ability, lang)}
-                  {open ? null : (
-                    <em>
-                      🔒 LV.{ability.need} · {formatPoints(points)}P
-                    </em>
-                  )}
+                  <i aria-hidden="true" />
+                  {open ? null : <span className="lk" aria-hidden="true">🔒</span>}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* ── 이름 짓기 ── */}
-        <div className="bldStep">
-          <div className="bldStepHead">
-            <span className="bldStepNo" aria-hidden="true">
-              {SLOTS.length + 2}
-            </span>
-            <div>
-              <b>{copy.bStepName}</b>
-              <span>{copy.bStepNameHint}</span>
-            </div>
+        {/* 격납고 로봇 베이 선택 */}
+        <div className="bldxBays" role="group" aria-label={copy.bStepRobot}>
+          <div className="bldxBaysHead">
+            <span>01 · {copy.bStepRobot}</span>
+            <b>{copy.bRobotHint}</b>
           </div>
-
-          <div className="bldSave">
-            <label className="bldName">
-              <span>{copy.bNameLabel}</span>
-              <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={`${copy.bNamePh} · ${displayName}`}
-                maxLength={28}
-                autoComplete="off"
-              />
-            </label>
-            <button type="button" className="btn bldRandom" onClick={() => setName(randomName())}>
-              🎲 {copy.bRandom}
-            </button>
-
-            <div className="bldBtns">
-              <button type="button" className="btn bldPrimary" onClick={save}>
-                ⤓ {copy.bSave}
-              </button>
-              <button type="button" className="btn bldGhost" onClick={copyJson}>
-                {copy.bCopyJson}
-              </button>
-              <button type="button" className="btn bldGhost" onClick={copyCard}>
-                {copy.bCopyText}
-              </button>
-            </div>
-            <p className="bldNote">{copy.bDailyNote}</p>
+          <div className="bldxBayRow">
+            {ROBOTS.map((item) => {
+              const open = isRobotOpen(item, level);
+              const on = robot === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`bldxBayBtn ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                  aria-pressed={on}
+                  aria-label={open ? robotLabel(item, lang) : `${robotLabel(item, lang)} · LV.${item.need}`}
+                  title={open ? robotLabel(item, lang) : `${robotLabel(item, lang)} · LV.${item.need} · ${formatPoints(NEED_POINTS[item.need] ?? 0)}P`}
+                  disabled={!open}
+                  onClick={() => chooseRobot(item.id)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={item.img} alt="" loading="lazy" decoding="async" />
+                  <span>{robotLabel(item, lang)}</span>
+                  {open ? null : <em aria-hidden="true">🔒</em>}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="bldShare" role="note">
-          <span aria-hidden="true">⇪</span>
-          {copy.bShare}
+        {/* 실시간 스탯 */}
+        <div className="bldxStats">
+          <Stat label={copy.bStatPowerOut} value={stats.power} color="#ff9a5c" />
+          <Stat label={copy.bStatArmor} value={stats.armor} color="#8fc4ff" />
+          <Stat label={copy.bStatMobility} value={stats.mobility} color="#4fe0b4" />
+          <Stat label={copy.bStatAI} value={stats.ai} color="#c79bff" />
+        </div>
+
+        <p className="bldxCanDo">
+          <span>{copy.bCanDo}</span>
+          {canDo}
+        </p>
+
+        <div className="bldxSpecs">
+          <div>
+            <span>{copy.bPower}</span>
+            <b>{specs.power}<i>kW</i></b>
+          </div>
+          <div>
+            <span>{copy.bPayload}</span>
+            <b>{specs.payload}<i>kg</i></b>
+          </div>
+          <div>
+            <span>{copy.bRuntime}</span>
+            <b>{specs.runtime}<i>h</i></b>
+          </div>
+          <div>
+            <span>{copy.bCost}</span>
+            <b>${formatPoints(specs.cost)}</b>
+          </div>
         </div>
       </section>
 
-      <section className="panel bldHangar">
-        <div className="bldHangarHead">
+      {/* ── 2. 부품 선택 ── */}
+      <section className="bldxSec" id="bldx-parts">
+        <div className="bldxSecHead">
+          <span className="bldxSecNo">02</span>
+          <div>
+            <b>{copy.bStepParts}</b>
+            <p>{copy.bPartsHint}</p>
+          </div>
+        </div>
+
+        <div className="bldxTabs" role="tablist" aria-label={copy.bStepParts}>
+          {SLOTS.map((slot) => (
+            <button
+              key={slot}
+              type="button"
+              role="tab"
+              aria-selected={tab === slot}
+              className={`bldxTab ${tab === slot ? "on" : ""}`}
+              onClick={() => setTab(slot)}
+            >
+              {copy[SLOT_LABEL[slot]]}
+              <i>{partLabel(partOf(slot, parts[slot]), lang)}</i>
+            </button>
+          ))}
+        </div>
+
+        <div className="bldxParts">
+          {tabParts.map((part) => {
+            const open = isPartOpen(part, level);
+            const on = parts[part.slot] === part.id;
+            const points = NEED_POINTS[part.need] ?? 0;
+            const strongest = (
+              [
+                [copy.bStatPowerOut, part.power],
+                [copy.bStatArmor, part.armor],
+                [copy.bStatMobility, part.mobility],
+                [copy.bStatAI, part.ai],
+              ] as [string, number][]
+            ).sort((a, b) => b[1] - a[1])[0];
+            return (
+              <button
+                key={part.id}
+                type="button"
+                className={`bldxPart ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                aria-pressed={on}
+                disabled={!open}
+                onClick={() => choose(part.slot, part.id)}
+              >
+                <span className="bldxPartPic">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={part.img} alt="" loading="lazy" decoding="async" />
+                  {on ? <em className="bldxOn" aria-hidden="true">✓</em> : null}
+                  {open ? null : (
+                    <em className="bldxLock">
+                      <span aria-hidden="true">🔒</span>
+                      LV.{part.need} · {formatPoints(points)}P
+                    </em>
+                  )}
+                </span>
+                <span className="bldxPartMeta">
+                  <b>{partLabel(part, lang)}</b>
+                  <i>
+                    {strongest[1] > 0 ? `+${strongest[0]} ${strongest[1]}` : `$${formatPoints(part.cost)}`}
+                  </i>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ── 3. 기능·컬러 ── */}
+      <section className="bldxSec" id="bldx-func">
+        <div className="bldxSecHead">
+          <span className="bldxSecNo">03</span>
+          <div>
+            <b>{copy.bStepFuncColor}</b>
+            <p>{copy.bFuncHint}</p>
+          </div>
+          <em className="bldxPick">{fill(copy.bPickCount, { n: abilities.length })}</em>
+        </div>
+
+        <div className="bldxAbilities">
+          {ABILITIES.map((ability) => {
+            const open = isAbilityOpen(ability, level);
+            const on = abilities.includes(ability.id);
+            const points = NEED_POINTS[ability.need] ?? 0;
+            return (
+              <button
+                key={ability.id}
+                type="button"
+                className={`bldxAbility ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                aria-pressed={on}
+                disabled={!open}
+                onClick={() => toggleAbility(ability.id)}
+              >
+                <span aria-hidden="true">{ability.emoji}</span>
+                {abilityLabel(ability, lang)}
+                {open ? null : (
+                  <em>
+                    🔒 LV.{ability.need} · {formatPoints(points)}P
+                  </em>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="bldxPalette inline">
+          <div className="bldxPaletteHead">
+            <span>🎨 {copy.bSlotColor}</span>
+            <b>{colorLabel(suit, lang)}</b>
+          </div>
+          <div className="bldxPaletteRow" role="group" aria-label={copy.bSlotColor}>
+            {COLORS.map((item) => {
+              const open = isColorOpen(item, level);
+              const on = color === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`bldxSw ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                  style={{ "--sw": item.hex } as CSSProperties}
+                  aria-pressed={on}
+                  aria-label={open ? colorLabel(item, lang) : `${colorLabel(item, lang)} · LV.${item.need}`}
+                  disabled={!open}
+                  onClick={() => chooseColor(item.id)}
+                >
+                  <i aria-hidden="true" />
+                  {open ? null : <span className="lk" aria-hidden="true">🔒</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. 완성 ── */}
+      <section className={`bldxSec bldxDone ${completed ? "isDone" : ""}`} id="bldx-done">
+        <div className="bldxSecHead">
+          <span className="bldxSecNo">04</span>
+          <div>
+            <b>{copy.bCompleteTitle}</b>
+            <p>{copy.bCompleteLead}</p>
+          </div>
+        </div>
+
+        <div className="bldxFinish">
+          <div className="bldxFinishMain">
+            <span>{copy.bResultTitle}</span>
+            <b>{displayName}</b>
+            <p>{canDo}</p>
+          </div>
+          <dl className="bldxFinishSpecs">
+            <div><dt>{copy.bStatPowerOut}</dt><dd>{stats.power}</dd></div>
+            <div><dt>{copy.bStatArmor}</dt><dd>{stats.armor}</dd></div>
+            <div><dt>{copy.bStatMobility}</dt><dd>{stats.mobility}</dd></div>
+            <div><dt>{copy.bStatAI}</dt><dd>{stats.ai}</dd></div>
+          </dl>
+        </div>
+
+        <label className="bldxName">
+          <span>{copy.bNameLabel}</span>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder={`${copy.bNamePh} · ${displayName}`}
+            maxLength={28}
+            autoComplete="off"
+          />
+        </label>
+        <div className="bldxMiniBtns">
+          <button type="button" onClick={() => setName(randomName())}>
+            🎲 {copy.bRandom}
+          </button>
+          <button type="button" onClick={copyCard}>
+            {copy.bCopyText}
+          </button>
+          <button type="button" onClick={copyJson}>
+            {copy.bCopyJson}
+          </button>
+        </div>
+        <p className="bldxNote">{copy.bDailyNote}</p>
+      </section>
+
+      {/* ── 격납고 저장 목록 ── */}
+      <section className="bldxHangar">
+        <div className="bldxHangarHead">
           <h3>{copy.bHangar}</h3>
           <span>{ready ? `${designs.length} / ${MAX_DESIGNS}` : ""}</span>
         </div>
-        <p className="lead">{copy.bHangarLead}</p>
+        <p className="bldxHangarLead">{copy.bHangarLead}</p>
         {designs.length === 0 ? (
-          <p className="bldEmpty">{copy.bEmpty}</p>
+          <p className="bldxEmpty">{copy.bEmpty}</p>
         ) : (
-          <ul className="bldList">
+          <ul className="bldxList">
             {designs.map((design) => {
-              const itemStats: Stats = buildStats(design.parts, design.abilities);
-              const itemRole = robotRole(design.parts, design.abilities);
+              const itemStats = buildStats(design.robot, design.parts, design.abilities);
               return (
                 <li key={design.id}>
-                  <div className="bldItemTop">
-                    <b>{design.name}</b>
-                    <span>{fill(copy.bSavedAt, { date: fmtDate(design.created) })}</span>
-                  </div>
-                  <div className="bldItemSpecs">
-                    <span>💪 {itemStats.strength}</span>
-                    <span>🧠 {itemStats.brain}</span>
-                    <span>⚡ {itemStats.speed}</span>
-                    <span>💗 {itemStats.charm}</span>
-                  </div>
-                  <p className="bldItemRole">{roleLabel(itemRole, lang)}</p>
-                  <div className="bldItemBtns">
-                    <button type="button" onClick={() => loadDesign(design)}>
-                      {copy.bLoad}
-                    </button>
-                    <button type="button" className="del" onClick={() => removeDesign(design.id)}>
-                      {copy.bDelete}
-                    </button>
+                  <span
+                    className="bldxListPic"
+                    style={{
+                      backgroundImage: `url(${robotOf(design.robot).img})`,
+                    }}
+                    aria-hidden="true"
+                  />
+                  <div className="bldxListBody">
+                    <div className="bldxListTop">
+                      <b>{design.name}</b>
+                      <span>{fill(copy.bSavedAt, { date: fmtDate(design.created) })}</span>
+                    </div>
+                    <div className="bldxListSpecs">
+                      <span>⚙ {itemStats.power}</span>
+                      <span>🛡 {itemStats.armor}</span>
+                      <span>🌀 {itemStats.mobility}</span>
+                      <span>🧠 {itemStats.ai}</span>
+                    </div>
+                    <div className="bldxListBtns">
+                      <button type="button" onClick={() => loadDesign(design)}>
+                        {copy.bLoad}
+                      </button>
+                      <button type="button" className="del" onClick={() => removeDesign(design.id)}>
+                        {copy.bDelete}
+                      </button>
+                    </div>
                   </div>
                 </li>
               );
@@ -551,30 +706,33 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
         )}
       </section>
 
-      <p className="bldNote foot">{copy.bCostNote}</p>
+      <div className="bldxShare" role="note">
+        <span aria-hidden="true">⇪</span>
+        {copy.bShare}
+      </div>
+
+      {/* ── 하단 액션 바 ── */}
+      <div className="bldxActions">
+        <button type="button" className="bldxAct reset" onClick={reset}>
+          ↺ {copy.bResetShort}
+        </button>
+        <button type="button" className="bldxAct go" onClick={assemble}>
+          🔧 {copy.bAssemble}
+        </button>
+        <button type="button" className="bldxAct save" onClick={save}>
+          💾 {copy.bSaveShort}
+        </button>
+      </div>
     </div>
   );
 }
 
-function StatBar({
-  label,
-  value,
-  icon,
-  color,
-}: {
-  label: string;
-  value: number;
-  icon: string;
-  color: string;
-}) {
+function Stat({ label, value, color }: { label: string; value: number; color: string }) {
   return (
-    <div className="bldStat">
-      <span className="bldStatLbl">
-        <i aria-hidden="true">{icon}</i>
-        {label}
-      </span>
-      <span className="bldStatTrack">
-        <i style={{ width: `${value}%`, background: color }} />
+    <div className="bldxStat">
+      <span>{label}</span>
+      <span className="bldxTrack">
+        <i style={{ width: `${Math.min(100, value)}%`, background: color }} />
       </span>
       <b>{value}</b>
     </div>

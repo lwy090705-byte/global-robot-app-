@@ -6650,9 +6650,9 @@ table.cmp td {
   background: none;
   padding: 0;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
-  color: #0b6ea8;
+  color: #bfe6ff;
   cursor: pointer;
 }
 
@@ -7941,4 +7941,1603 @@ table.cmp .rm {
 .bldSwatchBtn .lk {
   font-size: 11px;
   filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   3D 아이언맨 격납고 설계실 (bldx)
+   ══════════════════════════════════════════════════════════════════ */
+.bldx {
+  --hx-cyan: #5cdcff;
+  --hx-blue: #2f8dff;
+  --hx-gold: #ffd479;
+  --hx-text: #eaf4ff;
+  --hx-dim: #93aecb;
+  --hx-line: rgba(92, 200, 255, 0.2);
+  position: relative;
+  padding: 92px 0 116px;
+  color: var(--hx-text);
+  max-width: 100%;
+}
+
+.bldxHead {
+  position: fixed;
+  top: env(safe-area-inset-top, 0);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 44;
+  width: min(440px, calc(100% - 16px));
+  padding: 7px 6px 8px;
+  border-radius: 0 0 16px 16px;
+  background: #061322;
+  border: 1px solid rgba(92, 200, 255, 0.24);
+  border-top: 0;
+  box-shadow: 0 10px 24px rgba(3, 12, 24, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.bldxTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 4px 6px;
+}
+
+.bldxBack {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #bfe6ff;
+  cursor: pointer;
+}
+
+.bldxLv {
+  font-size: 10px;
+  font-weight: 800;
+  color: #d8f4ff;
+  background: rgba(20, 60, 100, 0.7);
+  border: 1px solid rgba(120, 210, 255, 0.4);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+/* ── 단계 바 ── */
+.bldxSteps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  margin: 0;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(92, 200, 255, 0.12);
+}
+
+.bldxStep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #7e98b6;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: background 0.18s, color 0.18s;
+}
+
+.bldxStep i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(92, 200, 255, 0.16);
+  font-size: 8.5px;
+  font-style: normal;
+}
+
+.bldxStep span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bldxStep.on {
+  color: #cfe8ff;
+}
+
+.bldxStep.cur {
+  background: linear-gradient(180deg, rgba(70, 160, 255, 0.32), rgba(38, 108, 210, 0.16));
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(120, 210, 255, 0.46);
+}
+
+.bldxStep.cur i {
+  background: linear-gradient(180deg, #8ce8ff, #3fb8f0);
+  color: #03121f;
+}
+
+/* ── 격납고 스테이지 ── */
+.bldxStage {
+  position: relative;
+  padding: 9px;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(28, 78, 128, 0.9) 0%, rgba(9, 26, 44, 0.96) 46%, #040b14 100%);
+  border: 1px solid rgba(92, 200, 255, 0.22);
+  box-shadow:
+    0 20px 46px rgba(3, 12, 24, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.bldxStage.done {
+  border-color: rgba(255, 212, 121, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(255, 212, 121, 0.28),
+    0 20px 46px rgba(3, 12, 24, 0.5),
+    0 0 34px rgba(255, 190, 90, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.bldxStage.done .bldxStageLv {
+  color: #ffe9bd;
+  border-color: rgba(255, 212, 121, 0.55);
+  background: rgba(80, 56, 12, 0.5);
+}
+
+.bldxStageHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 1px 4px 7px;
+}
+
+.bldxBay {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #7fd4ff;
+}
+
+.bldxBay i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #5cf3b9;
+  box-shadow: 0 0 8px #5cf3b9;
+  animation: bldxBlink 2.4s ease-in-out infinite;
+}
+
+.bldxStageLv {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #cfe8ff;
+  border: 1px solid rgba(120, 210, 255, 0.35);
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: rgba(12, 44, 74, 0.6);
+  max-width: 48%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bldxStageBody {
+  position: relative;
+  height: 404px;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(78% 56% at 50% 10%, #16405f 0%, #0a2338 46%, #05101d 100%);
+  isolation: isolate;
+}
+
+.bldxGridBg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(90, 190, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 190, 255, 0.1) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 45%, #000 20%, transparent 82%);
+  mask-image: radial-gradient(80% 70% at 50% 45%, #000 20%, transparent 82%);
+  opacity: 0.7;
+}
+
+.bldxArc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  transform: translate(-50%, -46%);
+  border-radius: 50%;
+  border: 1px solid rgba(92, 210, 255, 0.16);
+  box-shadow: inset 0 0 60px rgba(60, 160, 255, 0.12);
+  pointer-events: none;
+}
+
+.bldxArc::before,
+.bldxArc::after {
+  content: "";
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  border: 1px dashed rgba(92, 210, 255, 0.18);
+}
+
+.bldxArc::after {
+  inset: 58px;
+  border-style: solid;
+  border-color: rgba(92, 210, 255, 0.1);
+}
+
+.bldxFloor {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  width: 264px;
+  height: 66px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(70, 175, 255, 0.5), rgba(30, 100, 200, 0.14) 58%, transparent 76%);
+  box-shadow: 0 0 40px rgba(60, 170, 255, 0.45);
+  animation: bldxPulse 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.bldxHero {
+  position: absolute;
+  inset: 0;
+  transition: filter 0.32s ease;
+}
+
+.bldxHeroImg {
+  position: absolute;
+  inset: 6px 6px 24px;
+  border-radius: 12px;
+  background-size: contain;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 220, 255, 0.22),
+    inset 0 0 44px rgba(2, 8, 16, 0.5);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 16px, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 16px, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  filter: saturate(1.04) contrast(1.04);
+}
+
+.bldxRim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 42% at 50% 98%, rgba(60, 170, 255, 0.22), transparent 72%),
+    radial-gradient(86% 76% at 50% 44%, transparent 42%, rgba(4, 10, 18, 0.5) 100%),
+    linear-gradient(180deg, rgba(4, 10, 18, 0.6) 0%, transparent 18%, transparent 66%, rgba(4, 10, 18, 0.82) 100%);
+}
+
+.bldxScanline {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(140, 235, 255, 0.9), transparent);
+  box-shadow: 0 0 16px rgba(90, 210, 255, 0.85);
+  animation: bldxScan 5s linear infinite;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.bldxBadges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bldxBadge {
+  position: absolute;
+  max-width: 62%;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #d8f4ff;
+  background: rgba(8, 30, 52, 0.82);
+  border: 1px solid rgba(110, 220, 255, 0.45);
+  box-shadow: 0 0 14px rgba(60, 170, 255, 0.28);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: bldxFloat 6s ease-in-out infinite;
+}
+
+.bldxBadge.b1 {
+  left: 4px;
+  top: 14px;
+  color: #ffffff;
+  border-color: rgba(140, 230, 255, 0.6);
+}
+
+.bldxBadge.b2 {
+  right: 2px;
+  top: 33%;
+  animation-delay: -2s;
+}
+
+.bldxBadge.b3 {
+  left: 2px;
+  top: 61%;
+  animation-delay: -4s;
+  border-color: rgba(255, 212, 121, 0.5);
+  color: #ffe6b3;
+}
+
+.bldxC {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(120, 220, 255, 0.55);
+  pointer-events: none;
+}
+
+.bldxC.tl { left: 7px; top: 7px; border-right: 0; border-bottom: 0; }
+.bldxC.tr { right: 7px; top: 7px; border-left: 0; border-bottom: 0; }
+.bldxC.bl { left: 7px; bottom: 7px; border-right: 0; border-top: 0; }
+.bldxC.br { right: 7px; bottom: 7px; border-left: 0; border-top: 0; }
+
+.bldxHeroName {
+  position: absolute;
+  left: 10px;
+  right: 12px;
+  bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(92, 200, 255, 0.16);
+}
+
+.bldxHeroName span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #7fd4ff;
+  white-space: nowrap;
+}
+
+.bldxHeroName b {
+  max-width: 62%;
+  text-align: right;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 컬러 팔레트 ── */
+.bldxPalette {
+  margin-top: 8px;
+  padding: 8px 9px 9px;
+  border-radius: 13px;
+  background: rgba(12, 32, 52, 0.72);
+  border: 1px solid rgba(92, 200, 255, 0.18);
+}
+
+.bldxPalette.inline {
+  margin-top: 10px;
+}
+
+.bldxPaletteHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #9fd6ff;
+}
+
+.bldxPaletteHead b {
+  color: #ffffff;
+  font-size: 10px;
+}
+
+.bldxPaletteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.bldxSw {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 38px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.bldxSw i {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85), transparent 46%),
+    var(--sw);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.28);
+}
+
+.bldxSw.on {
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px rgba(120, 220, 255, 0.55), 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.bldxSw.on::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #06192a;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+}
+
+.bldxSw.lock {
+  opacity: 0.55;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.bldxSw .lk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+}
+
+/* ── 스탯 ── */
+.bldxStats {
+  display: grid;
+  gap: 5px;
+  padding: 10px 3px 2px;
+}
+
+.bldxStat {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.2px;
+  font-weight: 800;
+  color: #a8c4de;
+}
+
+.bldxStat > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bldxStat b {
+  text-align: right;
+  font-size: 11px;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.bldxTrack {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.bldxTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(120, 210, 255, 0.5);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bldxCanDo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(10, 30, 50, 0.7);
+  border: 1px solid rgba(92, 200, 255, 0.16);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #dff2ff;
+}
+
+.bldxCanDo span {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #7fd4ff;
+}
+
+.bldxSpecs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.bldxSpecs > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 5px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: center;
+  min-width: 0;
+}
+
+.bldxSpecs span {
+  font-size: 8px;
+  font-weight: 700;
+  color: #8aa6c4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bldxSpecs b {
+  font-size: 11px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bldxSpecs i {
+  font-size: 7.5px;
+  font-style: normal;
+  font-weight: 700;
+  color: #8aa6c4;
+  margin-left: 1px;
+}
+
+/* ── 공통 섹션 ── */
+.bldxSec {
+  margin-top: 11px;
+  padding: 13px 11px 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(11, 26, 44, 0.97), rgba(6, 15, 26, 0.97));
+  border: 1px solid rgba(92, 200, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(3, 12, 24, 0.34);
+  scroll-margin-top: 92px;
+}
+
+.bldxSecHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 11px;
+}
+
+.bldxSecNo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(90, 190, 255, 0.28), rgba(40, 110, 200, 0.18));
+  border: 1px solid rgba(120, 220, 255, 0.4);
+  font-size: 10px;
+  font-weight: 900;
+  color: #bfeaff;
+}
+
+.bldxSecHead > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.bldxSecHead b {
+  display: block;
+  font-size: 14.5px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.bldxSecHead p {
+  margin: 3px 0 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #8fa9c6;
+}
+
+.bldxPick {
+  flex: none;
+  align-self: center;
+  font-size: 8.5px;
+  font-style: normal;
+  font-weight: 800;
+  color: #ffd479;
+  border: 1px solid rgba(255, 212, 121, 0.4);
+  border-radius: 999px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+
+/* ── 로봇 종류 카드 ── */
+.bldxRobots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.bldxRobot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  overflow: hidden;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+}
+
+.bldxRobot:active {
+  transform: scale(0.985);
+}
+
+.bldxRobotPic {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #061220;
+}
+
+.bldxRobotPic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+
+.bldxRobot.on {
+  border-color: rgba(140, 230, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(120, 220, 255, 0.5), 0 8px 20px rgba(30, 120, 220, 0.3);
+}
+
+.bldxRobot.lock {
+  cursor: not-allowed;
+}
+
+.bldxRobot.lock .bldxRobotPic img {
+  filter: grayscale(0.7) brightness(0.6) blur(0.5px);
+}
+
+.bldxRobotName {
+  display: block;
+  padding: 5px 3px 6px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #e6f4ff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bldxLock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 3px 2px;
+  font-size: 7.5px;
+  font-style: normal;
+  font-weight: 800;
+  color: #ffe1a6;
+  background: rgba(4, 12, 22, 0.82);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  white-space: nowrap;
+}
+
+.bldxOn {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #9ff0ff, #3fbfe8);
+  color: #04141f;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 900;
+  box-shadow: 0 0 10px rgba(120, 230, 255, 0.7);
+}
+
+/* ── 부품 탭 · 카드 ── */
+.bldxTabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bldxTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.bldxTab {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 58px;
+  padding: 5px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  color: #a8c4de;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.bldxTab i {
+  display: block;
+  max-width: 100%;
+  font-size: 7.5px;
+  font-style: normal;
+  font-weight: 700;
+  color: #6f8dab;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bldxTab.on {
+  background: linear-gradient(180deg, rgba(70, 160, 255, 0.34), rgba(38, 108, 210, 0.18));
+  border-color: rgba(120, 220, 255, 0.55);
+  color: #ffffff;
+}
+
+.bldxTab.on i {
+  color: #bfeaff;
+}
+
+.bldxParts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.bldxPart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  overflow: hidden;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+}
+
+.bldxPart:active {
+  transform: scale(0.985);
+}
+
+.bldxPartPic {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: #061220;
+}
+
+.bldxPartPic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bldxPart.on {
+  border-color: rgba(140, 230, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(120, 220, 255, 0.45), 0 8px 18px rgba(30, 120, 220, 0.28);
+}
+
+.bldxPart.lock {
+  cursor: not-allowed;
+}
+
+.bldxPart.lock .bldxPartPic img {
+  filter: grayscale(0.7) brightness(0.58) blur(0.5px);
+}
+
+.bldxPartMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 5px 7px 6px;
+  min-width: 0;
+}
+
+.bldxPartMeta b {
+  font-size: 9.5px;
+  color: #e6f4ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bldxPartMeta i {
+  flex: none;
+  font-size: 7.5px;
+  font-style: normal;
+  font-weight: 800;
+  color: #7fd4ff;
+}
+
+/* ── 특별 능력 ── */
+.bldxAbilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.bldxAbility {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 8px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  color: #dceeff;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: border-color 0.16s, background 0.16s;
+}
+
+.bldxAbility > span {
+  flex: none;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.bldxAbility em {
+  margin-left: auto;
+  font-size: 7px;
+  font-style: normal;
+  font-weight: 800;
+  color: #ffcf86;
+  white-space: nowrap;
+}
+
+.bldxAbility.on {
+  border-color: rgba(140, 230, 255, 0.8);
+  background: linear-gradient(180deg, rgba(70, 160, 255, 0.3), rgba(38, 108, 210, 0.16));
+  color: #ffffff;
+}
+
+.bldxAbility.lock {
+  color: #7b8fa8;
+  cursor: not-allowed;
+}
+
+/* ── 완성 ── */
+.bldxDone .bldxSecHead b {
+  color: #ffe9bd;
+}
+
+.bldxFinish {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(255, 212, 121, 0.13), rgba(60, 140, 230, 0.12));
+  border: 1px solid rgba(255, 212, 121, 0.32);
+}
+
+.bldxFinishMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.bldxFinishMain span {
+  display: block;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ffd479;
+}
+
+.bldxFinishMain b {
+  display: block;
+  margin: 2px 0 3px;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bldxFinishMain p {
+  margin: 0;
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: #cfe3f6;
+}
+
+.bldxFinishSpecs {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, 30px);
+  gap: 3px;
+  margin: 0;
+}
+
+.bldxFinishSpecs > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(4, 14, 24, 0.5);
+  padding: 2px 0;
+}
+
+.bldxFinishSpecs dt {
+  font-size: 6.5px;
+  font-weight: 800;
+  color: #8aa6c4;
+  white-space: nowrap;
+}
+
+.bldxFinishSpecs dd {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.bldxName {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.bldxName > span {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #7fd4ff;
+}
+
+.bldxName input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(92, 200, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+}
+
+.bldxName input::placeholder {
+  color: #7893b0;
+}
+
+.bldxName input:focus {
+  border-color: rgba(140, 230, 255, 0.75);
+  box-shadow: 0 0 0 2px rgba(80, 190, 255, 0.22);
+}
+
+.bldxMiniBtns {
+  display: flex;
+  gap: 5px;
+  margin-top: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bldxMiniBtns::-webkit-scrollbar {
+  display: none;
+}
+
+.bldxMiniBtns button {
+  flex: 1 0 auto;
+  min-width: 0;
+  padding: 7px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #dceeff;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bldxNote {
+  margin: 8px 0 0;
+  font-size: 8.5px;
+  line-height: 1.5;
+  color: #7893b0;
+}
+
+/* ── 격납고 목록 ── */
+.bldxHangar {
+  margin-top: 11px;
+  padding: 13px 11px 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(11, 26, 44, 0.97), rgba(6, 15, 26, 0.97));
+  border: 1px solid rgba(92, 200, 255, 0.16);
+}
+
+.bldxHangarHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bldxHangarHead h3 {
+  margin: 0;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.bldxHangarHead span {
+  font-size: 9px;
+  font-weight: 800;
+  color: #7fd4ff;
+}
+
+.bldxHangarLead {
+  margin: 4px 0 9px;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: #8fa9c6;
+}
+
+.bldxEmpty {
+  margin: 0;
+  padding: 14px 10px;
+  border-radius: 11px;
+  border: 1px dashed rgba(120, 200, 255, 0.28);
+  text-align: center;
+  font-size: 10px;
+  color: #8fa9c6;
+}
+
+.bldxList {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bldxList li {
+  display: flex;
+  gap: 9px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 0;
+}
+
+.bldxListPic {
+  flex: none;
+  width: 44px;
+  height: 52px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center 30%;
+  background-color: #061220;
+  border: 1px solid rgba(120, 200, 255, 0.22);
+}
+
+.bldxListBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.bldxListTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bldxListTop b {
+  font-size: 11px;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bldxListTop span {
+  flex: none;
+  font-size: 8px;
+  color: #7f9aB7;
+}
+
+.bldxListSpecs {
+  display: flex;
+  gap: 8px;
+  margin: 3px 0 5px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #a8c4de;
+}
+
+.bldxListBtns {
+  display: flex;
+  gap: 5px;
+}
+
+.bldxListBtns button {
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(120, 200, 255, 0.3);
+  background: rgba(60, 140, 230, 0.18);
+  color: #dceeff;
+  font-family: inherit;
+  font-size: 8.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bldxListBtns button.del {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #93aecb;
+}
+
+.bldxShare {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(10, 26, 44, 0.8);
+  border: 1px solid rgba(92, 200, 255, 0.14);
+  font-size: 9px;
+  line-height: 1.5;
+  color: #9fb8d2;
+}
+
+/* ── 하단 액션 바 ── */
+.bldxActions {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, calc(100% - 16px));
+  bottom: calc(var(--dock-h) + 10px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 0.82fr 1.3fr 0.95fr;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(6, 16, 28, 0.92);
+  border: 1px solid rgba(92, 200, 255, 0.26);
+  box-shadow: 0 16px 36px rgba(2, 10, 20, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.bldxAct {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 5px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #dceeff;
+  font-family: inherit;
+  font-size: 9.6px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.bldxAct:active {
+  transform: scale(0.97);
+}
+
+.bldxAct.go {
+  border-color: rgba(255, 226, 150, 0.9);
+  background: linear-gradient(180deg, #ffe6a8, #f2b93f);
+  color: #2a1a02;
+  box-shadow:
+    0 0 0 1px rgba(255, 240, 190, 0.4),
+    0 6px 20px rgba(255, 190, 70, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  animation: bldxGold 2.8s ease-in-out infinite;
+}
+
+.bldxAct.save {
+  border-color: rgba(120, 210, 255, 0.6);
+  background: linear-gradient(180deg, rgba(86, 178, 255, 0.4), rgba(38, 108, 210, 0.32));
+  color: #ffffff;
+}
+
+body:has(.bldx) .toast {
+  bottom: calc(var(--dock-h) + 74px + env(safe-area-inset-bottom));
+}
+
+@keyframes bldxScan {
+  0% { top: 10%; opacity: 0; }
+  12% { opacity: 0.9; }
+  88% { opacity: 0.9; }
+  100% { top: 86%; opacity: 0; }
+}
+
+@keyframes bldxFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes bldxPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes bldxBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes bldxGold {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 240, 190, 0.4), 0 6px 18px rgba(255, 190, 70, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+  50% { box-shadow: 0 0 0 1px rgba(255, 240, 190, 0.65), 0 8px 26px rgba(255, 195, 80, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bldxScanline,
+  .bldxBadge,
+  .bldxFloor,
+  .bldxAct.go,
+  .bldxBay i {
+    animation: none;
+  }
+}
+
+@media (max-width: 372px) {
+  .bldxStep {
+    font-size: 8.2px;
+    gap: 3px;
+  }
+
+  .bldxStep i {
+    width: 13px;
+    height: 13px;
+    font-size: 7.5px;
+  }
+
+  .bldxStageBody {
+    height: 344px;
+  }
+
+  .bldxStat {
+    grid-template-columns: 52px minmax(0, 1fr) 20px;
+    font-size: 8.8px;
+  }
+
+  .bldxSec {
+    padding: 12px 9px 13px;
+  }
+
+  .bldxAct {
+    font-size: 9.2px;
+    padding: 9px 5px;
+  }
+
+  .bldxRobotName {
+    font-size: 8.4px;
+  }
+
+  .bldxFinishSpecs {
+    grid-template-columns: repeat(2, 27px);
+  }
+}
+
+/* ── 격납고 로봇 베이 (스테이지 안 선택) ── */
+.bldxBays {
+  margin-top: 8px;
+}
+
+.bldxBaysHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #7fd4ff;
+}
+
+.bldxBaysHead b {
+  max-width: 64%;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #8fa9c6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bldxBayRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.bldxBayBtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0 0 3px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.045);
+  overflow: hidden;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.bldxBayBtn:active {
+  transform: scale(0.97);
+}
+
+.bldxBayBtn img {
+  width: 100%;
+  height: 44px;
+  object-fit: cover;
+  object-position: center 32%;
+  display: block;
+}
+
+.bldxBayBtn span {
+  display: block;
+  max-width: 100%;
+  padding: 2px 2px 0;
+  font-size: 6.8px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #dceeff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bldxBayBtn.on {
+  border-color: rgba(140, 230, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(120, 220, 255, 0.42), 0 5px 14px rgba(30, 120, 220, 0.32);
+}
+
+.bldxBayBtn.on span {
+  color: #ffffff;
+}
+
+.bldxBayBtn.lock img {
+  filter: grayscale(0.8) brightness(0.5);
+}
+
+.bldxBayBtn.lock span {
+  color: #8ea0b6;
+}
+
+.bldxBayBtn em {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 7px;
+  font-style: normal;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+/* 스테이지 높이 · 스펙 한 줄 */
+.bldxStageBody {
+  height: 356px;
+}
+
+.bldxStats {
+  gap: 3px;
+  padding: 8px 3px 0;
+}
+
+.bldxStat {
+  grid-template-columns: 56px minmax(0, 1fr) 20px;
+  font-size: 9px;
+}
+
+.bldxCanDo {
+  margin-top: 7px;
+  padding: 7px 9px;
+}
+
+.bldxSpecs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  margin-top: 7px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.bldxSpecs > div {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.bldxSpecs span {
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #8aa6c4;
+  white-space: nowrap;
+}
+
+.bldxSpecs b {
+  font-size: 10px;
+  font-weight: 900;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+@media (max-width: 372px) {
+  .bldxStageBody {
+    height: 330px;
+  }
+
+  .bldxBayBtn img {
+    height: 40px;
+  }
+
+  .bldxBayBtn span {
+    font-size: 6.2px;
+  }
+}
+
+/* 스탯 2×2 · 스테이지 높이 미세 조정 */
+.bldxStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 9px;
+  padding: 8px 3px 0;
+}
+
+.bldxStat {
+  grid-template-columns: 50px minmax(0, 1fr) 18px;
+  gap: 5px;
+  font-size: 8.4px;
+}
+
+.bldxStat b {
+  font-size: 10px;
+}
+
+.bldxStageBody {
+  height: 312px;
+}
+
+@media (max-width: 372px) {
+  .bldxStat {
+    grid-template-columns: 46px minmax(0, 1fr) 17px;
+    font-size: 8px;
+  }
+
+  .bldxStageBody {
+    height: 288px;
+  }
 }
