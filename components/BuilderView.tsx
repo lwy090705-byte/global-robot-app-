@@ -130,14 +130,22 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     setReady(true);
   }, []);
 
-  /* 스크롤에 따라 상단 단계 바를 갱신한다. */
+  /* 스크롤에 따라 상단 단계 바를 갱신한다 — 화면을 가장 많이 차지한 단계를 켠다. */
   useEffect(() => {
     const onScroll = () => {
+      const vh = window.innerHeight;
+      const top = 96;
       let current = 1;
+      let best = 0;
       STEPS.forEach((item, index) => {
         const el = document.getElementById(item.id);
         if (!el) return;
-        if (el.getBoundingClientRect().top <= 150) current = index + 1;
+        const rect = el.getBoundingClientRect();
+        const visible = Math.min(rect.bottom, vh) - Math.max(rect.top, top);
+        if (visible > best) {
+          best = visible;
+          current = index + 1;
+        }
       });
       setStep(current);
     };

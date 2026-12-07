@@ -208,8 +208,8 @@ export const COLORS: SuitColor[] = [
     need: 6,
     labelKey: "bColIron",
     hex: "#d33a2c",
-    tint: "linear-gradient(135deg, rgba(214, 52, 40, 0.72), rgba(255, 198, 92, 0.5))",
-    filter: "hue-rotate(-8deg) saturate(1.25) brightness(1.02) contrast(1.06)",
+    tint: "rgba(210, 56, 42, 0.64)",
+    filter: "sepia(0.28) hue-rotate(-12deg) saturate(1.35) brightness(1.03) contrast(1.06)",
   },
   {
     id: "blue",
