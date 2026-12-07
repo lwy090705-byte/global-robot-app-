@@ -7,7 +7,7 @@
  */
 
 /** 쿠팡 파트너스 ID (파트너스 화면에서 확인하는 값, 예: AF1234567) */
-export const COUPANG_PARTNER_ID = "";
+export const COUPANG_PARTNER_ID = "AF9149247";
 
 /** 아마존 어소시에이트 태그 (예: globalrobot-20) */
 export const AMAZON_ASSOCIATE_TAG = "";
