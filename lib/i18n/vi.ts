@@ -124,7 +124,7 @@ const vi: Dict = {
   videoTitle: "Video demo chính thức",
   videoBy: "Kênh chính thức",
   watchOnYoutube: "Xem trên YouTube",
-  videoVerified: "Kênh chính thức của hãng · kiểm tra 04/12/2026",
+  videoVerified: "Kênh chính thức của hãng · kiểm tra 07/12/2026",
   piReference: "≈ {amount} π · tham khảo",
   piRateLine: "theo Pi ${rate} · cập nhật mỗi 5 phút",
   piUnavailable: "Không lấy được giá Pi nên không hiển thị quy đổi.",

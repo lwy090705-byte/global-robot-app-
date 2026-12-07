@@ -122,7 +122,7 @@ const zh: Dict = {
   videoTitle: "官方演示视频",
   videoBy: "官方频道",
   watchOnYoutube: "在 YouTube 观看",
-  videoVerified: "厂商官方频道视频 · 2026-12-04 确认",
+  videoVerified: "厂商官方频道视频 · 2026-12-07 确认",
   piReference: "约 {amount} π · 仅供参考",
   piRateLine: "按当前 Pi 汇率 ${rate} · 每 5 分钟更新",
   piUnavailable: "无法获取 Pi 汇率，因此不显示换算金额。",

@@ -124,7 +124,7 @@ const id: Dict = {
   videoTitle: "Video demo resmi",
   videoBy: "Kanal resmi",
   watchOnYoutube: "Tonton di YouTube",
-  videoVerified: "Kanal resmi produsen · diperiksa 04/12/2026",
+  videoVerified: "Kanal resmi produsen · diperiksa 07/12/2026",
   piReference: "≈ {amount} π · referensi",
   piRateLine: "pada Pi ${rate} · diperbarui tiap 5 menit",
   piUnavailable: "Harga Pi tidak tersedia, jadi konversi tidak ditampilkan.",

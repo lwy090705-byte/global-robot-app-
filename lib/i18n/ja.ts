@@ -123,7 +123,7 @@ const ja: Dict = {
   videoTitle: "公式デモ映像",
   videoBy: "公式チャンネル",
   watchOnYoutube: "YouTubeで見る",
-  videoVerified: "メーカー公式チャンネルの映像 · 2026-12-04 確認",
+  videoVerified: "メーカー公式チャンネルの映像 · 2026-12-07 確認",
   piReference: "約 {amount} π · 参考",
   piRateLine: "現在のPiレート ${rate} 基準 · 5分ごとに更新",
   piUnavailable: "Piレートを取得できないため、換算額を表示していません。",

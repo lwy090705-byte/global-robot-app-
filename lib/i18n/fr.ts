@@ -125,7 +125,7 @@ const fr: Dict = {
   videoTitle: "Vidéo de démonstration officielle",
   videoBy: "Chaîne officielle",
   watchOnYoutube: "Regarder sur YouTube",
-  videoVerified: "Chaîne officielle du fabricant · vérifié le 04/12/2026",
+  videoVerified: "Chaîne officielle du fabricant · vérifié le 07/12/2026",
   piReference: "≈ {amount} π · indicatif",
   piRateLine: "au cours Pi de {rate} $ · actualisé toutes les 5 min",
   piUnavailable: "Le cours de Pi est indisponible, la conversion n'est pas affichée.",

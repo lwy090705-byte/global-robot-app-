@@ -122,7 +122,7 @@ const th: Dict = {
   videoTitle: "วิดีโอสาธิตทางการ",
   videoBy: "ช่องทางการ",
   watchOnYoutube: "ดูบน YouTube",
-  videoVerified: "ช่องทางการของผู้ผลิต · ตรวจสอบ 04/12/2026",
+  videoVerified: "ช่องทางการของผู้ผลิต · ตรวจสอบ 07/12/2026",
   piReference: "ประมาณ {amount} π · อ้างอิง",
   piRateLine: "ที่ราคา Pi ${rate} · อัปเดตทุก 5 นาที",
   piUnavailable: "ดึงราคา Pi ไม่ได้ จึงไม่แสดงยอดแปลง",

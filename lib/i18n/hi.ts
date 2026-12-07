@@ -124,7 +124,7 @@ const hi: Dict = {
   videoTitle: "आधिकारिक डेमो वीडियो",
   videoBy: "आधिकारिक चैनल",
   watchOnYoutube: "YouTube पर देखें",
-  videoVerified: "निर्माता का आधिकारिक चैनल · 04-12-2026 को जाँचा",
+  videoVerified: "निर्माता का आधिकारिक चैनल · 07-12-2026 को जाँचा",
   piReference: "≈ {amount} π · संदर्भ",
   piRateLine: "Pi ${rate} पर · हर 5 मिनट में अपडेट",
   piUnavailable: "Pi कीमत उपलब्ध नहीं, इसलिए बदला हुआ मूल्य नहीं दिखाया गया।",

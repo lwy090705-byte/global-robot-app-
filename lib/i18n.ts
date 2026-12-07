@@ -458,7 +458,7 @@ const ko: Dict = {
   videoTitle: "공식 시연 영상",
   videoBy: "공식 채널",
   watchOnYoutube: "유튜브에서 보기",
-  videoVerified: "제조사 공식 채널 영상 · 2026-12-04 확인",
+  videoVerified: "제조사 공식 채널 영상 · 2026-12-07 확인",
   piReference: "약 {amount} π · 참고용",
   piRateLine: "현재 Pi 시세 ${rate} 기준 · 5분마다 갱신",
   piUnavailable: "Pi 시세를 불러오지 못해 환산가를 표시하지 않습니다.",
