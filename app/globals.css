@@ -10002,7 +10002,8 @@ body:has(.bd3) .siteFooter {
   }
 
   .bd3.sheet-open .bd3MobDock,
-  .bd3.sheet-open .bd3Actions {
+  .bd3.sheet-open .bd3Actions,
+  .bd3.sheet-open .bd3MobInfo {
     display: none;
   }
 
@@ -10472,7 +10473,17 @@ body:has(.bd3) .siteFooter {
   }
 
   .bd3DrawerWrap {
-    height: clamp(270px, 50dvh, 340px);
+    height: clamp(272px, 44dvh, 300px);
+  }
+
+  .bd3PickPic {
+    width: 76px;
+    height: 76px;
+  }
+
+  .bd3Pick {
+    flex-basis: 98px;
+    width: 98px;
   }
 }
 
