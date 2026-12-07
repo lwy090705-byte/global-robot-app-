@@ -878,7 +878,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
             {mSheet === "gear" ? (
               <>
                 <p className="bd3DrawerTitle">{copy.bGearName}</p>
-                <div className="bd3PickRow">{renderGearCards()}</div>
+                <div className="bd3PickRow gearGrid">{renderGearCards()}</div>
               </>
             ) : null}
 

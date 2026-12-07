@@ -11605,3 +11605,58 @@ body:has(.bd3) .siteFooter {
     gap: 6px;
   }
 }
+
+/* ── 장비 선택: 12종을 한눈에 — 3열 그리드 ── */
+@media (max-width: 900px) {
+  .bd3PickRow.gearGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    padding: 2px 1px 7px;
+    overflow-x: visible;
+    overflow-y: auto;
+    max-height: 46vh;
+    scroll-snap-type: none;
+  }
+
+  .bd3PickRow.gearGrid .bd3Pick {
+    flex: none;
+    width: auto;
+    padding: 6px 4px 5px;
+    scroll-snap-align: none;
+  }
+
+  .bd3PickRow.gearGrid .bd3PickPic {
+    width: 100%;
+    height: 60px;
+    border-radius: 9px;
+  }
+
+  .bd3PickRow.gearGrid .bd3Pick b {
+    min-height: 0;
+    font-size: 10px;
+    line-height: 1.15;
+    word-break: keep-all;
+  }
+
+  .bd3PickRow.gearGrid .bd3PickStat {
+    font-size: 9px;
+  }
+
+  .bd3PickRow.gearGrid .bd3PickOn,
+  .bd3PickRow.gearGrid .bd3PickLock {
+    font-size: 9px;
+    padding: 1px 5px;
+  }
+}
+
+/* 투톤 컬러 이름은 단어 중간에서 끊기지 않게 */
+.bd3Color b {
+  word-break: keep-all;
+  font-size: 9.5px;
+  line-height: 1.2;
+}
+
+.bd3PalHint {
+  word-break: keep-all;
+}

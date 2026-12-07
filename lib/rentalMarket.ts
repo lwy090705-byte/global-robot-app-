@@ -135,6 +135,6 @@ export function wishTotal(state: RentalState): number {
 
 /** 관심 점수 0~100 — 순위 막대 길이 */
 export function scorePct(score: number, top: number): number {
-  if (top <= 0) return 0;
-  return Math.max(6, Math.round((score / top) * 100));
+  if (top <= 0 || score <= 0) return 0;
+  return Math.max(8, Math.round((score / top) * 100));
 }
