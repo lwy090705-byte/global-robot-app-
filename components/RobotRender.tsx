@@ -57,7 +57,7 @@ export default function RobotRender({ robot, style, gear, color, scan = 0, varia
         className="rrTint2"
         aria-hidden="true"
         style={{
-          background: `radial-gradient(115% 85% at 76% 16%, ${suit.hex2} 0%, ${suit.hex2}00 62%)`,
+          background: `radial-gradient(72% 34% at 50% 28%, ${suit.hex2} 0%, ${suit.hex2}00 74%)`,
           opacity: suit.tint2,
         }}
       />
@@ -66,7 +66,7 @@ export default function RobotRender({ robot, style, gear, color, scan = 0, varia
         className="rrTint2"
         aria-hidden="true"
         style={{
-          background: `radial-gradient(95% 60% at 28% 96%, ${suit.hex2} 0%, ${suit.hex2}00 60%)`,
+          background: `radial-gradient(64% 30% at 50% 90%, ${suit.hex2} 0%, ${suit.hex2}00 72%)`,
           opacity: suit.tint2 * 0.7,
         }}
       />
