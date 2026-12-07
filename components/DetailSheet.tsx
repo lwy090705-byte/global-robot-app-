@@ -199,7 +199,7 @@ export default function DetailSheet({
                 className="affBtn coupang"
                 href={coupangSearchUrl(term)}
                 target="_blank"
-                rel={affiliateRel()}
+                rel={affiliateRel("coupang")}
               >
                 <ExternalIcon />
                 {copy.affCoupang}
@@ -208,7 +208,7 @@ export default function DetailSheet({
                 className="affBtn amazon"
                 href={amazonSearchUrl(term)}
                 target="_blank"
-                rel={affiliateRel()}
+                rel={affiliateRel("amazon")}
               >
                 <ExternalIcon />
                 {copy.affAmazon}

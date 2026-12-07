@@ -49,7 +49,9 @@ export function amazonSearchUrl(term: string): string {
   return url.toString();
 }
 
-/** 페이지에서 쓸 외부 링크 rel. 제휴 링크일 때만 sponsored를 붙인다. */
-export function affiliateRel(): string {
-  return affiliateEnabled() ? "sponsored noopener noreferrer" : "noopener noreferrer";
+/** 페이지에서 쓸 외부 링크 rel. 그 링크에 실제 제휴 ID가 붙을 때만 sponsored를 붙인다. */
+export function affiliateRel(kind: "coupang" | "amazon"): string {
+  const tagged =
+    kind === "coupang" ? COUPANG_PARTNER_ID.trim() !== "" : AMAZON_ASSOCIATE_TAG.trim() !== "";
+  return tagged ? "sponsored noopener noreferrer" : "noopener noreferrer";
 }
