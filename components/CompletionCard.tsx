@@ -16,7 +16,7 @@ import {
   type Design,
 } from "@/lib/builder";
 import type { Locale } from "@/lib/types";
-import RobotFigure from "./RobotFigure";
+import Robot3DViewer from "./Robot3DViewer";
 
 /**
  * [나만의 커스텀 로봇 완성 카드] — '조립 완성!'을 누르면 화면 한가운데 뜨는 결과 카드.
@@ -102,13 +102,13 @@ export default function CompletionCard({
         <div className="grCardStage">
           <span className="grCardGrid" aria-hidden="true" />
           <span className="grCardRing" aria-hidden="true" />
-          <RobotFigure
+          <Robot3DViewer
             variant="card"
+            interactive={false}
             parts={design.parts}
             color={design.color}
             partColors={design.partColors}
             robot={design.robot}
-            showFrame={false}
           />
           <span className="grCardTag">
             {robotLabel(robotOf(design.robot), lang)} · {colorLabel(suit, lang)}

@@ -7597,6 +7597,7 @@ body:has(.bd3) .siteFooter {
 }
 
 .bd3 {
+  z-index: 60;
   --bd3-line: rgba(112, 202, 255, 0.26);
   --bd3-ink: #eaf6ff;
   position: fixed;
@@ -7604,7 +7605,7 @@ body:has(.bd3) .siteFooter {
   right: 0;
   top: 0;
   bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
-  z-index: 40;
+  z-index: 60;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -9522,4 +9523,872 @@ body:has(.bd3) .siteFooter {
   color: #ffd98f;
   font-weight: 700;
   margin-right: 3px;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   진짜 3D 설계실 (Three.js) + 모바일 v2
+   PC: 기존 3단 격납고 유지 · 모바일: 세로형 3D 스테이지 + 2×2 큰 버튼
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 3D 캔버스 ─────────────────────────────────────────── */
+.r3dHost {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.r3dHost .r3dCanvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+
+.r3dHost .r3dCanvas.grabbing {
+  cursor: grabbing;
+}
+
+.r3dHost.isCard .r3dCanvas {
+  cursor: default;
+}
+
+.r3dLoading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.r3dLoading span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5fd6ff;
+  box-shadow: 0 0 10px rgba(95, 214, 255, 0.8);
+  animation: r3dDot 1s ease-in-out infinite;
+}
+
+.r3dLoading span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.r3dLoading span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes r3dDot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.r3dFallback {
+  position: absolute;
+  inset: 0;
+}
+
+.r3dFallback .rig {
+  position: absolute;
+  inset: 0;
+}
+
+/* 3D가 발판을 그리므로 CSS 격납고 원은 숨긴다 */
+.bd3Arc,
+.bd3Floor {
+  display: none;
+}
+
+.bd3RotHint {
+  display: none;
+}
+
+/* 완성 카드 안의 3D 미니 뷰어 */
+.grCardStage .r3dHost {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.bd3HangarPic .r3dHost {
+  display: none;
+}
+
+/* ── 모바일 전용 요소: 기본은 숨김 ─────────────────────── */
+.bd3MobTitle,
+.bd3MobTabs,
+.bd3MobInfo,
+.bd3MobDock,
+.bd3DrawerWrap {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════════
+   모바일 v2 (≤900px)
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .bd3 {
+    gap: 6px;
+    padding: calc(env(safe-area-inset-top) + 7px) 9px 6px;
+  }
+
+  .bd3Top {
+    min-height: 34px;
+    gap: 8px;
+  }
+
+  .bd3Back {
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+
+  .bd3Lv {
+    font-size: 11.5px;
+    padding: 7px 11px;
+  }
+
+  .bd3MobTitle {
+    display: block;
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #f0f9ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bd3Steps {
+    display: none;
+  }
+
+  /* 상단 4탭 */
+  .bd3MobTabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    flex: 0 0 auto;
+  }
+
+  .bd3MobTabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid rgba(112, 202, 255, 0.2);
+    background: rgba(8, 26, 46, 0.72);
+    color: #a9cde8;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 0 2px;
+  }
+
+  .bd3MobTabs button i {
+    font-style: normal;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 9px;
+    line-height: 13px;
+    text-align: center;
+    flex: 0 0 auto;
+  }
+
+  .bd3MobTabs button.on {
+    border-color: rgba(120, 214, 255, 0.85);
+    background: linear-gradient(180deg, rgba(58, 150, 235, 0.75), rgba(24, 90, 160, 0.75));
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(70, 180, 255, 0.32);
+  }
+
+  /* 3단 → 1단 */
+  .bd3Main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .bd3Base,
+  .bd3Parts {
+    display: none;
+  }
+
+  .bd3Stage {
+    padding: 6px 8px 7px;
+    border-radius: 16px;
+    gap: 3px;
+  }
+
+  .bd3StageTop {
+    font-size: 10px;
+    padding: 0 2px;
+  }
+
+  .bd3Hero {
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+
+  .bd3HeroName {
+    display: none;
+  }
+
+  .bd3Stats,
+  .bd3Palette,
+  .bd3AbMini,
+  .bd3SpecMini,
+  .bd3CanDo,
+  .bd3Actions {
+    display: none;
+  }
+
+  .bd3RotHint {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(6, 22, 40, 0.72);
+    border: 1px solid rgba(120, 214, 255, 0.34);
+    color: #bfeaff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .bd3RotHint i {
+    font-style: normal;
+    font-size: 10px;
+  }
+
+  /* 이름 · 스탯 · 가격 요약 */
+  .bd3MobInfo {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 1px 8px;
+    padding: 4px 4px 0;
+    border-top: 1px solid rgba(112, 202, 255, 0.18);
+  }
+
+  .bd3MobInfo b {
+    grid-column: 1 / -1;
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #ffe6b5;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 8px rgba(0, 6, 14, 0.9);
+  }
+
+  .bd3MobInfo span {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #d6ecff;
+  }
+
+  .bd3MobInfo span i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    margin-left: 3px;
+  }
+
+  .bd3MobInfo span i.p {
+    background: #ff9a5c;
+    margin-left: 0;
+  }
+
+  .bd3MobInfo span i.a {
+    background: #8fc4ff;
+  }
+
+  .bd3MobInfo span i.m {
+    background: #4fe0b4;
+  }
+
+  .bd3MobInfo span i.i {
+    background: #c79bff;
+  }
+
+  .bd3MobInfo em {
+    font-style: normal;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #7fe0ff;
+    white-space: nowrap;
+    padding-bottom: 1px;
+  }
+
+  /* 하단 도크 */
+  .bd3MobDock {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 1px;
+  }
+
+  .bd3MobGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .bd3MobPart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 55px;
+    padding: 4px 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(112, 202, 255, 0.28);
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(46, 118, 190, 0.34), transparent 68%),
+      linear-gradient(180deg, rgba(12, 36, 62, 0.95), rgba(6, 20, 36, 0.95));
+    color: #eaf7ff;
+    font-family: inherit;
+    overflow: hidden;
+  }
+
+  .bd3MobPart b {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+
+  .bd3MobPart span {
+    max-width: 100%;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #9fd6ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bd3MobPart.on {
+    border-color: rgba(110, 214, 255, 0.95);
+    box-shadow: 0 0 0 1px rgba(110, 214, 255, 0.55), 0 8px 22px rgba(40, 150, 255, 0.3);
+  }
+
+  .bd3MobTools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .bd3MobTools button {
+    height: 37px;
+    border-radius: 10px;
+    border: 1px solid rgba(112, 202, 255, 0.26);
+    background: rgba(9, 30, 52, 0.86);
+    color: #cde8ff;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 6px;
+  }
+
+  .bd3MobTools button.on {
+    border-color: rgba(110, 214, 255, 0.85);
+    color: #ffffff;
+    background: rgba(30, 96, 160, 0.8);
+  }
+
+  .bd3MobActions {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr 0.85fr;
+    gap: 6px;
+  }
+
+  .bd3MobActions button {
+    height: 45px;
+    border-radius: 11px;
+    border: 1px solid rgba(112, 202, 255, 0.3);
+    background: rgba(9, 30, 52, 0.9);
+    color: #d9f0ff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .bd3MobActions .go {
+    border-color: rgba(255, 226, 150, 0.95);
+    background: linear-gradient(180deg, #ffe08a, #f0b93e);
+    color: #2a1a02;
+    box-shadow: 0 8px 22px rgba(255, 190, 70, 0.32);
+  }
+
+  .bd3MobActions .save {
+    border-color: rgba(110, 214, 255, 0.5);
+    background: rgba(28, 92, 156, 0.7);
+    color: #ffffff;
+  }
+
+  /* ── 슬라이드업 선택창 ── */
+  .bd3DrawerWrap {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    flex: 0 0 auto;
+    height: clamp(296px, 44dvh, 356px);
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    background: transparent;
+    animation: none;
+  }
+
+  .bd3.sheet-open .bd3MobDock,
+  .bd3.sheet-open .bd3Actions {
+    display: none;
+  }
+
+  .bd3Drawer {
+    width: 100%;
+    max-width: 520px;
+    height: 100%;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+    border-radius: 16px;
+    border: 1px solid rgba(120, 214, 255, 0.42);
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(34, 104, 178, 0.5), transparent 62%),
+      linear-gradient(180deg, #0a2138 0%, #06182b 58%, #040d1a 100%);
+    box-shadow: 0 -22px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    animation: bd3SheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    overflow: hidden;
+  }
+
+  @keyframes bd3SheetUp {
+    from {
+      transform: translateY(100%);
+      opacity: 0.6;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .bd3DrawerHead {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .bd3DrawerChips {
+    flex: 1 1 auto;
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bd3DrawerChips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bd3DrawerChips button {
+    flex: 0 0 auto;
+    height: 31px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid rgba(112, 202, 255, 0.24);
+    background: rgba(8, 26, 46, 0.8);
+    color: #a9cde8;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+
+  .bd3DrawerChips button.on {
+    border-color: rgba(120, 214, 255, 0.9);
+    background: linear-gradient(180deg, rgba(58, 150, 235, 0.8), rgba(24, 90, 160, 0.8));
+    color: #ffffff;
+  }
+
+  .bd3DrawerX {
+    flex: 0 0 auto;
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+    border: 1px solid rgba(112, 202, 255, 0.3);
+    background: rgba(8, 26, 46, 0.8);
+    color: #cfeaff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .bd3DrawerTitle {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0 2px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #d7efff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bd3DrawerTitle span {
+    font-weight: 600;
+    color: #8fc6ea;
+    font-size: 10.5px;
+  }
+
+  .bd3PickRow {
+    display: flex;
+    gap: 8px;
+    padding: 2px 2px 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .bd3PickRow::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bd3Pick {
+    position: relative;
+    flex: 0 0 108px;
+    width: 108px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 7px 6px 6px;
+    border-radius: 13px;
+    border: 1px solid rgba(110, 200, 255, 0.24);
+    background: linear-gradient(180deg, rgba(14, 40, 68, 0.92), rgba(6, 20, 36, 0.92));
+    color: #e6f5ff;
+    font-family: inherit;
+  }
+
+  .bd3PickPic {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: radial-gradient(70% 70% at 50% 30%, rgba(40, 110, 180, 0.5), rgba(4, 14, 26, 0.2) 70%);
+    overflow: hidden;
+  }
+
+  .bd3PickPic img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+  }
+
+  .bd3PickPic em {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(2, 8, 16, 0.55);
+    font-style: normal;
+    font-size: 18px;
+  }
+
+  .bd3Pick b {
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.18;
+    font-weight: 800;
+  }
+
+  .bd3PickStat {
+    font-size: 10px;
+    font-weight: 700;
+    color: #8fd3ff;
+  }
+
+  .bd3PickOn {
+    font-style: normal;
+    padding: 2px 11px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #9df2ff, #46c3ff);
+    color: #062234;
+    font-size: 10.5px;
+    font-weight: 900;
+  }
+
+  .bd3PickLock {
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 800;
+    color: #ffb0a0;
+  }
+
+  .bd3Pick.on {
+    border-color: rgba(120, 222, 255, 0.95);
+    box-shadow: 0 0 0 1px rgba(120, 222, 255, 0.6), 0 8px 22px rgba(40, 160, 255, 0.3);
+  }
+
+  .bd3Pick.lock {
+    opacity: 0.62;
+  }
+
+  .bd3PickRobot .bd3PickPic {
+    width: 88px;
+    height: 74px;
+  }
+
+  /* 컬러 */
+  .bd3DrawerTargets {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bd3DrawerTargets::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bd3DrawerTargets button {
+    flex: 0 0 auto;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(112, 202, 255, 0.24);
+    background: rgba(8, 26, 46, 0.8);
+    color: #a9cde8;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .bd3DrawerTargets button.on {
+    border-color: rgba(120, 214, 255, 0.9);
+    background: rgba(40, 120, 190, 0.85);
+    color: #ffffff;
+  }
+
+  .bd3DrawerTargets button.own::after {
+    content: "•";
+    color: #ffe08a;
+    margin-left: 3px;
+  }
+
+  .bd3ColorGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    padding: 2px;
+  }
+
+  .bd3Color {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 2px 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(110, 200, 255, 0.2);
+    background: rgba(10, 30, 52, 0.72);
+    font-family: inherit;
+    color: #d6ecff;
+  }
+
+  .bd3Color i {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--sw);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    box-shadow: inset 0 -7px 14px rgba(0, 0, 0, 0.42), 0 0 12px rgba(255, 255, 255, 0.18);
+  }
+
+  .bd3Color b {
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .bd3Color em {
+    font-style: normal;
+    font-size: 9px;
+    color: #ffb0a0;
+  }
+
+  .bd3Color.on {
+    border-color: rgba(120, 222, 255, 0.95);
+    background: rgba(30, 92, 150, 0.72);
+    box-shadow: 0 0 0 1px rgba(120, 222, 255, 0.5);
+  }
+
+  .bd3Color.lock {
+    opacity: 0.55;
+  }
+
+  /* 능력 */
+  .bd3AbilityRow {
+    gap: 7px;
+  }
+
+  .bd3Ability {
+    position: relative;
+    flex: 0 0 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 9px 5px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(110, 200, 255, 0.22);
+    background: rgba(10, 30, 52, 0.8);
+    color: #e6f5ff;
+    font-family: inherit;
+  }
+
+  .bd3Ability span {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .bd3Ability b {
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .bd3Ability em {
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 900;
+    color: #7fe0ff;
+  }
+
+  .bd3Ability.on {
+    border-color: rgba(120, 222, 255, 0.95);
+    background: rgba(30, 92, 150, 0.7);
+    box-shadow: 0 0 0 1px rgba(120, 222, 255, 0.45);
+  }
+
+  .bd3Ability.lock {
+    opacity: 0.55;
+  }
+
+  .bd3DrawerFoot {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr 0.85fr;
+    gap: 6px;
+    padding-top: 2px;
+    border-top: 1px solid rgba(112, 202, 255, 0.16);
+  }
+
+  .bd3DrawerFoot button {
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid rgba(112, 202, 255, 0.3);
+    background: rgba(9, 30, 52, 0.9);
+    color: #d9f0ff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .bd3DrawerFoot .go {
+    border-color: rgba(255, 226, 150, 0.95);
+    background: linear-gradient(180deg, #ffe08a, #f0b93e);
+    color: #2a1a02;
+  }
+
+  .bd3DrawerFoot .save {
+    border-color: rgba(110, 214, 255, 0.5);
+    background: rgba(28, 92, 156, 0.7);
+    color: #ffffff;
+  }
+
+  /* 완성 카드는 좁은 화면에서도 넘치지 않게 */
+  .grCardStage {
+    height: 200px;
+  }
+}
+
+@media (max-width: 380px) {
+  .bd3MobPart {
+    height: 52px;
+  }
+
+  .bd3MobPart b {
+    font-size: 14px;
+  }
+
+  .bd3MobPart span {
+    font-size: 10px;
+  }
+
+  .bd3MobActions button {
+    height: 43px;
+    font-size: 12px;
+  }
+
+  .bd3Pick {
+    flex-basis: 100px;
+    width: 100px;
+  }
+
+  .bd3PickPic {
+    width: 82px;
+    height: 82px;
+  }
 }

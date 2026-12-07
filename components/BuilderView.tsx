@@ -37,7 +37,6 @@ import {
   partOf,
   partsInSlot,
   presetParts,
-  randomName,
   robotLabel,
   robotOf,
   saveDesigns,
@@ -54,6 +53,7 @@ import { MAX_DESIGNS, RANKS, formatPoints } from "@/lib/rank";
 import { fill, rc } from "@/lib/rankI18n";
 import type { Locale } from "@/lib/types";
 import CompletionCard from "./CompletionCard";
+import Robot3DViewer from "./Robot3DViewer";
 import RobotFigure from "./RobotFigure";
 import { useRank } from "./RankProvider";
 
@@ -90,16 +90,40 @@ async function writeClipboard(text: string): Promise<boolean> {
 }
 
 const NEED_POINTS: Record<number, number> = Object.fromEntries(RANKS.map((rank) => [rank.level, rank.need]));
+void NEED_POINTS;
 
 type Target = "all" | SlotId;
 const STEPS = ["bStepRobot", "bStepParts", "bStepFuncColor", "bStepDone"] as const;
 
+/** 모바일 하단 선택창 — 종류 · 부품 · 컬러 · 기능 */
+type MobileSheet = "none" | "type" | "color" | "ability" | SlotId;
+
+const STAT_LABEL_KEY: Record<string, string> = {
+  power: "bStatPowerOut",
+  armor: "bStatArmor",
+  mobility: "bStatMobility",
+  ai: "bStatAI",
+};
+
+function topStatOf(part: ReturnType<typeof partOf>): { key: string; value: number } {
+  const entries: Array<[string, number]> = [
+    ["power", part.power],
+    ["armor", part.armor],
+    ["mobility", part.mobility],
+    ["ai", part.ai],
+  ];
+  let best: [string, number] = ["ai", 0];
+  for (const item of entries) {
+    if (item[1] > best[1]) best = item;
+  }
+  return { key: best[0], value: best[1] };
+}
+
 /**
- * 커스텀 로봇 설계실 — 한 화면 3단 격납고.
+ * 커스텀 로봇 설계실 — 진짜 3D 조립.
  *
- * 왼쪽 레일: 로봇 종류 · 가운데: 조립 중인 로봇과 컬러 팔레트 · 오른쪽 레일: 부위별 파츠.
- * 어느 것도 페이지를 스크롤하지 않고, 넘치는 목록만 각 레일 안에서 스크롤한다.
- * 부위마다 색을 따로 고를 수 있고, '전체'를 고르면 한 색으로 통일된다.
+ * PC: 왼쪽 로봇 종류 · 가운데 3D 스테이지 + 컬러 · 오른쪽 부위별 파츠 (3단 유지)
+ * 모바일: 상단 탭 · 화면 절반 이상을 쓰는 3D 로봇 · 2×2 큰 부품 버튼 · 하단 슬라이드업 선택창
  */
 export default function BuilderView({ lang, onBack, onToast }: Props) {
   const copy = rc(lang);
@@ -121,6 +145,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
   const [card, setCard] = useState<{ design: Design; mode: "draft" | "saved" } | null>(null);
   const [cardSaved, setCardSaved] = useState(false);
   const [sheet, setSheet] = useState<"none" | "ability" | "spec" | "hangar">("none");
+  const [mSheet, setMSheet] = useState<MobileSheet>("none");
   const stageRef = useRef<HTMLDivElement | null>(null);
 
   const stats = useMemo(() => buildStats(robot, parts, abilities), [robot, parts, abilities]);
@@ -138,22 +163,23 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
 
   /* 카드·시트가 열려 있는 동안 뒤 화면 스크롤을 잠근다 */
   useEffect(() => {
-    if (!card && sheet === "none") return;
+    if (!card && sheet === "none" && mSheet === "none") return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setCard(null);
       setSheet("none");
+      setMSheet("none");
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
     };
-  }, [card, sheet]);
+  }, [card, sheet, mSheet]);
 
-  /* 부품 그림 미리 받기 — 교체가 즉시 보이게 */
+  /* 부품 그림 미리 받기 — 하단 선택창이 즉시 뜨게 */
   useEffect(() => {
     const timer = window.setTimeout(() => {
       PARTS.forEach((part) => {
@@ -285,6 +311,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     setCompleted(true);
     setCardSaved(false);
     setCard({ design: draftDesign(), mode: "draft" });
+    setMSheet("none");
   };
 
   const saveFromCard = () => {
@@ -346,18 +373,59 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
   };
 
+  const openMobile = (next: MobileSheet) => {
+    setMSheet((prev) => (prev === next ? "none" : next));
+  };
+
   const tabParts = partsInSlot(tab);
   const activeSwatch = target === "all" ? color : partColors[target] ?? color;
   const targetLabel = target === "all" ? copy.bColorTargetAll : copy[SLOT_LABEL[target]].split("·")[0];
   const suit = slotColor(target === "all" ? "body" : target, colorOf(color).id, partColors);
+  const shortSlot = (slot: SlotId) => copy[SLOT_LABEL[slot]].split("·")[0].split(" ")[0];
+
+  const slotPartName = (slot: SlotId) => partLabel(partOf(slot, parts[slot]), lang);
+  const statusLabel = (slot: SlotId) => (parts[slot] ? slotPartName(slot) : "-");
+
+  const renderPartCards = (slot: SlotId) =>
+    partsInSlot(slot).map((part) => {
+      const open = isPartOpen(part, level);
+      const on = parts[part.slot] === part.id;
+      const top = topStatOf(part);
+      return (
+        <button
+          key={part.id}
+          type="button"
+          className={`bd3Pick ${on ? "on" : ""} ${open ? "" : "lock"}`}
+          aria-pressed={on}
+          disabled={!open}
+          onClick={() => choose(part.slot, part.id)}
+        >
+          <span className="bd3PickPic">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={alphaOf(part)} alt="" loading="lazy" decoding="async" />
+            {open ? null : <em aria-hidden="true">🔒</em>}
+          </span>
+          <b>{partLabel(part, lang)}</b>
+          <span className="bd3PickStat">
+            +{copy[STAT_LABEL_KEY[top.key]]} {top.value}
+          </span>
+          {on ? (
+            <em className="bd3PickOn">{copy.bEquipped}</em>
+          ) : open ? null : (
+            <em className="bd3PickLock">LV.{part.need}</em>
+          )}
+        </button>
+      );
+    });
 
   return (
-    <div className="bd3" data-robot={robot}>
-      {/* ── 상단: 홈 · 단계 · 등급 ── */}
+    <div className={`bd3 ${mSheet !== "none" ? "sheet-open" : ""}`} data-robot={robot}>
+      {/* ── 상단: 홈 · 타이틀 · 단계 · 등급 ── */}
       <header className="bd3Top">
         <button type="button" className="bd3Back" onClick={onBack}>
           ← {t(lang).home}
         </button>
+        <span className="bd3MobTitle">MY ROBOT DESIGN</span>
         <nav className="bd3Steps" aria-label={copy.bTitle}>
           {STEPS.map((key, index) => (
             <button
@@ -384,7 +452,43 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
         <span className="bd3Lv">LV.{level}</span>
       </header>
 
-      {/* ── 3단 격납고 ── */}
+      {/* ── 모바일 4탭 ── */}
+      <nav className="bd3MobTabs" aria-label={copy.bTitle}>
+        <button
+          type="button"
+          className={mSheet === "type" ? "on" : ""}
+          aria-pressed={mSheet === "type"}
+          onClick={() => openMobile("type")}
+        >
+          <i aria-hidden="true">1</i> {copy.bTabRobot}
+        </button>
+        <button
+          type="button"
+          className={mSheet !== "none" && mSheet !== "type" && mSheet !== "color" && mSheet !== "ability" ? "on" : ""}
+          aria-pressed={mSheet !== "none" && mSheet !== "type" && mSheet !== "color" && mSheet !== "ability"}
+          onClick={() => openMobile(tab)}
+        >
+          <i aria-hidden="true">2</i> {copy.bTabParts}
+        </button>
+        <button
+          type="button"
+          className={mSheet === "color" ? "on" : ""}
+          aria-pressed={mSheet === "color"}
+          onClick={() => openMobile("color")}
+        >
+          <i aria-hidden="true">3</i> {copy.bTabColor}
+        </button>
+        <button
+          type="button"
+          className={mSheet === "ability" ? "on" : ""}
+          aria-pressed={mSheet === "ability"}
+          onClick={() => openMobile("ability")}
+        >
+          <i aria-hidden="true">4</i> {copy.bTabAbility}
+        </button>
+      </nav>
+
+      {/* ── 3단 격납고 (PC) · 3D 스테이지 (모바일) ── */}
       <div className="bd3Main">
         {/* 왼쪽: 로봇 종류 */}
         <aside className="bd3Rail bd3Base" aria-label={copy.bStepRobot}>
@@ -418,7 +522,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
           </div>
         </aside>
 
-        {/* 가운데: 스테이지 + 컬러 */}
+        {/* 가운데: 3D 스테이지 + 컬러 */}
         <section className="bd3Center" ref={stageRef} aria-label={copy.bTitle}>
           <div className={`bd3Stage ${completed ? "done" : ""}`} style={{ "--accent": accent } as CSSProperties}>
             <div className="bd3StageTop">
@@ -442,16 +546,35 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                   partLabel(partOf(slot, parts[slot]), lang),
                 ).join(" · ")}`}
               >
-                <RobotFigure
+                <Robot3DViewer
+                  robot={robot}
                   parts={parts}
                   color={color}
                   partColors={partColors}
-                  robot={robot}
                   flashSlot={flash.slot}
                   flashTick={flash.tick}
                 />
               </div>
+              <span className="bd3RotHint">
+                <i aria-hidden="true">👆</i> {copy.bDragHint}
+              </span>
               <span className="bd3HeroName">{displayName}</span>
+            </div>
+
+            {/* 모바일: 이름 · 4대 스탯 · 예상 가격 */}
+            <div className="bd3MobInfo">
+              <b>{displayName}</b>
+              <span>
+                <i className="p" />
+                {copy.bStatPowerOut} {stats.power}
+                <i className="a" />
+                {copy.bStatArmor} {stats.armor}
+                <i className="m" />
+                {copy.bStatMobility} {stats.mobility}
+                <i className="i" />
+                {copy.bStatAI} {stats.ai}
+              </span>
+              <em>${formatPoints(specs.cost)}</em>
             </div>
 
             <div className="bd3Stats">
@@ -476,7 +599,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               </button>
             </div>
 
-            {/* 컬러 팔레트 — 부위별 / 전체 통일 */}
+            {/* 컬러 팔레트 — PC */}
             <div className="bd3Palette">
               <div className="bd3Targets" role="group" aria-label={copy.bSlotColor}>
                 <button
@@ -491,9 +614,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                   <button
                     key={slot}
                     type="button"
-                    className={`bd3Target ${target === slot ? "on" : ""} ${
-                      partColors[slot] ? "own" : ""
-                    }`}
+                    className={`bd3Target ${target === slot ? "on" : ""} ${partColors[slot] ? "own" : ""}`}
                     aria-pressed={target === slot}
                     onClick={() => setTarget(slot)}
                   >
@@ -527,7 +648,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               </p>
             </div>
 
-            {/* 능력 — 가운데에서 바로 켜고 끈다 */}
+            {/* 능력 — PC */}
             <div className="bd3AbMini">
               <div className="bd3AbMiniHead">
                 <span>✦ {copy.bAbilityTitle}</span>
@@ -557,7 +678,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               </div>
             </div>
 
-            {/* 스펙 — 숫자로 바로 확인 */}
+            {/* 스펙 — PC */}
             <div className="bd3SpecMini">
               <div>
                 <span>{copy.bPower}</span>
@@ -640,7 +761,47 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
         </aside>
       </div>
 
-      {/* ── 하단 액션 ── */}
+      {/* ── 모바일 하단 도크: 2×2 큰 버튼 + 컬러/기능 + 액션 ── */}
+      <div className="bd3MobDock">
+        <div className="bd3MobGrid">
+          {(["head", "body", "arm", "leg"] as SlotId[]).map((slot) => (
+            <button
+              key={slot}
+              type="button"
+              className={`bd3MobPart ${mSheet === slot ? "on" : ""}`}
+              aria-pressed={mSheet === slot}
+              onClick={() => {
+                setTab(slot);
+                openMobile(slot);
+              }}
+            >
+              <b>{shortSlot(slot)}</b>
+              <span>{statusLabel(slot)}</span>
+            </button>
+          ))}
+        </div>
+        <div className="bd3MobTools">
+          <button type="button" className={mSheet === "color" ? "on" : ""} onClick={() => openMobile("color")}>
+            🎨 {copy.bSlotColor} · {colorLabel(colorOf(color), lang)}
+          </button>
+          <button type="button" className={mSheet === "ability" ? "on" : ""} onClick={() => openMobile("ability")}>
+            ✨ {copy.bAbilityTitle} · {abilities.length}/{MAX_ABILITIES}
+          </button>
+        </div>
+        <div className="bd3MobActions">
+          <button type="button" className="reset" onClick={reset}>
+            {copy.bResetShort}
+          </button>
+          <button type="button" className="go" onClick={assemble}>
+            🔧 {copy.bAssemble}
+          </button>
+          <button type="button" className="save" onClick={save}>
+            💾 {copy.bSaveShort}
+          </button>
+        </div>
+      </div>
+
+      {/* ── PC 하단 액션 ── */}
       <div className="bd3Actions">
         <button type="button" className="bd3Act reset" onClick={reset}>
           <span aria-hidden="true">↺</span> {copy.bResetShort}
@@ -653,17 +814,177 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
         </button>
       </div>
 
-      {/* ── 능력 · 스펙 · 격납고 시트 ── */}
+      {/* ── 모바일 슬라이드업 선택창 ── */}
+      {mSheet !== "none" ? (
+        <div className="bd3DrawerWrap" role="dialog" aria-modal="true" onClick={() => setMSheet("none")}>
+          <div className="bd3Drawer" onClick={(event) => event.stopPropagation()}>
+            <div className="bd3DrawerHead">
+              <div className="bd3DrawerChips">
+                {SLOTS.map((slot) => (
+                  <button
+                    key={slot}
+                    type="button"
+                    className={mSheet === slot ? "on" : ""}
+                    onClick={() => {
+                      setTab(slot);
+                      setMSheet(slot);
+                    }}
+                  >
+                    {shortSlot(slot)}
+                  </button>
+                ))}
+                <button type="button" className={mSheet === "color" ? "on" : ""} onClick={() => setMSheet("color")}>
+                  {copy.bSlotColor}
+                </button>
+                <button type="button" className={mSheet === "ability" ? "on" : ""} onClick={() => setMSheet("ability")}>
+                  {copy.bTabAbility}
+                </button>
+                <button type="button" className={mSheet === "type" ? "on" : ""} onClick={() => setMSheet("type")}>
+                  {copy.bTabRobot}
+                </button>
+              </div>
+              <button type="button" className="bd3DrawerX" aria-label={copy.bCardClose} onClick={() => setMSheet("none")}>
+                ✕
+              </button>
+            </div>
+
+            {mSheet === "type" ? (
+              <>
+                <p className="bd3DrawerTitle">{copy.bStepRobot}</p>
+                <div className="bd3PickRow">
+                  {ROBOTS.map((item) => {
+                    const open = isRobotOpen(item, level);
+                    const on = robot === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={`bd3Pick bd3PickRobot ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                        disabled={!open}
+                        aria-pressed={on}
+                        onClick={() => chooseRobot(item.id)}
+                      >
+                        <span className="bd3PickPic">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={item.img} alt="" loading="lazy" decoding="async" />
+                          {open ? null : <em aria-hidden="true">🔒</em>}
+                        </span>
+                        <b>{robotLabel(item, lang)}</b>
+                        <span className="bd3PickStat">
+                          {Math.max(item.power, item.armor, item.mobility, item.ai)}
+                        </span>
+                        {on ? <em className="bd3PickOn">{copy.bEquipped}</em> : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : null}
+
+            {mSheet === "color" ? (
+              <>
+                <p className="bd3DrawerTitle">
+                  {copy.bSlotColor} · {targetLabel}
+                </p>
+                <div className="bd3DrawerTargets">
+                  <button type="button" className={target === "all" ? "on" : ""} onClick={() => setTarget("all")}>
+                    {copy.bColorTargetAll}
+                  </button>
+                  {COLOR_SLOTS.map((slot) => (
+                    <button
+                      key={slot}
+                      type="button"
+                      className={`${target === slot ? "on" : ""} ${partColors[slot] ? "own" : ""}`}
+                      onClick={() => setTarget(slot)}
+                    >
+                      {shortSlot(slot)}
+                    </button>
+                  ))}
+                </div>
+                <div className="bd3ColorGrid">
+                  {COLORS.map((item) => {
+                    const open = isColorOpen(item, level);
+                    const on = activeSwatch === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={`bd3Color ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                        style={{ "--sw": item.hex } as CSSProperties}
+                        disabled={!open}
+                        aria-pressed={on}
+                        onClick={() => pickColor(item.id)}
+                      >
+                        <i />
+                        <b>{colorLabel(item, lang)}</b>
+                        {open ? null : <em>LV.{item.need}</em>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : null}
+
+            {mSheet === "ability" ? (
+              <>
+                <p className="bd3DrawerTitle">
+                  {copy.bAbilityTitle} · {abilities.length}/{MAX_ABILITIES}
+                </p>
+                <div className="bd3PickRow bd3AbilityRow">
+                  {ABILITIES.map((ability) => {
+                    const open = isAbilityOpen(ability, level);
+                    const on = abilities.includes(ability.id);
+                    return (
+                      <button
+                        key={ability.id}
+                        type="button"
+                        className={`bd3Ability ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                        disabled={!open}
+                        aria-pressed={on}
+                        onClick={() => toggleAbility(ability.id)}
+                      >
+                        <span aria-hidden="true">{ability.emoji}</span>
+                        <b>{abilityLabel(ability, lang)}</b>
+                        {open ? <em>{on ? "✓" : "+"}</em> : <em>LV.{ability.need}</em>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : null}
+
+            {mSheet !== "type" && mSheet !== "color" && mSheet !== "ability" ? (
+              <>
+                <p className="bd3DrawerTitle">
+                  {copy[SLOT_LABEL[mSheet]]} · {copy.bStepParts}
+                  <span> ← {copy.bSwipeHint} →</span>
+                </p>
+                <div className="bd3PickRow">{renderPartCards(mSheet)}</div>
+              </>
+            ) : null}
+
+            <div className="bd3DrawerFoot">
+              <button type="button" className="reset" onClick={reset}>
+                {copy.bResetShort}
+              </button>
+              <button type="button" className="go" onClick={assemble}>
+                🔧 {copy.bAssemble}
+              </button>
+              <button type="button" className="save" onClick={save}>
+                💾 {copy.bSaveShort}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* ── 능력 · 스펙 · 격납고 시트 (PC) ── */}
       {sheet !== "none" ? (
         <div className="bd3SheetWrap" role="dialog" aria-modal="true" onClick={() => setSheet("none")}>
           <div className="bd3Sheet" onClick={(event) => event.stopPropagation()}>
             <div className="bd3SheetTop">
               <div className="bd3SheetTabs">
-                <button
-                  type="button"
-                  className={sheet === "ability" ? "on" : ""}
-                  onClick={() => setSheet("ability")}
-                >
+                <button type="button" className={sheet === "ability" ? "on" : ""} onClick={() => setSheet("ability")}>
                   ✦ {copy.bAbilityTitle}
                   <i>
                     {abilities.length}/{MAX_ABILITIES}
