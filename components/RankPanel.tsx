@@ -246,11 +246,11 @@ export default function RankPanel({ lang, onClose, onDesign, onOpenReport, onToa
           <h3 className="mrkH3">{copy.tableTitle}</h3>
           <p className="mrkNote">{copy.tableLead}</p>
           <div className="mrkTable">
-            {RANKS.map((tier) => {
+            {[...RANKS].reverse().map((tier) => {
               const here = tier.id === rank.id;
               const open = ui.state.points >= tier.need;
               return (
-                <div key={tier.id} className={`mrkTier ${here ? "on" : ""} ${open ? "" : "locked"}`}>
+                <div key={tier.id} className={`mrkTier tier-${tier.id} ${here ? "on" : ""} ${open ? "" : "locked"}`}>
                   <img src={tier.badge} alt="" width={38} height={38} loading="lazy" decoding="async" />
                   <div className="mrkTierText">
                     <b>

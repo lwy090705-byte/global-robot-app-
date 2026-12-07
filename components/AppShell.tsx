@@ -293,6 +293,7 @@ function AppShell() {
   return (
     <>
       <div className="shell">
+        {view !== "design" ? (
         <header className="hero">
           <div className="heroMedia" aria-hidden="true">
             <img
@@ -376,6 +377,7 @@ function AppShell() {
             </div>
           </div>
         </header>
+        ) : null}
 
         {view !== "news" && view !== "support" && view !== "design" ? (
           <section className="searchBar" aria-label={copy.search}>

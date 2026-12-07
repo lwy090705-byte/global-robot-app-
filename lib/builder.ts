@@ -3,14 +3,15 @@ import { rc, fill } from "./rankI18n";
 import type { Locale } from "./types";
 
 /**
- * 커스텀 로봇 설계실.
+ * 커스텀 로봇 설계실 — 부위별 파츠 조립.
  *
- * 파츠마다 출력·가반하중·가동시간·원가 계수를 두고, 고른 조합으로 공학 스펙을 계산한다.
- * 계산은 모두 이 파일에서만 하므로 화면과 복사 카드의 숫자가 어긋나지 않는다.
+ * 머리 · 몸통 · 팔 · 다리 · 컬러를 하나씩 고르면 미리보기 그림이 그 자리에서 바뀌고,
+ * 힘·지능·속도·인기 네 가지 스탯과 예상 스펙이 함께 다시 계산된다.
+ * 계산은 모두 이 파일에서만 하므로 화면·복사 카드의 숫자가 어긋나지 않는다.
  * 여기 숫자는 설계 놀이용 가정값이며 실제 제품 스펙·견적이 아니다.
  */
 
-export type SlotId = "purpose" | "head" | "arm" | "mobility" | "finish";
+export type SlotId = "head" | "body" | "arm" | "leg" | "color";
 
 export type Part = {
   id: string;
@@ -19,20 +20,16 @@ export type Part = {
   need: number;
   /** lib/rankI18n.ts 의 문구 키 */
   labelKey: string;
-  /** 출력 kW 가산 */
-  power: number;
-  /** 기본 가반하중 kg 가산 */
-  payload: number;
-  /** 가반하중 배수 */
-  payloadMul: number;
-  /** 가동시간 배수 */
-  runtimeMul: number;
-  /** 원가(USD) */
+  emoji: string;
+  /** 스탯 가산 (0~40) */
+  strength: number;
+  brain: number;
+  speed: number;
+  charm: number;
+  /** 예상 원가(USD) 가산 */
   cost: number;
-  /** 출력·가동시간 배수(외장재) */
-  powerMul: number;
-  /** 화면 강조색 */
-  accent: string;
+  /** 컬러 파츠만: 실제 색 */
+  hex?: string;
 };
 
 const P = (
@@ -40,71 +37,97 @@ const P = (
   slot: SlotId,
   need: number,
   labelKey: string,
-  accent: string,
-  over: Partial<Part> = {},
+  emoji: string,
+  stats: Partial<Pick<Part, "strength" | "brain" | "speed" | "charm">> = {},
+  cost = 0,
+  hex?: string,
 ): Part => ({
   id,
   slot,
   need,
   labelKey,
-  accent,
-  power: 0,
-  payload: 0,
-  payloadMul: 1,
-  runtimeMul: 1,
-  cost: 0,
-  powerMul: 1,
-  ...over,
+  emoji,
+  strength: 0,
+  brain: 0,
+  speed: 0,
+  charm: 0,
+  cost,
+  hex,
+  ...stats,
 });
 
 export const PARTS: Part[] = [
-  /* 용도 — 모든 등급에서 선택 가능 */
-  P("home", "purpose", 6, "bPurposeHome", "#4fe6ff", { powerMul: 0.8, payloadMul: 0.8, runtimeMul: 1.15, cost: 0 }),
-  P("store", "purpose", 6, "bPurposeStore", "#4fe6ff", { powerMul: 1.0, payloadMul: 1.0, runtimeMul: 1.0, cost: 0 }),
-  P("factory", "purpose", 6, "bPurposeFactory", "#4fe6ff", { powerMul: 1.35, payloadMul: 1.6, runtimeMul: 0.9, cost: 0 }),
-  P("survey", "purpose", 6, "bPurposeSurvey", "#4fe6ff", { powerMul: 1.1, payloadMul: 1.1, runtimeMul: 1.5, cost: 0 }),
-  P("pet", "purpose", 6, "bPurposePet", "#4fe6ff", { powerMul: 0.6, payloadMul: 0.4, runtimeMul: 1.3, cost: 0 }),
+  /* ── 머리 (6) ── */
+  P("visor", "head", 6, "bHeadVisor", "🤖", { brain: 8, charm: 4 }, 400),
+  P("pet", "head", 6, "bHeadPet", "🐱", { charm: 16, brain: 4 }, 300),
+  P("antenna", "head", 6, "bHeadAntenna", "📡", { brain: 12, speed: 4 }, 500),
+  P("goggle", "head", 4, "bHeadGoggle", "🕶️", { brain: 10, speed: 8 }, 1500),
+  P("crown", "head", 3, "bHeadCrown", "👑", { charm: 18, brain: 10 }, 2600),
+  P("commander", "head", 2, "bHeadCommander", "🎖️", { brain: 16, strength: 8 }, 3800),
 
-  /* 헤드 · 비전 */
-  P("ai", "head", 6, "bHeadAI", "#4fe6ff", { power: 0.35, runtimeMul: 1.0, cost: 1200 }),
-  P("lidar", "head", 5, "bHeadLidar", "#8ec2ff", { power: 0.25, runtimeMul: 1.0, cost: 1800 }),
-  P("screen", "head", 3, "bHeadScreen", "#b48cff", { power: 0.6, runtimeMul: 0.95, cost: 2600 }),
+  /* ── 몸통 (6) ── */
+  P("slim", "body", 6, "bBodySlim", "🧍", { speed: 10, brain: 4 }, 600),
+  P("round", "body", 6, "bBodyRound", "🏠", { charm: 12, brain: 6 }, 500),
+  P("tank", "body", 6, "bBodyTank", "🛡️", { strength: 24 }, 900),
+  P("reactor", "body", 4, "bBodyReactor", "⚛️", { brain: 16, strength: 8 }, 2400),
+  P("armor", "body", 3, "bBodyArmor", "🦾", { strength: 18, charm: 6 }, 3200),
+  P("capsule", "body", 2, "bBodyCapsule", "🥚", { charm: 14, brain: 12 }, 3600),
 
-  /* 매니퓰레이터 */
-  P("grip", "arm", 6, "bArmGrip", "#4fe6ff", { power: 0.4, payload: 5, runtimeMul: 1.0, cost: 1600 }),
-  P("dual", "arm", 4, "bArmDual", "#4ff0b0", { power: 1.1, payload: 25, runtimeMul: 0.92, cost: 5400 }),
-  P("tip", "arm", 2, "bArmTip", "#b48cff", { power: 0.3, payload: 3, runtimeMul: 1.05, cost: 6800 }),
+  /* ── 팔 (6) ── */
+  P("hand", "arm", 6, "bArmHand", "✋", { brain: 6, charm: 4 }, 400),
+  P("tool", "arm", 6, "bArmTool", "🔧", { brain: 10, speed: 4 }, 600),
+  P("lift", "arm", 6, "bArmLift", "🏗️", { strength: 20 }, 800),
+  P("claw", "arm", 4, "bArmClaw", "🦀", { strength: 10, speed: 8 }, 1600),
+  P("blaster", "arm", 3, "bArmBlaster", "🔫", { strength: 16, speed: 6 }, 2600),
+  P("shield", "arm", 2, "bArmShield", "🛡️", { strength: 14, charm: 8 }, 3400),
 
-  /* 구동부 · 하체 */
-  P("wheel", "mobility", 6, "bMobWheel", "#4fe6ff", { power: 0.5, payloadMul: 1.6, runtimeMul: 1.0, cost: 900 }),
-  P("quad", "mobility", 3, "bMobQuad", "#4ff0b0", { power: 1.6, payloadMul: 1.3, runtimeMul: 1.1, cost: 4800 }),
-  P("biped", "mobility", 4, "bMobBiped", "#ffd77e", { power: 2.2, payloadMul: 1.0, runtimeMul: 0.95, cost: 7200 }),
+  /* ── 다리·이동 (6) ── */
+  P("biped", "leg", 6, "bLegBiped", "🦵", { speed: 10, charm: 4 }, 600),
+  P("wheel", "leg", 6, "bLegWheel", "🛞", { speed: 16 }, 500),
+  P("quad", "leg", 6, "bLegQuad", "🕷️", { speed: 12, strength: 6 }, 900),
+  P("track", "leg", 4, "bLegTrack", "🚜", { strength: 18, speed: 4 }, 1800),
+  P("hover", "leg", 3, "bLegHover", "🛸", { speed: 20, charm: 4 }, 2800),
+  P("spring", "leg", 2, "bLegSpring", "🦘", { speed: 14, charm: 8 }, 3000),
 
-  /* 중량급 · 외장 */
-  P("titanium", "finish", 6, "bFinTitanium", "#9fb7d4", { payload: 2, powerMul: 1.0, cost: 1800 }),
-  P("carbon", "finish", 5, "bFinCarbon", "#6f8fb3", { payload: 1, powerMul: 0.88, cost: 2600 }),
-  P("sapphire", "finish", 3, "bFinSapphire", "#7ec8ff", { payload: 3, powerMul: 0.94, cost: 4200 }),
-  P("gold", "finish", 1, "bFinGold", "#ffd77e", { payload: 4, powerMul: 1.08, cost: 12000 }),
+  /* ── 컬러 (8) ── */
+  P("pearl", "color", 6, "bColPearl", "⚪", { charm: 6 }, 0, "#eef5ff"),
+  P("blue", "color", 6, "bColBlue", "🔵", { charm: 6, brain: 2 }, 0, "#3ea6ff"),
+  P("mint", "color", 6, "bColMint", "🟢", { charm: 8 }, 0, "#43e3b0"),
+  P("gold", "color", 6, "bColGold", "🟡", { charm: 10 }, 0, "#ffd38a"),
+  P("titan", "color", 6, "bColTitan", "🩶", { charm: 4, strength: 2 }, 0, "#b6c8dd"),
+  P("sunset", "color", 5, "bColSunset", "🟠", { charm: 8, speed: 2 }, 0, "#ffab63"),
+  P("crimson", "color", 4, "bColCrimson", "🔴", { charm: 8, strength: 4 }, 0, "#ff6f7d"),
+  P("stealth", "color", 3, "bColStealth", "⚫", { speed: 6, charm: 4 }, 0, "#3b4a63"),
 ];
 
-export const SLOTS: SlotId[] = ["purpose", "head", "arm", "mobility", "finish"];
+export const SLOTS: SlotId[] = ["head", "body", "arm", "leg", "color"];
 
+/** 부위 이름 키 — 화면 제목·요약에서 함께 쓴다. */
 export const SLOT_LABEL: Record<SlotId, string> = {
-  purpose: "bPurpose",
-  head: "bHead",
-  arm: "bArm",
-  mobility: "bMobility",
-  finish: "bFinish",
+  head: "bSlotHead",
+  body: "bSlotBody",
+  arm: "bSlotArm",
+  leg: "bSlotLeg",
+  color: "bSlotColor",
+};
+
+/** 단계 제목 키 */
+export const SLOT_STEP: Record<SlotId, string> = {
+  head: "bStepHead",
+  body: "bStepBody",
+  arm: "bStepArm",
+  leg: "bStepLeg",
+  color: "bStepColor",
 };
 
 export type Parts = Record<SlotId, string>;
 
 export const DEFAULT_PARTS: Parts = {
-  purpose: "store",
-  head: "ai",
-  arm: "grip",
-  mobility: "wheel",
-  finish: "titanium",
+  head: "visor",
+  body: "round",
+  arm: "hand",
+  leg: "wheel",
+  color: "pearl",
 };
 
 export function partOf(slot: SlotId, id: string): Part {
@@ -123,6 +146,135 @@ export function partLabel(part: Part, lang: Locale): string {
   return rc(lang)[part.labelKey] ?? part.id;
 }
 
+/* ── 특별 능력 ─────────────────────────────────────────────── */
+
+export type Ability = {
+  id: string;
+  need: number;
+  labelKey: string;
+  emoji: string;
+  strength: number;
+  brain: number;
+  speed: number;
+  charm: number;
+  cost: number;
+};
+
+const A = (
+  id: string,
+  need: number,
+  labelKey: string,
+  emoji: string,
+  stats: Partial<Pick<Ability, "strength" | "brain" | "speed" | "charm">> = {},
+  cost = 0,
+): Ability => ({
+  id,
+  need,
+  labelKey,
+  emoji,
+  strength: 0,
+  brain: 0,
+  speed: 0,
+  charm: 0,
+  cost,
+  ...stats,
+});
+
+export const ABILITIES: Ability[] = [
+  A("talk", 6, "bAbTalk", "💬", { brain: 18, charm: 6 }, 900),
+  A("strong", 6, "bAbStrong", "💪", { strength: 20 }, 800),
+  A("auto", 6, "bAbAuto", "🧭", { speed: 16, brain: 6 }, 1000),
+  A("emotion", 6, "bAbEmotion", "😊", { charm: 18 }, 600),
+  A("night", 5, "bAbNight", "🌙", { brain: 8, speed: 4 }, 1200),
+  A("charge", 4, "bAbCharge", "⚡", { speed: 8, strength: 4 }, 1100),
+  A("water", 3, "bAbWater", "💧", { strength: 8 }, 1300),
+  A("fly", 2, "bAbFly", "🚀", { speed: 20 }, 2200),
+];
+
+export const MAX_ABILITIES = 3;
+
+export function abilityOf(id: string): Ability | undefined {
+  return ABILITIES.find((ability) => ability.id === id);
+}
+
+export function isAbilityOpen(ability: Ability, userLevel: number): boolean {
+  return userLevel <= ability.need;
+}
+
+export function abilityLabel(ability: Ability, lang: Locale): string {
+  return rc(lang)[ability.labelKey] ?? ability.id;
+}
+
+/* ── 완성 조합 프리셋 ─────────────────────────────────────── */
+
+export type Preset = {
+  id: string;
+  labelKey: string;
+  emoji: string;
+  parts: Parts;
+  abilities: string[];
+};
+
+export const PRESETS: Preset[] = [
+  {
+    id: "home",
+    labelKey: "bPresetHome",
+    emoji: "🏠",
+    parts: { head: "visor", body: "round", arm: "hand", leg: "wheel", color: "pearl" },
+    abilities: ["talk"],
+  },
+  {
+    id: "cargo",
+    labelKey: "bPresetCargo",
+    emoji: "💪",
+    parts: { head: "antenna", body: "tank", arm: "lift", leg: "track", color: "titan" },
+    abilities: ["strong", "auto"],
+  },
+  {
+    id: "pet",
+    labelKey: "bPresetPet",
+    emoji: "🐾",
+    parts: { head: "pet", body: "round", arm: "hand", leg: "quad", color: "mint" },
+    abilities: ["emotion"],
+  },
+  {
+    id: "guardian",
+    labelKey: "bPresetGuardian",
+    emoji: "🚀",
+    parts: { head: "antenna", body: "slim", arm: "tool", leg: "biped", color: "blue" },
+    abilities: ["auto", "talk"],
+  },
+];
+
+export function presetLabel(preset: Preset, lang: Locale): string {
+  return rc(lang)[preset.labelKey] ?? preset.id;
+}
+
+/* ── 스탯 · 스펙 ───────────────────────────────────────────── */
+
+export type Stats = { strength: number; brain: number; speed: number; charm: number };
+
+const STAT_MIN = 8;
+const STAT_MAX = 99;
+
+function clampStat(value: number): number {
+  return Math.max(STAT_MIN, Math.min(STAT_MAX, Math.round(value)));
+}
+
+/** 네 스탯 0~99. 어떤 조합도 최소 8은 나오게 해 그래프가 비지 않는다. */
+export function buildStats(parts: Parts, abilities: string[] = []): Stats {
+  const chosen = SLOTS.map((slot) => partOf(slot, parts[slot]));
+  const picked = abilities.map(abilityOf).filter((a): a is Ability => Boolean(a));
+  const sum = (key: keyof Stats) =>
+    [...chosen, ...picked].reduce((total, part) => total + part[key], 0);
+  return {
+    strength: clampStat(22 + sum("strength")),
+    brain: clampStat(22 + sum("brain")),
+    speed: clampStat(22 + sum("speed")),
+    charm: clampStat(22 + sum("charm")),
+  };
+}
+
 export type Specs = {
   power: number;
   payload: number;
@@ -130,48 +282,58 @@ export type Specs = {
   cost: number;
 };
 
-const BASE_COST = 2500;
-/** 만충 배터리 기준 에너지(kWh 가정). 출력으로 나눠 가동시간을 낸다. */
-const ENERGY_KWH = 6.5;
+const BASE_COST = 3200;
 
-export function buildSpecs(parts: Parts): Specs {
+/** 스탯에서 사람이 읽기 쉬운 스펙 네 가지를 끌어낸다. */
+export function buildSpecs(parts: Parts, abilities: string[] = []): Specs {
+  const stats = buildStats(parts, abilities);
   const chosen = SLOTS.map((slot) => partOf(slot, parts[slot]));
-  const purpose = chosen[0];
-  const finish = chosen[4];
+  const picked = abilities.map(abilityOf).filter((a): a is Ability => Boolean(a));
+  const power = Math.round((0.6 + stats.strength / 30) * 100) / 100;
+  const payload = Math.round(stats.strength * 1.7);
+  const runtime = Math.round((1.6 + (110 - stats.speed) / 22) * 10) / 10;
+  const cost =
+    Math.round(
+      (BASE_COST + chosen.reduce((sum, part) => sum + part.cost, 0) + picked.reduce((sum, a) => sum + a.cost, 0)) /
+        100,
+    ) * 100;
+  return { power, payload, runtime, cost };
+}
 
-  const powerRaw =
-    (0.9 +
-      chosen.reduce((sum, part) => sum + part.power, 0)) *
-    purpose.powerMul *
-    finish.powerMul;
-  const power = Math.max(0.4, powerRaw);
+/** 이 로봇이 잘하는 일 — 가장 높은 스탯 하나로 역할을 고른다. */
+export type RoleId = "home" | "cargo" | "pet" | "guardian" | "patrol";
 
-  const payloadRaw =
-    chosen.reduce((sum, part) => sum + part.payload, 0) *
-      chosen.reduce((mul, part) => mul * part.payloadMul, 1) *
-      purpose.payloadMul;
-  const payload = Math.max(0, payloadRaw);
+export function robotRole(parts: Parts, abilities: string[] = []): RoleId {
+  const stats = buildStats(parts, abilities);
+  const entries: [RoleId, number][] = [
+    ["cargo", stats.strength],
+    ["guardian", stats.brain],
+    ["patrol", stats.speed],
+    ["pet", stats.charm],
+  ];
+  const max = Math.max(...entries.map(([, value]) => value));
+  const min = Math.min(...entries.map(([, value]) => value));
+  if (max - min < 8) return "home";
+  return entries.find(([, value]) => value === max)![0];
+}
 
-  const runtimeRaw =
-    (ENERGY_KWH / power) *
-    chosen.reduce((mul, part) => mul * part.runtimeMul, 1);
-  const runtime = Math.max(0.5, runtimeRaw);
+const ROLE_KEY: Record<RoleId, string> = {
+  home: "bPresetHome",
+  cargo: "bPresetCargo",
+  pet: "bPresetPet",
+  guardian: "bPresetGuardian",
+  patrol: "bRolePatrol",
+};
 
-  const costRaw =
-    (BASE_COST + chosen.reduce((sum, part) => sum + part.cost, 0)) *
-    (0.6 + purpose.payloadMul * 0.4);
-
-  return {
-    power: Math.round(power * 100) / 100,
-    payload: Math.round(payload * 10) / 10,
-    runtime: Math.round(runtime * 10) / 10,
-    cost: Math.round(costRaw / 100) * 100,
-  };
+export function roleLabel(role: RoleId, lang: Locale): string {
+  return rc(lang)[ROLE_KEY[role]] ?? role;
 }
 
 export function accentOf(parts: Parts): string {
-  return partOf("finish", parts.finish).accent;
+  return partOf("color", parts.color).hex ?? "#4aa8ff";
 }
+
+/* ── 저장 · 공유 ───────────────────────────────────────────── */
 
 export type Design = {
   id: string;
@@ -179,9 +341,10 @@ export type Design = {
   /** 저장 시각 ISO 문자열 */
   created: string;
   parts: Parts;
+  abilities: string[];
 };
 
-const DESIGN_KEY = "gr_designs_v1";
+const DESIGN_KEY = "gr_designs_v2";
 
 function isParts(value: unknown): value is Parts {
   if (typeof value !== "object" || value === null) return false;
@@ -204,7 +367,8 @@ export function loadDesigns(): Design[] {
           typeof record.id === "string" &&
           typeof record.name === "string" &&
           typeof record.created === "string" &&
-          isParts(record.parts)
+          isParts(record.parts) &&
+          Array.isArray(record.abilities)
         );
       })
       .slice(0, MAX_DESIGNS);
@@ -222,33 +386,49 @@ export function saveDesigns(designs: Design[]): void {
   }
 }
 
+const NAME_POOL = ["NOVA", "ORION", "ATLAS", "BOLT", "LUNA", "TITAN", "ECHO", "ZETA", "MOMO", "PIXEL", "AERO", "KIRA"];
+
+/** 랜덤 이름 추천 — 언어와 상관없이 읽히는 짧은 이름 + 번호. */
+export function randomName(): string {
+  const base = NAME_POOL[Math.floor(Math.random() * NAME_POOL.length)];
+  const num = Math.floor(Math.random() * 90) + 10;
+  return `${base}-${num}`;
+}
+
 export function autoName(parts: Parts, level: number, lang: Locale): string {
   const copy = rc(lang);
   return fill(copy.bAutoName, {
     lv: level,
-    purpose: partLabel(partOf("purpose", parts.purpose), lang),
+    role: roleLabel(robotRole(parts), lang),
   });
 }
 
 /**
- * 조립 결과 한 줄 특징 — 고른 파츠와 계산된 스펙을 한 문장으로 요약한다.
+ * 조립 결과 한 줄 특징 — 고른 부위와 계산된 스탯을 한 문장으로 요약한다.
  * 화면 카드와 복사 카드가 같은 문장을 쓰도록 여기서만 만든다.
  */
-export function designSummary(parts: Parts, specs: Specs, lang: Locale): string {
+export function designSummary(parts: Parts, stats: Stats, lang: Locale): string {
   const copy = rc(lang);
   return fill(copy.bSummaryTpl ?? "", {
-    purpose: partLabel(partOf("purpose", parts.purpose), lang),
-    mobility: partLabel(partOf("mobility", parts.mobility), lang),
+    head: partLabel(partOf("head", parts.head), lang),
+    body: partLabel(partOf("body", parts.body), lang),
     arm: partLabel(partOf("arm", parts.arm), lang),
-    finish: partLabel(partOf("finish", parts.finish), lang),
-    power: specs.power,
-    payload: specs.payload,
-    runtime: specs.runtime,
+    leg: partLabel(partOf("leg", parts.leg), lang),
+    strength: stats.strength,
+    brain: stats.brain,
+    speed: stats.speed,
+    charm: stats.charm,
   });
 }
 
-export function designJson(design: Design, specs: Specs, lang: Locale): string {
+export function canDoLine(parts: Parts, abilities: string[], lang: Locale): string {
   const copy = rc(lang);
+  return fill(copy.bCanDoTpl ?? "{role}", { role: roleLabel(robotRole(parts, abilities), lang) });
+}
+
+export function designJson(design: Design, specs: Specs, stats: Stats, lang: Locale): string {
+  const copy = rc(lang);
+  const part = (slot: SlotId) => partLabel(partOf(slot, design.parts[slot]), lang);
   return JSON.stringify(
     {
       app: "Global Robot Hub",
@@ -257,12 +437,17 @@ export function designJson(design: Design, specs: Specs, lang: Locale): string {
       id: design.id,
       savedAt: design.created,
       parts: {
-        [copy.bPurpose]: partLabel(partOf("purpose", design.parts.purpose), lang),
-        [copy.bHead]: partLabel(partOf("head", design.parts.head), lang),
-        [copy.bArm]: partLabel(partOf("arm", design.parts.arm), lang),
-        [copy.bMobility]: partLabel(partOf("mobility", design.parts.mobility), lang),
-        [copy.bFinish]: partLabel(partOf("finish", design.parts.finish), lang),
+        [copy.bSlotHead]: part("head"),
+        [copy.bSlotBody]: part("body"),
+        [copy.bSlotArm]: part("arm"),
+        [copy.bSlotLeg]: part("leg"),
+        [copy.bSlotColor]: part("color"),
       },
+      abilities: design.abilities.map((id) => {
+        const ability = abilityOf(id);
+        return ability ? abilityLabel(ability, lang) : id;
+      }),
+      stats,
       specs: {
         powerKW: specs.power,
         payloadKg: specs.payload,
@@ -276,19 +461,31 @@ export function designJson(design: Design, specs: Specs, lang: Locale): string {
   );
 }
 
-export function designCard(design: Design, specs: Specs, lang: Locale, level: number): string {
+export function designCard(design: Design, specs: Specs, stats: Stats, lang: Locale, level: number): string {
   const copy = rc(lang);
   const part = (slot: SlotId) => partLabel(partOf(slot, design.parts[slot]), lang);
+  const abilities = design.abilities
+    .map((id) => {
+      const ability = abilityOf(id);
+      return ability ? abilityLabel(ability, lang) : id;
+    })
+    .join(" · ");
   return [
     `⚡ ${design.name}`,
-    `GLOBAL ROBOT · ${fill(copy.bAutoName, { lv: level, purpose: part("purpose") })}`,
-    designSummary(design.parts, specs, lang),
+    `GLOBAL ROBOT · ${fill(copy.bAutoName, { lv: level, role: roleLabel(robotRole(design.parts, design.abilities), lang) })}`,
+    canDoLine(design.parts, design.abilities, lang),
     "",
-    `${copy.bPurpose}  ${part("purpose")}`,
-    `${copy.bHead}  ${part("head")}`,
-    `${copy.bArm}  ${part("arm")}`,
-    `${copy.bMobility}  ${part("mobility")}`,
-    `${copy.bFinish}  ${part("finish")}`,
+    `${copy.bSlotHead}  ${part("head")}`,
+    `${copy.bSlotBody}  ${part("body")}`,
+    `${copy.bSlotArm}  ${part("arm")}`,
+    `${copy.bSlotLeg}  ${part("leg")}`,
+    `${copy.bSlotColor}  ${part("color")}`,
+    `${copy.bAbilityTitle}  ${abilities || "-"}`,
+    "",
+    `${copy.bStatPower}  ${stats.strength}`,
+    `${copy.bStatBrain}  ${stats.brain}`,
+    `${copy.bStatSpeed}  ${stats.speed}`,
+    `${copy.bStatCharm}  ${stats.charm}`,
     "",
     `${copy.bPower}  ${specs.power} kW`,
     `${copy.bPayload}  ${specs.payload} kg`,

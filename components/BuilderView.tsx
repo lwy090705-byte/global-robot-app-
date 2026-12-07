@@ -2,27 +2,42 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  ABILITIES,
   DEFAULT_PARTS,
+  MAX_ABILITIES,
+  PRESETS,
   SLOTS,
   SLOT_LABEL,
+  SLOT_STEP,
+  abilityLabel,
+  abilityOf,
+  accentOf,
   autoName,
   buildSpecs,
+  buildStats,
+  canDoLine,
   designCard,
   designJson,
   designKey,
   designSummary,
+  isAbilityOpen,
   isPartOpen,
   loadDesigns,
-  partOf,
   partLabel,
+  partOf,
   partsInSlot,
+  presetLabel,
+  randomName,
+  robotRole,
+  roleLabel,
   saveDesigns,
   type Design,
   type Parts,
   type SlotId,
+  type Stats,
 } from "@/lib/builder";
 import { t } from "@/lib/i18n";
-import { MAX_DESIGNS, formatPoints } from "@/lib/rank";
+import { MAX_DESIGNS, RANKS, formatPoints } from "@/lib/rank";
 import { fill, rc } from "@/lib/rankI18n";
 import type { Locale } from "@/lib/types";
 import RobotBlueprint from "./RobotBlueprint";
@@ -33,13 +48,6 @@ type Props = {
   onBack: () => void;
   onToast: (message: string) => void;
 };
-
-/** 3단계로 묶은 파츠 슬롯 — 번호와 쉬운 라벨로 순서를 알려 준다. */
-const STEPS: { title: string; hint: string; slots: SlotId[] }[] = [
-  { title: "bStep1", hint: "bStep1Hint", slots: ["purpose", "mobility"] },
-  { title: "bStep2", hint: "bStep2Hint", slots: ["head", "arm"] },
-  { title: "bStep3", hint: "bStep3Hint", slots: ["finish"] },
-];
 
 async function writeClipboard(text: string): Promise<boolean> {
   try {
@@ -67,20 +75,29 @@ async function writeClipboard(text: string): Promise<boolean> {
   }
 }
 
-/** 커스텀 로봇 설계실 — 3단계 파츠 조합, 실시간 공학 스펙, 로컬 격납고. */
+/** 등급 번호 → 그 등급이 열리는 포인트 (잠금 조건 표시용) */
+const NEED_POINTS: Record<number, number> = Object.fromEntries(RANKS.map((rank) => [rank.level, rank.need]));
+
+/**
+ * 커스텀 로봇 설계실 — 부위별 파츠를 고르면 미리보기가 바로 조립된다.
+ * 머리 · 몸통 · 팔 · 다리 · 컬러 · 특별 능력 · 이름 순서로 누구나 쉽게 만든다.
+ */
 export default function BuilderView({ lang, onBack, onToast }: Props) {
   const copy = rc(lang);
   const rank = useRank();
   const level = rank.level;
 
   const [parts, setParts] = useState<Parts>(DEFAULT_PARTS);
+  const [abilities, setAbilities] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [designs, setDesigns] = useState<Design[]>([]);
   const [ready, setReady] = useState(false);
 
-  const specs = useMemo(() => buildSpecs(parts), [parts]);
-  const accent = useMemo(() => partOf("finish", parts.finish).accent, [parts.finish]);
-  const summary = useMemo(() => designSummary(parts, specs, lang), [parts, specs, lang]);
+  const stats = useMemo(() => buildStats(parts, abilities), [parts, abilities]);
+  const specs = useMemo(() => buildSpecs(parts, abilities), [parts, abilities]);
+  const accent = useMemo(() => accentOf(parts), [parts]);
+  const summary = useMemo(() => designSummary(parts, stats, lang), [parts, stats, lang]);
+  const canDo = useMemo(() => canDoLine(parts, abilities, lang), [parts, abilities, lang]);
   const displayName = name.trim() || autoName(parts, level, lang);
 
   useEffect(() => {
@@ -96,6 +113,37 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     }
     setParts((prev) => ({ ...prev, [slot]: id }));
   };
+
+  const toggleAbility = (id: string) => {
+    const ability = abilityOf(id);
+    if (!ability) return;
+    if (!isAbilityOpen(ability, level)) {
+      onToast(fill(copy.bLockedWhy, { n: ability.need }));
+      return;
+    }
+    setAbilities((prev) => {
+      if (prev.includes(id)) return prev.filter((item) => item !== id);
+      if (prev.length >= MAX_ABILITIES) {
+        onToast(fill(copy.bPickCount, { n: MAX_ABILITIES }));
+        return prev;
+      }
+      return [...prev, id];
+    });
+  };
+
+  const applyPreset = (presetId: string) => {
+    const preset = PRESETS.find((item) => item.id === presetId);
+    if (!preset) return;
+    setParts({ ...preset.parts });
+    setAbilities(preset.abilities.filter((id) => isPartOpenColorSafe(id, level)));
+    onToast(presetLabel(preset, lang));
+  };
+
+  /** 프리셋 능력 중 잠긴 것은 빼고 넣는다. */
+  function isPartOpenColorSafe(id: string, userLevel: number): boolean {
+    const ability = abilityOf(id);
+    return ability ? isAbilityOpen(ability, userLevel) : false;
+  }
 
   const persist = (next: Design[]) => {
     setDesigns(next);
@@ -113,6 +161,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
       name: trimmed || autoName(parts, level, lang),
       created: new Date().toISOString(),
       parts: { ...parts },
+      abilities: [...abilities],
     };
     persist([design, ...designs]);
     setName("");
@@ -121,29 +170,42 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
   };
 
   const copyJson = async () => {
-    const target = designs[0] ?? {
+    const target: Design = designs[0] ?? {
       id: "draft",
       name: displayName,
       created: new Date().toISOString(),
       parts,
+      abilities,
     };
-    const ok = await writeClipboard(designJson(target, specs, lang));
+    const ok = await writeClipboard(
+      designJson(target, buildSpecs(target.parts, target.abilities), buildStats(target.parts, target.abilities), lang),
+    );
     onToast(ok ? copy.bCopied : copy.bCopyFail);
   };
 
   const copyCard = async () => {
-    const target = designs[0] ?? {
+    const target: Design = designs[0] ?? {
       id: "draft",
       name: displayName,
       created: new Date().toISOString(),
       parts,
+      abilities,
     };
-    const ok = await writeClipboard(designCard(target, specs, lang, level));
+    const ok = await writeClipboard(
+      designCard(
+        target,
+        buildSpecs(target.parts, target.abilities),
+        buildStats(target.parts, target.abilities),
+        lang,
+        level,
+      ),
+    );
     onToast(ok ? copy.bCopied : copy.bCopyFail);
   };
 
   const loadDesign = (design: Design) => {
     setParts({ ...design.parts });
+    setAbilities([...design.abilities]);
     setName(design.name);
     onToast(copy.bLoad);
   };
@@ -175,18 +237,53 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
         <div className="bldLevelNote">
           {level > 1 ? fill(copy.bLevelNote, { cur: level, next: level - 1 }) : copy.pMax}
         </div>
-        <p className="bldLockHint">🔒 {copy.bLockedHint}</p>
 
+        {/* ── 원터치 빠른 시작 ── */}
+        <div className="bldPresets">
+          <div className="bldPresetHead">
+            <b>⚡ {copy.bPresetTitle}</b>
+            <span>{copy.bPresetHint}</span>
+          </div>
+          <div className="bldPresetRow">
+            {PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                className="bldPresetBtn"
+                onClick={() => applyPreset(preset.id)}
+              >
+                <span aria-hidden="true">{preset.emoji}</span>
+                {presetLabel(preset, lang)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* ── 미리보기 + 결과 ── */}
         <div className="bldStage">
           <RobotBlueprint parts={parts} accent={accent} />
 
           <div className="bldResult">
             <div className="bldResultHead">
-              <span className="bldResultKicker">{copy.bResultTitle}</span>
-              <b>{displayName}</b>
+              <span>{copy.bResultTitle}</span>
+              <b>
+                <i className="bldNameDot" style={{ background: accent }} aria-hidden="true" />
+                {displayName}
+              </b>
             </div>
-            <p className="bldSummary">{summary}</p>
-            <p className="bldResultLead">{copy.bResultLead}</p>
+
+            <p className="bldCanDo">
+              <span>{copy.bCanDo}</span>
+              {canDo}
+            </p>
+
+            <div className="bldStats">
+              <StatBar label={copy.bStatPower} value={stats.strength} icon="💪" color="#ff9a5c" />
+              <StatBar label={copy.bStatBrain} value={stats.brain} icon="🧠" color="#7fb4ff" />
+              <StatBar label={copy.bStatSpeed} value={stats.speed} icon="⚡" color="#4fe0b4" />
+              <StatBar label={copy.bStatCharm} value={stats.charm} icon="💗" color="#ff8fc4" />
+            </div>
+
             <div className="bldSpecs">
               <div className="bldSpec">
                 <span>{copy.bPower}</span>
@@ -214,87 +311,160 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                 <b>${formatPoints(specs.cost)}</b>
               </div>
             </div>
+            <p className="bldSummary">{summary}</p>
           </div>
         </div>
 
-        {STEPS.map((step, stepIndex) => (
-          <div className="bldStep" key={step.title}>
-            <div className="bldStepHead">
-              <span className="bldStepNo" aria-hidden="true">
-                {stepIndex + 1}
-              </span>
-              <div>
-                <b>{copy[step.title]}</b>
-                <span>{copy[step.hint]}</span>
+        {/* ── 부위별 파츠 ── */}
+        {SLOTS.map((slot, index) => {
+          const selected = partOf(slot, parts[slot]);
+          return (
+            <div className="bldStep" key={slot}>
+              <div className="bldStepHead">
+                <span className="bldStepNo" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <div>
+                  <b>{copy[SLOT_STEP[slot]]}</b>
+                  <span>{copy[`${SLOT_STEP[slot]}Hint`]}</span>
+                </div>
               </div>
-            </div>
 
-            {step.slots.map((slot) => {
-              const selected = partOf(slot, parts[slot]);
-              return (
-                <div className="bldSlot" key={slot}>
-                  <div className="bldSlotHead">
-                    <b>{copy[SLOT_LABEL[slot]]}</b>
-                    <span style={{ color: selected.accent }}>{partLabel(selected, lang)}</span>
-                  </div>
-                  <div className="bldOpts">
-                    {partsInSlot(slot).map((part) => {
-                      const open = isPartOpen(part, level);
-                      const on = parts[slot] === part.id;
-                      return (
-                        <button
-                          key={part.id}
-                          type="button"
-                          className={`bldOpt ${on ? "on" : ""} ${open ? "" : "lock"}`}
-                          aria-pressed={on}
-                          aria-disabled={!open}
-                          onClick={() => choose(slot, part.id)}
-                        >
-                          <span className="dot" style={{ background: open ? part.accent : "#5b7290" }} />
-                          <span className="lbl">
-                            {partLabel(part, lang)}
-                            {!open ? (
-                              <em className="need">🔒 {fill(copy.bLockedWhy, { n: part.need })}</em>
-                            ) : null}
-                          </span>
-                          {!open ? null : on ? (
+              <div className="bldSlot">
+                <div className="bldSlotHead">
+                  <b>{copy[SLOT_LABEL[slot]]}</b>
+                  <span style={{ color: slot === "color" ? accent : undefined }}>
+                    {slot === "color" ? (
+                      <>
+                        <i className="bldSwatch" style={{ background: accent }} aria-hidden="true" />
+                      </>
+                    ) : null}
+                    {partLabel(selected, lang)}
+                  </span>
+                </div>
+
+                <div className={`bldOpts ${slot === "color" ? "colors" : ""}`}>
+                  {partsInSlot(slot).map((part) => {
+                    const open = isPartOpen(part, level);
+                    const on = parts[slot] === part.id;
+                    const points = NEED_POINTS[part.need] ?? 0;
+                    return (
+                      <button
+                        key={part.id}
+                        type="button"
+                        className={`bldOpt ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                        aria-pressed={on}
+                        disabled={!open}
+                        onClick={() => choose(slot, part.id)}
+                      >
+                        <span className="bldOptIco" aria-hidden="true">
+                          {slot === "color" ? (
+                            <i className="bldSwatch big" style={{ background: part.hex }} />
+                          ) : (
+                            part.emoji
+                          )}
+                        </span>
+                        <span className="lbl">{partLabel(part, lang)}</span>
+                        {open ? (
+                          on ? (
                             <span className="ck" aria-hidden="true">
                               ✓
                             </span>
-                          ) : null}
-                        </button>
-                      );
-                    })}
-                  </div>
+                          ) : null
+                        ) : (
+                          <span className="need">
+                            🔒 LV.{part.need} · {formatPoints(points)}P
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
+              </div>
+            </div>
+          );
+        })}
+
+        {/* ── 특별 능력 ── */}
+        <div className="bldStep">
+          <div className="bldStepHead">
+            <span className="bldStepNo" aria-hidden="true">
+              {SLOTS.length + 1}
+            </span>
+            <div>
+              <b>{copy.bStepAbility}</b>
+              <span>{copy.bAbilityHint}</span>
+            </div>
+            <em className="bldPickCount">{fill(copy.bPickCount, { n: abilities.length })}</em>
+          </div>
+
+          <div className="bldAbilities">
+            {ABILITIES.map((ability) => {
+              const open = isAbilityOpen(ability, level);
+              const on = abilities.includes(ability.id);
+              const points = NEED_POINTS[ability.need] ?? 0;
+              return (
+                <button
+                  key={ability.id}
+                  type="button"
+                  className={`bldAbility ${on ? "on" : ""} ${open ? "" : "lock"}`}
+                  aria-pressed={on}
+                  disabled={!open}
+                  onClick={() => toggleAbility(ability.id)}
+                >
+                  <span aria-hidden="true">{ability.emoji}</span>
+                  {abilityLabel(ability, lang)}
+                  {open ? null : (
+                    <em>
+                      🔒 LV.{ability.need} · {formatPoints(points)}P
+                    </em>
+                  )}
+                </button>
               );
             })}
           </div>
-        ))}
+        </div>
 
-        <div className="bldSave">
-          <label className="bldName">
-            <span>{copy.bNameLabel}</span>
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={`${copy.bNamePh} · ${displayName}`}
-              maxLength={28}
-              autoComplete="off"
-            />
-          </label>
-          <div className="bldBtns">
-            <button type="button" className="btn bldPrimary" onClick={save}>
-              ⤓ {copy.bSave}
-            </button>
-            <button type="button" className="btn bldGhost" onClick={copyJson}>
-              {copy.bCopyJson}
-            </button>
-            <button type="button" className="btn bldGhost" onClick={copyCard}>
-              {copy.bCopyText}
-            </button>
+        {/* ── 이름 짓기 ── */}
+        <div className="bldStep">
+          <div className="bldStepHead">
+            <span className="bldStepNo" aria-hidden="true">
+              {SLOTS.length + 2}
+            </span>
+            <div>
+              <b>{copy.bStepName}</b>
+              <span>{copy.bStepNameHint}</span>
+            </div>
           </div>
-          <p className="bldNote">{copy.bDailyNote}</p>
+
+          <div className="bldSave">
+            <label className="bldName">
+              <span>{copy.bNameLabel}</span>
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={`${copy.bNamePh} · ${displayName}`}
+                maxLength={28}
+                autoComplete="off"
+              />
+            </label>
+            <button type="button" className="btn bldRandom" onClick={() => setName(randomName())}>
+              🎲 {copy.bRandom}
+            </button>
+
+            <div className="bldBtns">
+              <button type="button" className="btn bldPrimary" onClick={save}>
+                ⤓ {copy.bSave}
+              </button>
+              <button type="button" className="btn bldGhost" onClick={copyJson}>
+                {copy.bCopyJson}
+              </button>
+              <button type="button" className="btn bldGhost" onClick={copyCard}>
+                {copy.bCopyText}
+              </button>
+            </div>
+            <p className="bldNote">{copy.bDailyNote}</p>
+          </div>
         </div>
 
         <div className="bldShare" role="note">
@@ -314,7 +484,8 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
         ) : (
           <ul className="bldList">
             {designs.map((design) => {
-              const itemSpecs = buildSpecs(design.parts);
+              const itemStats: Stats = buildStats(design.parts, design.abilities);
+              const itemRole = robotRole(design.parts, design.abilities);
               return (
                 <li key={design.id}>
                   <div className="bldItemTop">
@@ -322,11 +493,12 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                     <span>{fill(copy.bSavedAt, { date: fmtDate(design.created) })}</span>
                   </div>
                   <div className="bldItemSpecs">
-                    <span>{itemSpecs.power} kW</span>
-                    <span>{itemSpecs.payload} kg</span>
-                    <span>{itemSpecs.runtime} h</span>
-                    <span>${formatPoints(itemSpecs.cost)}</span>
+                    <span>💪 {itemStats.strength}</span>
+                    <span>🧠 {itemStats.brain}</span>
+                    <span>⚡ {itemStats.speed}</span>
+                    <span>💗 {itemStats.charm}</span>
                   </div>
+                  <p className="bldItemRole">{roleLabel(itemRole, lang)}</p>
                   <div className="bldItemBtns">
                     <button type="button" onClick={() => loadDesign(design)}>
                       {copy.bLoad}
@@ -343,6 +515,31 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
       </section>
 
       <p className="bldNote foot">{copy.bCostNote}</p>
+    </div>
+  );
+}
+
+function StatBar({
+  label,
+  value,
+  icon,
+  color,
+}: {
+  label: string;
+  value: number;
+  icon: string;
+  color: string;
+}) {
+  return (
+    <div className="bldStat">
+      <span className="bldStatLbl">
+        <i aria-hidden="true">{icon}</i>
+        {label}
+      </span>
+      <span className="bldStatTrack">
+        <i style={{ width: `${value}%`, background: color }} />
+      </span>
+      <b>{value}</b>
     </div>
   );
 }
