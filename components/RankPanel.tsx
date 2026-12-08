@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { RANKS, STREAK_LEN, formatPoints, streakSlot } from "@/lib/rank";
 import { fill, rankName, rc } from "@/lib/rankI18n";
 import { dailyQuiz } from "@/lib/quiz";
+import { mc } from "@/lib/missionI18n";
 import type { Locale } from "@/lib/types";
 import { useRank } from "./RankProvider";
 
@@ -12,6 +13,7 @@ type Props = {
   lang: Locale;
   onClose: () => void;
   onDesign: () => void;
+  onMission: () => void;
   onOpenReport: () => void;
   onToast: (message: string) => void;
 };
@@ -20,7 +22,7 @@ type Outcome = { correct: boolean; timeout: boolean } | null;
 
 const QUIZ_SECONDS = 10;
 
-export default function RankPanel({ lang, onClose, onDesign, onOpenReport, onToast }: Props) {
+export default function RankPanel({ lang, onClose, onDesign, onMission, onOpenReport, onToast }: Props) {
   const copy = rc(lang);
   const ui = useRank();
   const { rank, next, pct } = ui.progress;
@@ -287,6 +289,9 @@ export default function RankPanel({ lang, onClose, onDesign, onOpenReport, onToa
 
           <button type="button" className="btn mrkDesignBtn" onClick={onDesign}>
             🔧 {copy.deckBuildRobot}
+          </button>
+          <button type="button" className="btn mrkDesignBtn mission" onClick={onMission}>
+            🛰 {mc(lang).msnTitle}
           </button>
           <p className="mrkNote foot">{copy.pointsNote}</p>
         </div>

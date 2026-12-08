@@ -169,7 +169,14 @@ export function gearNeed(styleId: StyleId, gearId: GearId): number {
   return ADVANCED_NEED[index - 5] ?? 3;
 }
 
-export function isGearOpen(styleId: StyleId, gear: GearType, userLevel: number): boolean {
+export function isGearOpen(
+  styleId: StyleId,
+  gear: GearType,
+  userLevel: number,
+  unlocked: string[] = [],
+): boolean {
+  /* 포인트로 미리 해금한 장비(미션 출동소)는 등급과 상관없이 열린다. */
+  if (unlocked.includes(`${styleId}-${gear.id}`)) return true;
   return userLevel <= gearNeed(styleId, gear.id);
 }
 
@@ -524,7 +531,6 @@ export function designJson(design: Design, specs: Specs, stats: Stats, lang: Loc
       robot: robotLabel(robotOf(design.robot), lang),
       style: styleLabel(styleOf(design.style), lang),
       gear: gearLabel(gearOf(design.gear), lang),
-      color: colorLabel(colorOf(design.color), lang),
       stats,
       specs: {
         powerKW: specs.power,
@@ -549,7 +555,6 @@ export function designCard(design: Design, specs: Specs, stats: Stats, lang: Loc
     `${copy.bStepRobot}  ${robotLabel(robotOf(design.robot), lang)}`,
     `${copy.bStyleName}  ${styleLabel(styleOf(design.style), lang)}`,
     `${copy.bGearName}  ${gearLabel(gearOf(design.gear), lang)}`,
-    `${copy.bSlotColor}  ${colorLabel(colorOf(design.color), lang)}`,
     "",
     `${copy.bStatPowerOut}  ${stats.power}`,
     `${copy.bStatArmor}  ${stats.armor}`,

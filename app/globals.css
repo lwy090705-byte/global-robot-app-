@@ -11773,3 +11773,1045 @@ body:has(.bd3) .siteFooter {
     margin-top: 3px;
   }
 }
+
+/* ══════════════════════════════════════════════════════════
+   미션 출동소 (Mission Dispatch)
+   ══════════════════════════════════════════════════════════ */
+
+.msn {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 14px) 0 22px;
+  color: var(--text);
+}
+
+.msnTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.msnBack {
+  appearance: none;
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 205, 255, 0.36);
+  background: rgba(9, 30, 58, 0.72);
+  color: #dff1ff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.msnHead {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.msnKicker {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #7fd4ff;
+}
+
+.msnHead h1 {
+  margin: 2px 0 0;
+  font-size: clamp(17px, 4.6vw, 23px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msnWallet {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 223, 154, 0.5);
+  background: linear-gradient(180deg, rgba(80, 62, 24, 0.6), rgba(38, 30, 14, 0.7));
+  color: #ffe9bb;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.msnWallet b {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.msnWallet i {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.msnLead {
+  margin: 9px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.msnSec {
+  color: #e9f6ff;
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: 18px;
+  border: 1px solid rgba(140, 205, 255, 0.24);
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(40, 96, 168, 0.34), transparent 62%),
+    linear-gradient(180deg, rgba(10, 30, 56, 0.82), rgba(6, 20, 38, 0.88));
+  box-shadow: 0 14px 30px rgba(2, 12, 28, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.msnSecHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.msnSecHead.sub {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(140, 205, 255, 0.16);
+}
+
+.msnSecHead h2 {
+  margin: 0;
+  color: #f4fbff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.msnSecHead > span {
+  font-size: 10px;
+  color: #a9c8e6;
+  line-height: 1.35;
+}
+
+/* ── 슬롯 ── */
+.msnSlots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
+  gap: 9px;
+}
+
+.msnSlot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 11px;
+  border-radius: 15px;
+  border: 1px dashed rgba(120, 200, 255, 0.34);
+  background: linear-gradient(180deg, rgba(12, 38, 70, 0.78), rgba(6, 20, 38, 0.86));
+  color: #eaf7ff;
+  font-family: inherit;
+  text-align: left;
+}
+
+.msnSlot.empty,
+.msnSlot.buy {
+  cursor: pointer;
+  align-items: flex-start;
+}
+
+.msnSlot.empty:active,
+.msnSlot.buy:active {
+  transform: scale(0.994);
+}
+
+.msnSlotTag {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #8fc8ff;
+  text-transform: uppercase;
+}
+
+.msnSlotPlus {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+  color: #8fe9ff;
+  text-shadow: 0 0 14px rgba(92, 234, 255, 0.5);
+}
+
+.msnSlot.empty b,
+.msnSlot.buy b {
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.msnSlotGo {
+  font-size: 10px;
+  font-weight: 800;
+  color: #7fe4ff;
+}
+
+.msnSlot.live {
+  border-style: solid;
+  border-color: rgba(120, 210, 255, 0.4);
+  background:
+    radial-gradient(110% 90% at 50% 0%, rgba(42, 112, 190, 0.4), transparent 68%),
+    linear-gradient(180deg, rgba(10, 32, 60, 0.95), rgba(5, 18, 34, 0.95));
+}
+
+.msnSlot.live.done {
+  border-color: rgba(92, 243, 185, 0.66);
+  box-shadow: 0 0 0 1px rgba(92, 243, 185, 0.24), 0 12px 26px rgba(3, 30, 24, 0.5);
+}
+
+.msnSlotBody {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.msnSlotPic {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid rgba(130, 205, 255, 0.32);
+  background: radial-gradient(circle at 50% 30%, rgba(52, 130, 210, 0.5), rgba(4, 14, 28, 0.9) 72%);
+}
+
+.msnSlotText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.msnSlotText b {
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msnSlotMission {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #ffe6b5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msnSlotState {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9fe7ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.msnSlot.live.done .msnSlotState {
+  color: #7dffc8;
+}
+
+.msnBar {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(120, 190, 255, 0.16);
+}
+
+.msnBar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3f8bff, #5ceaff);
+  box-shadow: 0 0 10px rgba(92, 234, 255, 0.6);
+  transition: width 0.4s linear;
+}
+
+.msnSlot.live.done .msnBar i {
+  background: linear-gradient(90deg, #1fbf82, #7dffc8);
+  box-shadow: 0 0 10px rgba(92, 243, 185, 0.6);
+}
+
+.msnSlotFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.msnReward {
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffe1a6;
+}
+
+.msnClaim {
+  appearance: none;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 200, 255, 0.3);
+  background: rgba(12, 36, 66, 0.9);
+  color: #9dc6e8;
+  cursor: default;
+}
+
+.msnClaim.on {
+  border-color: rgba(92, 243, 185, 0.7);
+  background: linear-gradient(180deg, #1fbf82, #14795a);
+  color: #03170f;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(92, 243, 185, 0.4);
+}
+
+.msnSlot.full {
+  align-items: center;
+  justify-content: center;
+  border-style: solid;
+  border-color: rgba(120, 200, 255, 0.2);
+  color: var(--dim2);
+  text-align: center;
+}
+
+.msnTip {
+  margin: 8px 2px 0;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: #9fbcd8;
+}
+
+/* ── 미션 목록 ── */
+.msnMissions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 8px;
+}
+
+.msnMission {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(140, 205, 255, 0.18);
+  background: rgba(8, 26, 50, 0.6);
+}
+
+.msnMissionIcon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 17px;
+  background: radial-gradient(circle at 50% 30%, rgba(70, 150, 230, 0.5), rgba(6, 20, 38, 0.9) 75%);
+  border: 1px solid rgba(130, 205, 255, 0.26);
+}
+
+.msnMissionText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.msnMissionText b {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #f4fbff;
+}
+
+.msnMissionText > span {
+  font-size: 10px;
+  line-height: 1.4;
+  color: #c2dcf5;
+}
+
+.msnMissionTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.msnMissionTags i {
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 205, 255, 0.24);
+  background: rgba(16, 48, 86, 0.7);
+  color: #b9e6ff;
+}
+
+.msnMissionTags i.fit {
+  border-color: rgba(255, 223, 154, 0.4);
+  background: rgba(60, 46, 14, 0.55);
+  color: #ffe1a6;
+}
+
+/* ── 포인트 사용처 ── */
+.msnStyleTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-bottom: 2px;
+}
+
+.msnStyleTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.msnStyleTabs button {
+  appearance: none;
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 205, 255, 0.3);
+  background: rgba(10, 32, 60, 0.8);
+  color: #cfe8ff;
+  cursor: pointer;
+}
+
+.msnStyleTabs button.on {
+  border-color: rgba(92, 234, 255, 0.8);
+  background: linear-gradient(180deg, rgba(51, 134, 214, 0.9), rgba(24, 78, 140, 0.9));
+  color: #f2fbff;
+  box-shadow: 0 0 14px rgba(92, 234, 255, 0.24);
+}
+
+.msnGears,
+.msnUpgrades {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr));
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.msnGear,
+.msnUpgrade {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(140, 205, 255, 0.18);
+  background: rgba(8, 26, 50, 0.62);
+}
+
+.msnGear.open {
+  border-color: rgba(92, 243, 185, 0.4);
+  background: rgba(8, 38, 34, 0.55);
+}
+
+.msnGearPic,
+.msnDesignPic {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(130, 205, 255, 0.28);
+  background: radial-gradient(circle at 50% 30%, rgba(52, 130, 210, 0.45), rgba(4, 14, 28, 0.9) 72%);
+}
+
+.msnGearText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.msnGearText b {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #f4fbff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msnGearText span {
+  font-size: 9px;
+  color: #a8c6e2;
+}
+
+.msnGearBtn {
+  appearance: none;
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 223, 154, 0.55);
+  background: linear-gradient(180deg, rgba(92, 70, 24, 0.9), rgba(52, 38, 12, 0.9));
+  color: #ffe9bb;
+  cursor: pointer;
+}
+
+.msnGearOn {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 900;
+  color: #7dffc8;
+}
+
+.msnDesignCta {
+  appearance: none;
+  width: 100%;
+  margin-top: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px dashed rgba(130, 205, 255, 0.4);
+  background: rgba(10, 32, 60, 0.7);
+  color: #cfeaff;
+  cursor: pointer;
+}
+
+/* ── 출동 준비 시트 ── */
+.msnPickerWrap {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px 10px calc(var(--dock-h) + 10px + env(safe-area-inset-bottom));
+  background: rgba(2, 8, 18, 0.68);
+  backdrop-filter: blur(7px);
+}
+
+.msnPicker {
+  width: min(560px, 100%);
+  max-height: min(84dvh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 13px;
+  border-radius: 20px;
+  border: 1px solid rgba(140, 205, 255, 0.34);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(42, 112, 190, 0.4), transparent 70%),
+    linear-gradient(180deg, #0a2444 0%, #06172c 100%);
+  box-shadow: 0 -10px 40px rgba(2, 10, 24, 0.7);
+}
+
+.msnPickerHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.msnPickerHead b {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.msnPickerHead span {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #8fc8ff;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.msnPickerX {
+  margin-left: auto;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 205, 255, 0.36);
+  background: rgba(8, 26, 50, 0.8);
+  color: #dff1ff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.msnPickerLabel {
+  margin: 10px 0 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8fc8ff;
+}
+
+.msnDesignRow {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.msnDesignPick {
+  position: relative;
+  appearance: none;
+  flex: 0 0 auto;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px;
+  border-radius: 12px;
+  border: 1px solid rgba(140, 205, 255, 0.24);
+  background: rgba(8, 26, 50, 0.72);
+  color: #e8f6ff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.msnDesignPick.on {
+  border-color: rgba(92, 234, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(92, 234, 255, 0.4), 0 8px 18px rgba(2, 20, 40, 0.5);
+}
+
+.msnDesignPick .msnDesignPic {
+  width: 100%;
+  height: 68px;
+  margin-bottom: 3px;
+}
+
+.msnDesignPick b {
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msnDesignPick > span:not(.msnDesignPic) {
+  max-width: 100%;
+  font-size: 8.5px;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msnDesignPick i {
+  font-style: normal;
+  font-size: 8px;
+  color: var(--dim2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.msnFit {
+  font-style: normal;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(60, 46, 14, 0.8);
+  color: #ffe1a6;
+  border: 1px solid rgba(255, 223, 154, 0.4);
+}
+
+.msnMissionRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 96px), 1fr));
+  gap: 6px;
+}
+
+.msnMissionPick {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 5px;
+  border-radius: 11px;
+  border: 1px solid rgba(140, 205, 255, 0.22);
+  background: rgba(8, 26, 50, 0.72);
+  color: #e8f6ff;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.msnMissionPick.on {
+  border-color: rgba(92, 234, 255, 0.8);
+  background: linear-gradient(180deg, rgba(40, 108, 180, 0.7), rgba(12, 40, 72, 0.8));
+}
+
+.msnMissionPick i {
+  font-style: normal;
+  font-size: 15px;
+}
+
+.msnMissionPick b {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.msnMissionPick span {
+  font-size: 8.5px;
+  color: var(--dim2);
+}
+
+.msnNoDesign {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px dashed rgba(130, 205, 255, 0.35);
+  background: rgba(8, 26, 50, 0.6);
+}
+
+.msnNoDesign p {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+
+.msnNoDesign button {
+  appearance: none;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(130, 205, 255, 0.4);
+  background: rgba(16, 52, 92, 0.9);
+  color: #dff1ff;
+  cursor: pointer;
+}
+
+.msnPickerFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(140, 205, 255, 0.18);
+}
+
+.msnPickerEta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.msnPickerEta span {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8fc8ff;
+}
+
+.msnPickerEta b {
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffe1a6;
+  line-height: 1.1;
+}
+
+.msnPickerEta i {
+  font-style: normal;
+  font-size: 9px;
+  color: var(--dim2);
+}
+
+.msnPickerBtns {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.msnPickerBtns button {
+  appearance: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 9px 14px;
+  border-radius: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.msnPickerBtns .cancel {
+  border: 1px solid rgba(140, 205, 255, 0.3);
+  background: rgba(8, 26, 50, 0.8);
+  color: #cfe8ff;
+}
+
+.msnPickerBtns .go {
+  border: 1px solid rgba(92, 234, 255, 0.7);
+  background: linear-gradient(180deg, #2f9be0, #165f9c);
+  color: #f4fcff;
+  box-shadow: 0 8px 20px rgba(6, 44, 80, 0.6);
+}
+
+.msnPickerBtns .go:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── 홈 배너 ── */
+.msnBanner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 13px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(110, 210, 255, 0.34);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(60, 170, 255, 0.24), transparent 60%),
+    linear-gradient(122deg, rgba(16, 58, 104, 0.95) 0%, rgba(9, 28, 56, 0.95) 60%, rgba(14, 44, 82, 0.95) 100%);
+  color: #e8f5ff;
+  text-align: left;
+  font-family: inherit;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 16px 34px rgba(2, 12, 28, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.msnBanner.ready {
+  border-color: rgba(92, 243, 185, 0.6);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(60, 220, 170, 0.24), transparent 60%),
+    linear-gradient(122deg, rgba(12, 62, 82, 0.95) 0%, rgba(8, 30, 50, 0.95) 60%, rgba(10, 50, 74, 0.95) 100%);
+}
+
+.msnBanner:active {
+  transform: scale(0.996);
+}
+
+.msnBannerGlow {
+  position: absolute;
+  top: -70px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(92, 234, 255, 0.3), transparent 68%);
+  pointer-events: none;
+}
+
+.msnBannerIcon {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  font-size: 21px;
+  border: 1px solid rgba(150, 225, 255, 0.4);
+  background: radial-gradient(circle at 50% 30%, rgba(60, 140, 220, 0.7), rgba(6, 22, 42, 0.9) 76%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.msnBannerIcon em {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #03170f;
+  background: #7dffc8;
+  box-shadow: 0 0 10px rgba(92, 243, 185, 0.7);
+}
+
+.msnBannerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.msnBannerKicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #7fd4ff;
+}
+
+.msnBannerKicker i {
+  font-style: normal;
+  letter-spacing: 0;
+  font-size: 9px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 223, 154, 0.4);
+  background: rgba(60, 46, 14, 0.55);
+  color: #ffe1a6;
+}
+
+.msnBannerText > b {
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.msnBannerBody {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #c6e4ff;
+}
+
+.msnBannerStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.msnBannerStats i {
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 205, 255, 0.24);
+  background: rgba(10, 34, 62, 0.7);
+  color: #b9e6ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.msnBannerStats i.on {
+  border-color: rgba(92, 243, 185, 0.5);
+  background: rgba(8, 44, 34, 0.7);
+  color: #7dffc8;
+}
+
+.msnBannerCta {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #7fe4ff;
+}
+
+.msnBannerCta em {
+  font-style: normal;
+}
+
+/* 출동(미션) 버튼 색 */
+.mrkAct.mission {
+  border-color: rgba(255, 223, 154, 0.4);
+  background: linear-gradient(180deg, rgba(92, 70, 24, 0.8), rgba(48, 36, 12, 0.85));
+  color: #ffe9bb;
+}
+
+.mrkAct.mission span {
+  color: #ffd27a;
+}
+
+.mrkDesignBtn.mission {
+  margin-top: 6px;
+  border-color: rgba(255, 223, 154, 0.45);
+  background: linear-gradient(180deg, rgba(92, 70, 24, 0.9), rgba(48, 36, 12, 0.9));
+  color: #ffe9bb;
+}
+
+/* 설계실 하단 도크: 카테고리 3종 */
+.bd3MobGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+  .msn {
+    padding-top: calc(env(safe-area-inset-top) + 10px);
+  }
+
+  .msnSec {
+    padding: 11px;
+    border-radius: 16px;
+  }
+
+  .msnSlots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .msnBanner {
+    flex-direction: row;
+  }
+
+  .msnBannerText > b {
+    font-size: 13.5px;
+  }
+
+  .msnPickerFoot {
+    flex-wrap: wrap;
+  }
+
+  .msnPickerBtns {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .msnPickerBtns button {
+    flex: 1 1 0;
+    text-align: center;
+  }
+}

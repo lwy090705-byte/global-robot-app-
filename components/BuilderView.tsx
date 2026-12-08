@@ -3,15 +3,12 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import {
-  COLORS,
+  DEFAULT_COLOR,
   ROBOTS,
-  accentOf,
   autoName,
   buildSpecs,
   buildStats,
   canDoLine,
-  colorLabel,
-  colorOf,
   designCard,
   designCode,
   designJson,
@@ -20,7 +17,6 @@ import {
   gearNeed,
   gearOf,
   gearsFor,
-  isColorOpen,
   isGearOpen,
   isRobotOpen,
   isStyleOpen,
@@ -31,12 +27,12 @@ import {
   styleLabel,
   styleOf,
   stylesFor,
-  type ColorId,
   type Design,
   type GearId,
   type RobotId,
   type StyleId,
 } from "@/lib/builder";
+import { loadMissionState } from "@/lib/missions";
 import { DEFAULT_GEAR, DEFAULT_STYLE, SIGNATURE, hasRender, resolveLoadout } from "@/lib/renders";
 import { t } from "@/lib/i18n";
 import { MAX_DESIGNS, RANKS, formatPoints } from "@/lib/rank";
@@ -83,10 +79,10 @@ void NEED_POINTS;
 
 const STEPS = ["bStepRobot", "bStepStyle", "bStepGear", "bStepDone"] as const;
 
-/** 모바일 하단 선택창 — 기종 · 스타일 · 장비 · 컬러 */
-type MobileSheet = "none" | "type" | "style" | "gear" | "color";
+/** 모바일 하단 선택창 — 기종 · 스타일 · 장비 */
+type MobileSheet = "none" | "type" | "style" | "gear";
 /** PC 오른쪽 레일 탭 */
-type RailTab = "style" | "gear" | "color";
+type RailTab = "style" | "gear";
 
 const STAT_LABEL_KEY: Record<string, string> = {
   power: "bStatPowerOut",
@@ -112,8 +108,9 @@ function topStatOf(item: { power: number; armor: number; mobility: number; ai: n
 /**
  * 커스텀 로봇 설계실 — 영화 CG급 완성 렌더 매칭.
  *
- * 기종을 고르고, 신체·장갑 스타일과 장착 장비를 바꾸면 그 조합에 맞는 완성 로봇
- * 렌더가 홀로그램 스캔과 함께 바뀐다. 컬러는 같은 렌더에 메탈릭 틴트를 입힌다.
+ * 기종을 고르고, 신체·장갑 스타일과 장착 장비를 바꾸면 그 조합의 시그니처 컬러
+ * 에디션이 홀로그램 스캔과 함께 바뀐다. 색을 고르는 단계는 없앴다 — 장비마다
+ * 자기 색이 이미 그림에 들어 있다.
  */
 export default function BuilderView({ lang, onBack, onToast }: Props) {
   const copy = rc(lang);
@@ -123,7 +120,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
   const [robot, setRobot] = useState<RobotId>("humanoid");
   const [style, setStyle] = useState<StyleId>(DEFAULT_STYLE.humanoid);
   const [gear, setGear] = useState<GearId>(DEFAULT_GEAR.humanoid);
-  const [color, setColor] = useState<string>(COLORS[0].id);
   const [name, setName] = useState("");
   const [designs, setDesigns] = useState<Design[]>([]);
   const [ready, setReady] = useState(false);
@@ -134,22 +130,24 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
   const [rail, setRail] = useState<RailTab>("style");
   const [sheet, setSheet] = useState<"none" | "spec" | "hangar">("none");
   const [mSheet, setMSheet] = useState<MobileSheet>("none");
+  /* 미션 출동소에서 포인트로 미리 해금한 장비 키(`${style}-${gear}`) */
+  const [unlocked, setUnlocked] = useState<string[]>([]);
 
   const stats = useMemo(() => buildStats(robot, style, gear), [robot, style, gear]);
   const specs = useMemo(() => buildSpecs(robot, style, gear), [robot, style, gear]);
-  const accent = useMemo(() => accentOf(color), [color]);
+  const accent = "#5ceaff";
   const canDo = useMemo(() => canDoLine(robot, style, gear, lang), [robot, style, gear, lang]);
   const displayName = name.trim() || autoName(robot, level, lang);
   const baseRobot = robotOf(robot);
   const baseStyle = styleOf(style);
   const baseGear = gearOf(gear);
-  const suit = colorOf(color);
 
   const robotStyles = useMemo(() => stylesFor(), []);
   const styleGears = useMemo(() => gearsFor(baseStyle.id), [baseStyle.id]);
 
   useEffect(() => {
     setDesigns(loadDesigns());
+    setUnlocked(loadMissionState().unlocked);
     setReady(true);
   }, []);
 
@@ -204,7 +202,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
 
   const chooseGear = (id: GearId) => {
     const next = gearOf(id);
-    if (!isGearOpen(style, next, level)) {
+    if (!isGearOpen(style, next, level, unlocked)) {
       onToast(fill(copy.bLockedWhy, { n: gearNeed(style, next.id) }));
       return;
     }
@@ -215,21 +213,10 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     bump();
   };
 
-  const pickColor = (id: string) => {
-    const next = colorOf(id);
-    if (!isColorOpen(next, level)) {
-      onToast(fill(copy.bLockedWhy, { n: next.need }));
-      return;
-    }
-    setColor(id);
-    bump();
-  };
-
   const reset = () => {
     setRobot("humanoid");
     setStyle(DEFAULT_STYLE.humanoid);
     setGear(DEFAULT_GEAR.humanoid);
-    setColor(COLORS[0].id);
     setName("");
     setCompleted(false);
     setCard(null);
@@ -255,7 +242,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
       robot,
       style,
       gear,
-      color: colorOf(color).id,
+      color: DEFAULT_COLOR,
     };
     persist([design, ...designs]);
     const earned = rank.award();
@@ -268,13 +255,13 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
   };
 
   const draftDesign = (): Design => ({
-    id: designCode(robot, style, gear, colorOf(color).id),
+    id: designCode(robot, style, gear, DEFAULT_COLOR),
     name: displayName,
     created: new Date().toISOString(),
     robot,
     style,
     gear,
-    color: colorOf(color).id,
+    color: DEFAULT_COLOR,
   });
 
   const assemble = () => {
@@ -322,7 +309,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
     setRobot(design.robot);
     setStyle(design.style);
     setGear(design.gear);
-    setColor(design.color);
     setName(design.name);
     setCompleted(true);
   };
@@ -364,7 +350,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
           onClick={() => chooseStyle(item.id)}
         >
           <span className="bd3PickPic">
-            <RobotRender robot={baseRobot.id} style={item.id} gear="none" color={color} variant="thumb" />
+            <RobotRender robot={baseRobot.id} style={item.id} gear="none" variant="thumb" />
             {open ? null : <em aria-hidden="true">🔒</em>}
           </span>
           <b>{styleLabel(item, lang)}</b>
@@ -378,7 +364,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
 
   const renderGearCards = () =>
     styleGears.map((item) => {
-      const open = isGearOpen(style, item, level);
+      const open = isGearOpen(style, item, level, unlocked);
       const on = gear === item.id;
       const top = topStatOf(item);
       return (
@@ -391,7 +377,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
           onClick={() => chooseGear(item.id)}
         >
           <span className="bd3PickPic">
-            <RobotRender robot={baseRobot.id} style={style} gear={item.id} color={color} variant="thumb" />
+            <RobotRender robot={baseRobot.id} style={style} gear={item.id} variant="thumb" />
             {open ? null : <em aria-hidden="true">🔒</em>}
           </span>
           <b>
@@ -401,27 +387,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
             +{copy[STAT_LABEL_KEY[top.key]]} {top.value}
           </span>
           {on ? <em className="bd3PickOn">{copy.bEquipped}</em> : open ? null : <em className="bd3PickLock">LV.{gearNeed(style, item.id)}</em>}
-        </button>
-      );
-    });
-
-  const renderColorCards = () =>
-    COLORS.map((item) => {
-      const open = isColorOpen(item, level);
-      const on = color === item.id;
-      return (
-        <button
-          key={item.id}
-          type="button"
-          className={`bd3Color ${on ? "on" : ""} ${open ? "" : "lock"}`}
-          style={{ "--sw": item.hex, "--sw2": item.hex2 } as CSSProperties}
-          disabled={!open}
-          aria-pressed={on}
-          onClick={() => pickColor(item.id)}
-        >
-          <i />
-          <b>{colorLabel(item, lang)}</b>
-          {open ? null : <em>LV.{item.need}</em>}
         </button>
       );
     });
@@ -503,7 +468,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                       robot={item.id}
                       style={SIGNATURE[item.id].style}
                       gear={SIGNATURE[item.id].gear}
-                      color="pearl-cyan"
                       variant="thumb"
                     />
                     {open ? null : <em aria-hidden="true">🔒</em>}
@@ -534,7 +498,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                 robot={baseRobot.id}
                 style={baseStyle.id}
                 gear={baseGear.id}
-                color={color}
                 scan={scan}
                 variant="stage"
               />
@@ -561,33 +524,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               <button type="button" className="bd3More" onClick={() => setSheet("spec")}>
                 ⌄
               </button>
-            </div>
-
-            {/* 컬러 팔레트 — 항상 보이게 */}
-            <div className="bd3Palette">
-              <div className="bd3Swatches" role="group" aria-label={copy.bSlotColor}>
-                {COLORS.map((item) => {
-                  const open = isColorOpen(item, level);
-                  const on = color === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`bd3Sw ${on ? "on" : ""} ${open ? "" : "lock"}`}
-                      style={{ "--sw": item.hex, "--sw2": item.hex2 } as CSSProperties}
-                      aria-label={colorLabel(item, lang)}
-                      aria-pressed={on}
-                      disabled={!open}
-                      onClick={() => pickColor(item.id)}
-                    >
-                      <i />
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="bd3PalHint">
-                {copy.bSlotColor} · {colorLabel(suit, lang)}
-              </p>
             </div>
 
             {/* 스펙 — PC */}
@@ -645,10 +581,10 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
         <aside className="bd3Rail bd3Parts" aria-label={copy.bStepParts}>
           <div className="bd3RailHead">
             <span aria-hidden="true">▤</span>
-            {copy.bTabStyle} · {copy.bTabGear} · {copy.bTabColor}
+            {copy.bTabStyle} · {copy.bTabGear}
           </div>
           <div className="bd3SlotTabs" role="tablist" aria-label={copy.bStepParts}>
-            {(["style", "gear", "color"] as RailTab[]).map((key) => (
+            {(["style", "gear"] as RailTab[]).map((key) => (
               <button
                 key={key}
                 type="button"
@@ -657,7 +593,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                 className={`bd3SlotTab ${rail === key ? "on" : ""}`}
                 onClick={() => setRail(key)}
               >
-                {key === "style" ? copy.bTabStyle : key === "gear" ? copy.bTabGear : copy.bTabColor}
+                {key === "style" ? copy.bTabStyle : copy.bTabGear}
               </button>
             ))}
           </div>
@@ -676,7 +612,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                       onClick={() => chooseStyle(item.id)}
                     >
                       <span className="bd3PartPic">
-                        <RobotRender robot={baseRobot.id} style={item.id} gear="none" color={color} variant="thumb" />
+                        <RobotRender robot={baseRobot.id} style={item.id} gear="none" variant="thumb" />
                         {open ? null : <em aria-hidden="true">🔒</em>}
                       </span>
                       <b>{styleLabel(item, lang)}</b>
@@ -687,7 +623,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               : null}
             {rail === "gear"
               ? styleGears.map((item) => {
-                  const open = isGearOpen(style, item, level);
+                  const open = isGearOpen(style, item, level, unlocked);
                   const on = gear === item.id;
                   return (
                     <button
@@ -699,7 +635,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                       onClick={() => chooseGear(item.id)}
                     >
                       <span className="bd3PartPic">
-                        <RobotRender robot={baseRobot.id} style={style} gear={item.id} color={color} variant="thumb" />
+                        <RobotRender robot={baseRobot.id} style={style} gear={item.id} variant="thumb" />
                         {open ? null : <em aria-hidden="true">🔒</em>}
                       </span>
                       <b>{gearLabel(item, lang)}</b>
@@ -708,33 +644,11 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                   );
                 })
               : null}
-            {rail === "color"
-              ? COLORS.map((item) => {
-                  const open = isColorOpen(item, level);
-                  const on = color === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`bd3Part ${on ? "on" : ""} ${open ? "" : "lock"}`}
-                      aria-pressed={on}
-                      disabled={!open}
-                      onClick={() => pickColor(item.id)}
-                    >
-                      <span className="bd3Sw" style={{ "--sw": item.hex, "--sw2": item.hex2 } as CSSProperties} aria-hidden="true">
-                        <i />
-                      </span>
-                      <b>{colorLabel(item, lang)}</b>
-                      {open ? null : <i className="bd3PartLv">LV.{item.need}</i>}
-                    </button>
-                  );
-                })
-              : null}
           </div>
         </aside>
       </div>
 
-      {/* ── 모바일 하단 도크: 카테고리 2×2 + 액션 ── */}
+      {/* ── 모바일 하단 도크: 카테고리 3종 + 액션 ── */}
       <div className="bd3MobDock">
         <div className="bd3MobGrid">
           <button type="button" className={`bd3MobPart ${mSheet === "type" ? "on" : ""}`} aria-pressed={mSheet === "type"} onClick={() => openMobile("type")}>
@@ -748,10 +662,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
           <button type="button" className={`bd3MobPart ${mSheet === "gear" ? "on" : ""}`} aria-pressed={mSheet === "gear"} onClick={() => openMobile("gear")}>
             <b>{shortLabel(copy.bTabGear)}</b>
             <span>{gearLabel(baseGear, lang)}</span>
-          </button>
-          <button type="button" className={`bd3MobPart ${mSheet === "color" ? "on" : ""}`} aria-pressed={mSheet === "color"} onClick={() => openMobile("color")}>
-            <b>{shortLabel(copy.bSlotColor)}</b>
-            <span>{colorLabel(suit, lang)}</span>
           </button>
         </div>
         <div className="bd3MobTools">
@@ -818,13 +728,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                 >
                   {shortLabel(copy.bTabGear)}
                 </button>
-                <button
-                  type="button"
-                  className={mSheet === "color" ? "on" : ""}
-                  onClick={() => setMSheet("color")}
-                >
-                  {shortLabel(copy.bSlotColor)}
-                </button>
               </div>
               <button type="button" className="bd3DrawerX" aria-label={copy.bCardClose} onClick={() => setMSheet("none")}>
                 ✕
@@ -852,7 +755,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                             robot={item.id}
                             style={SIGNATURE[item.id].style}
                             gear={SIGNATURE[item.id].gear}
-                            color={color}
                             variant="thumb"
                           />
                           {open ? null : <em aria-hidden="true">🔒</em>}
@@ -878,15 +780,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               <>
                 <p className="bd3DrawerTitle">{copy.bGearName}</p>
                 <div className="bd3PickRow gearGrid">{renderGearCards()}</div>
-              </>
-            ) : null}
-
-            {mSheet === "color" ? (
-              <>
-                <p className="bd3DrawerTitle">
-                  {copy.bSlotColor} · {colorLabel(suit, lang)}
-                </p>
-                <div className="bd3ColorGrid">{renderColorCards()}</div>
               </>
             ) : null}
 
@@ -970,11 +863,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                     <i>{copy.bGearName}</i>
                     <b>{gearLabel(baseGear, lang)}</b>
                   </li>
-                  <li>
-                    <i>{copy.bSlotColor}</i>
-                    <b>{colorLabel(suit, lang)}</b>
-                    <em style={{ background: suit.hex }} />
-                  </li>
                 </ul>
                 <div className="bd3SpecBtns">
                   <button type="button" onClick={copyJson}>
@@ -1004,7 +892,6 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                             robot={design.robot}
                             style={design.style}
                             gear={design.gear}
-                            color={design.color}
                             variant="thumb"
                           />
                         </span>

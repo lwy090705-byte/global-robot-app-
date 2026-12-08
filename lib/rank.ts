@@ -44,7 +44,10 @@ const KEEP_DAYS = 60;
 
 export type RankState = {
   v: 1;
+  /** 지금 쓸 수 있는 포인트 — 미션 소비처(장비 해금·슬롯·강화)에 쓰면 줄어든다 */
   points: number;
+  /** 지금까지 모은 누적 포인트 — 등급(LV)은 이 값으로만 오르고, 써도 내려가지 않는다 */
+  earned: number;
   /** 출석한 날짜 키(YYYY-MM-DD), 오래된 것부터 */
   days: string[];
   /** 마지막 출석일 */
@@ -63,6 +66,7 @@ export function emptyRankState(): RankState {
   return {
     v: 1,
     points: 0,
+    earned: 0,
     days: [],
     last: null,
     streak: 0,
@@ -117,7 +121,9 @@ export type RankProgress = {
   remain: number;
 };
 
-export function rankProgress(points: number): RankProgress {
+/** 누적 포인트(earned)로 등급 진행률을 계산한다. 쓰고 남은 잔액(points)과는 별개다. */
+export function rankProgress(earnedPoints: number): RankProgress {
+  const points = earnedPoints;
   const rank = rankFor(points);
   // RANKS는 입문(lv6) → 최고(lv1) 순서이므로 다음 등급은 바로 뒤 원소다.
   const next = RANKS[RANKS.indexOf(rank) + 1] ?? null;
@@ -168,9 +174,13 @@ export function parseRankState(raw: string | null): RankState {
       ? (record.actionDay as Record<string, unknown>)
       : null;
   const last = str(record.last);
+  const points = Math.max(0, Math.floor(num(record.points)));
+  /* 예전 저장본에는 earned가 없다 — 그때까지 모은 포인트를 누적으로 본다. */
+  const earned = Math.max(points, Math.floor(num(record.earned)));
   return {
     v: 1,
-    points: Math.max(0, Math.floor(num(record.points))),
+    points,
+    earned,
     days: days.slice(-KEEP_DAYS),
     last: isDateKey(last) ? last : null,
     streak: Math.max(0, Math.floor(num(record.streak))),
@@ -237,6 +247,7 @@ export function attend(state: RankState, today: string): AttendResult {
     state: {
       ...state,
       points: state.points + earned,
+      earned: state.earned + earned,
       days,
       last: today,
       streak,
@@ -261,7 +272,7 @@ export function submitQuiz(state: RankState, today: string, correct: boolean): Q
   if (quizDoneToday(state, today)) return { state, counted: false, points: 0 };
   const points = correct ? QUIZ_POINTS : 0;
   return {
-    state: { ...state, points: state.points + points, quiz: { date: today, correct } },
+    state: { ...state, points: state.points + points, earned: state.earned + points, quiz: { date: today, correct } },
     counted: true,
     points,
   };
@@ -273,9 +284,30 @@ export function awardAction(state: RankState, today: string): { state: RankState
   if (used >= ACTION_DAILY_CAP) return { state, points: 0 };
   const points = Math.min(ACTION_POINTS, ACTION_DAILY_CAP - used);
   return {
-    state: { ...state, points: state.points + points, actionDay: { date: today, points: used + points } },
+    state: {
+      ...state,
+      points: state.points + points,
+      earned: state.earned + points,
+      actionDay: { date: today, points: used + points },
+    },
     points,
   };
+}
+
+/* ── 포인트 쓰기 (미션 출동소) ─────────────────────────────── */
+
+/** 출동 보상처럼 밖에서 들어온 포인트를 더한다. 등급도 함께 오른다. */
+export function creditPoints(state: RankState, amount: number): RankState {
+  const add = Math.max(0, Math.floor(amount));
+  if (add === 0) return state;
+  return { ...state, points: state.points + add, earned: state.earned + add };
+}
+
+/** 포인트를 쓴다. 모자라면 null. 등급(누적)은 줄지 않는다. */
+export function spendPoints(state: RankState, amount: number): RankState | null {
+  const cost = Math.max(0, Math.floor(amount));
+  if (state.points < cost) return null;
+  return { ...state, points: state.points - cost };
 }
 
 export function useTicket(state: RankState): RankState | null {

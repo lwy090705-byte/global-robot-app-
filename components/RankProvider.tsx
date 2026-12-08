@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import {
   attend as attendFn,
   awardAction,
+  creditPoints,
   dateKey,
   emptyRankState,
   loadRankState,
@@ -11,6 +12,7 @@ import {
   rankFor,
   rankProgress,
   saveRankState,
+  spendPoints,
   submitQuiz,
   useTicket as spendTicket,
   type AttendResult,
@@ -35,6 +37,10 @@ type RankContextValue = {
   award: () => number;
   /** 무료 리포트 열람권 1장 사용. 남은 장이 없으면 false */
   consumeTicket: () => boolean;
+  /** 미션 출동 보상처럼 밖에서 들어온 포인트를 더한다 */
+  credit: (points: number) => void;
+  /** 포인트를 쓴다. 모자라거나 이미 처리 중이면 false */
+  spend: (points: number) => boolean;
 };
 
 const RankContext = createContext<RankContextValue | null>(null);
@@ -94,22 +100,41 @@ export function RankProvider({ children }: { children: ReactNode }) {
     return true;
   }, [state, commit]);
 
+  const credit = useCallback(
+    (points: number) => {
+      commit(creditPoints(state, points));
+    },
+    [state, commit],
+  );
+
+  const spend = useCallback(
+    (points: number) => {
+      const next = spendPoints(state, points);
+      if (!next) return false;
+      commit(next);
+      return true;
+    },
+    [state, commit],
+  );
+
   const value = useMemo<RankContextValue>(() => {
-    const progress = rankProgress(state.points);
+    const progress = rankProgress(state.earned);
     return {
       ready,
       state,
       today,
       progress,
-      level: rankFor(state.points).level,
+      level: rankFor(state.earned).level,
       attended: state.last === today,
       quizDone: quizDoneToday(state, today),
       attend,
       answerQuiz,
       award,
       consumeTicket,
+      credit,
+      spend,
     };
-  }, [ready, state, today, attend, answerQuiz, award, consumeTicket]);
+  }, [ready, state, today, attend, answerQuiz, award, consumeTicket, credit, spend]);
 
   return <RankContext.Provider value={value}>{children}</RankContext.Provider>;
 }

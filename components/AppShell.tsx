@@ -9,6 +9,8 @@ import NewsView from "./NewsView";
 import SavedView, { type SavedSeg } from "./SavedView";
 import SupportView from "./SupportView";
 import BuilderView from "./BuilderView";
+import MissionView from "./MissionView";
+import MissionBanner from "./MissionBanner";
 import RankStrip from "./RankStrip";
 import RankPanel from "./RankPanel";
 import ReportModal from "./ReportModal";
@@ -39,7 +41,7 @@ import { rc } from "@/lib/rankI18n";
 import type { BudgetId } from "@/lib/robots";
 import { LOCALE_CODES, LOCALE_NAMES, LOCALES, isLocale, type CategoryId, type Locale } from "@/lib/types";
 
-type View = "home" | "saved" | "news" | "trend" | "support" | "design";
+type View = "home" | "saved" | "news" | "trend" | "support" | "design" | "missions";
 
 const LANG_KEY = "gr_lang";
 const FAV_KEY = "gr_favs_v1";
@@ -115,7 +117,8 @@ function AppShell() {
       storedView === "news" ||
       storedView === "trend" ||
       storedView === "support" ||
-      storedView === "design"
+      storedView === "design" ||
+      storedView === "missions"
     ) {
       setView(storedView);
     } else if (storedView === "compare") {
@@ -317,7 +320,7 @@ function AppShell() {
   return (
     <>
       <div className="shell">
-        {view !== "design" ? (
+        {view !== "design" && view !== "missions" ? (
         <header className="hero">
           <div className="heroMedia" aria-hidden="true">
             <img
@@ -403,7 +406,7 @@ function AppShell() {
         </header>
         ) : null}
 
-        {view !== "news" && view !== "support" && view !== "design" ? (
+        {view !== "news" && view !== "support" && view !== "design" && view !== "missions" ? (
           <section className="searchBar" aria-label={copy.search}>
             <div className="search">
               <SearchIcon />
@@ -435,6 +438,8 @@ function AppShell() {
             onToast={showToast}
           />
         ) : null}
+
+        {view === "home" ? <MissionBanner lang={lang} onOpen={() => setView("missions")} /> : null}
 
         {view === "home" ? (
           <RentalBanner
@@ -638,6 +643,10 @@ function AppShell() {
           ) : null}
 
           {view === "design" ? <BuilderView lang={lang} onBack={goHome} onToast={showToast} /> : null}
+
+          {view === "missions" ? (
+            <MissionView lang={lang} onBack={goHome} onDesign={() => setView("design")} onToast={showToast} />
+          ) : null}
         </main>
 
         <SiteFooter lang={lang} />
@@ -662,7 +671,7 @@ function AppShell() {
             <button
               key={tab.id}
               type="button"
-              className={`dockTab ${view === tab.id || (tab.id === "home" && view === "design") ? "on" : ""}`}
+              className={`dockTab ${view === tab.id || (tab.id === "home" && (view === "design" || view === "missions")) ? "on" : ""}`}
               onClick={() => setView(tab.id)}
               aria-current={view === tab.id ? "page" : "false"}
             >
@@ -698,6 +707,10 @@ function AppShell() {
           onDesign={() => {
             setRankOpen(false);
             setView("design");
+          }}
+          onMission={() => {
+            setRankOpen(false);
+            setView("missions");
           }}
           onOpenReport={() => setReportOpen(true)}
           onToast={showToast}

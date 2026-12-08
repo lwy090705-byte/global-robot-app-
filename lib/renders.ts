@@ -5,8 +5,8 @@ import type { RobotId } from "./builder";
  *
  * 5스타일(슬림·큐트·에어로·타이탄·스텔스)마다 그 스타일에만 어울리는 장비 10종이
  * 있고, 조합마다 완성 렌더 한 장이 있다(640×960 WebP, public/builder/styles/).
- * 같은 조합의 몸체 실루엣 마스크가 public/builder/masks/ 에 있어, 컬러는 이 마스크로
- * 로봇 몸체에만 입힌다(격납고 배경·바닥 링은 그대로).
+ * 기본형(none)은 오리지널 색, 나머지 9장비 × 5스타일 45장은 장비마다 다른
+ * 시그니처 컬러 에디션으로 구워 두었다 — 화면에서 색을 덧입히지 않고 그림을 그대로 쓴다.
  *
  * 기종(6)은 스탯·이름·기본 스타일을 정하고, 그림은 스타일 × 장비가 정한다.
  */
@@ -59,8 +59,6 @@ export type RobotRender = {
   gear: GearId;
   /** /builder/styles/<id>.webp */
   file: string;
-  /** /builder/masks/<id>.webp — 같은 그림의 로봇 몸체 실루엣 */
-  mask: string;
 };
 
 /** 스타일마다 전용 장비 10종 — 앞 5종은 기본 해제, 뒤 5종은 등급 잠금. */
@@ -85,7 +83,6 @@ function buildRenders(): RobotRender[] {
         style,
         gear,
         file: `/builder/styles/${id}.webp`,
-        mask: `/builder/masks/${id}.webp`,
       });
     }
   }

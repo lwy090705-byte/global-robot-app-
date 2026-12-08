@@ -4,8 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   buildStats,
   canDoLine,
-  colorLabel,
-  colorOf,
   designCode,
   gearLabel,
   gearOf,
@@ -123,7 +121,6 @@ export default function CompletionCard({
   const robotType = robotOf(design.robot);
   const style = styleOf(design.style);
   const gear = gearOf(design.gear);
-  const suit = colorOf(design.color);
 
   const [bootLine, setBootLine] = useState<string | null>(null);
   const [tapping, setTapping] = useState(false);
@@ -232,7 +229,6 @@ export default function CompletionCard({
                 robot={design.robot}
                 style={design.style}
                 gear={design.gear}
-                color={design.color}
                 scan={scanTick}
               />
             </span>
@@ -254,7 +250,7 @@ export default function CompletionCard({
           </button>
 
           <span className="grCardTag">
-            {robotLabel(robotType, lang)} · {colorLabel(suit, lang)}
+            {robotLabel(robotType, lang)} · {gearLabel(gear, lang)}
           </span>
           <span className="grCardTapHint">{copy.bTapRobot}</span>
           <span className={`grCardBoot ${bootLine ? "on" : ""}`} role="status" aria-live="polite">
@@ -274,11 +270,6 @@ export default function CompletionCard({
           <li>
             <i>{copy.bGearName}</i>
             <b>{gearLabel(gear, lang)}</b>
-          </li>
-          <li>
-            <i>{copy.bSlotColor}</i>
-            <b>{colorLabel(suit, lang)}</b>
-            <em className="grCardDot" style={{ background: suit.hex }} />
           </li>
         </ul>
 
