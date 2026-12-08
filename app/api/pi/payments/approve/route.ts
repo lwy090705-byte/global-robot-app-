@@ -25,9 +25,9 @@ function readPaymentId(body: unknown): string {
   return /^[A-Za-z0-9_-]{6,128}$/.test(value) ? value : "";
 }
 
-/** 결제 직후 Pi가 몇백 ms 동안 404(payment_not_found)를 돌려줄 때가 있어 3회까지 다시 조회한다. */
-const NOT_FOUND_ATTEMPTS = 3;
-const NOT_FOUND_DELAY_MS = 500;
+/** 결제 직후 Pi가 몇백 ms 동안 404(payment_not_found)를 돌려줄 때가 있어 5회까지 다시 조회한다 (최대 2.8초 대기). */
+const NOT_FOUND_ATTEMPTS = 5;
+const NOT_FOUND_DELAY_MS = 700;
 
 async function fetchPiPaymentRetrying(paymentId: string) {
   let result = await fetchPiPayment(paymentId);
