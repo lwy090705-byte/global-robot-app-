@@ -12324,6 +12324,7 @@ body:has(.bd3) .siteFooter {
 }
 
 .msnPicker {
+  color: #eaf7ff;
   width: min(560px, 100%);
   max-height: min(84dvh, 720px);
   overflow-y: auto;
