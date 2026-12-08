@@ -10997,6 +10997,15 @@ body:has(.bd3) .siteFooter {
   z-index: 1;
 }
 
+/* 색상만으로는 흰 장갑이 창백해 보여, 같은 마스크로 곱하기를 한 겹 더 얹어 농도를 잡는다 */
+.rrTintDeep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
 .rrBeam,
 .rrVignette {
   z-index: 2;
@@ -11690,5 +11699,23 @@ body:has(.bd3) .siteFooter {
   .bd3PickRow.gearGrid .bd3PickLock {
     font-size: 7.5px;
     padding: 0 4px;
+  }
+}
+
+/* 컬러 18종 — 그리드가 선택창 높이를 넘으면 안에서 스크롤(마지막 줄까지 닿게) */
+@media (max-width: 900px) {
+  .bd3ColorGrid {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 46vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-content: start;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bd3ColorGrid::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -4,9 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "r
 import { createPortal } from "react-dom";
 import {
   COLORS,
-  GEARS,
   ROBOTS,
-  STYLES,
   accentOf,
   autoName,
   buildSpecs,
@@ -19,6 +17,7 @@ import {
   designJson,
   designKey,
   gearLabel,
+  gearNeed,
   gearOf,
   gearsFor,
   isColorOpen,
@@ -38,7 +37,7 @@ import {
   type RobotId,
   type StyleId,
 } from "@/lib/builder";
-import { DEFAULT_GEAR, DEFAULT_STYLE, hasRender, resolveLoadout, stylesOf } from "@/lib/renders";
+import { DEFAULT_GEAR, DEFAULT_STYLE, SIGNATURE, hasRender, resolveLoadout } from "@/lib/renders";
 import { t } from "@/lib/i18n";
 import { MAX_DESIGNS, RANKS, formatPoints } from "@/lib/rank";
 import { fill, rc } from "@/lib/rankI18n";
@@ -146,8 +145,8 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
   const baseGear = gearOf(gear);
   const suit = colorOf(color);
 
-  const robotStyles = useMemo(() => stylesFor(baseRobot.id), [baseRobot.id]);
-  const styleGears = useMemo(() => gearsFor(baseRobot.id, baseStyle.id), [baseRobot.id, baseStyle.id]);
+  const robotStyles = useMemo(() => stylesFor(), []);
+  const styleGears = useMemo(() => gearsFor(baseStyle.id), [baseStyle.id]);
 
   useEffect(() => {
     setDesigns(loadDesigns());
@@ -180,8 +179,8 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
       onToast(fill(copy.bLockedWhy, { n: next.need }));
       return;
     }
-    const nextStyle = stylesOf(id).includes(style) ? style : DEFAULT_STYLE[id];
-    const nextGear = hasRender(id, nextStyle, gear) ? gear : DEFAULT_GEAR[id];
+    const nextStyle = hasRender(style, gear) ? style : DEFAULT_STYLE[id];
+    const nextGear = hasRender(nextStyle, gear) ? gear : DEFAULT_GEAR[id];
     setRobot(id);
     setStyle(nextStyle);
     setGear(nextGear);
@@ -196,7 +195,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
       onToast(fill(copy.bLockedWhy, { n: next.need }));
       return;
     }
-    const fixed = resolveLoadout(baseRobot.id, next.id, gear, "style");
+    const fixed = resolveLoadout(next.id, gear);
     setStyle(fixed.style);
     setGear(fixed.gear);
     setCompleted(false);
@@ -205,11 +204,11 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
 
   const chooseGear = (id: GearId) => {
     const next = gearOf(id);
-    if (!isGearOpen(next, level)) {
-      onToast(fill(copy.bLockedWhy, { n: next.need }));
+    if (!isGearOpen(style, next, level)) {
+      onToast(fill(copy.bLockedWhy, { n: gearNeed(style, next.id) }));
       return;
     }
-    const fixed = resolveLoadout(baseRobot.id, style, next.id, "gear");
+    const fixed = resolveLoadout(style, next.id);
     setStyle(fixed.style);
     setGear(fixed.gear);
     setCompleted(false);
@@ -379,7 +378,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
 
   const renderGearCards = () =>
     styleGears.map((item) => {
-      const open = isGearOpen(item, level);
+      const open = isGearOpen(style, item, level);
       const on = gear === item.id;
       const top = topStatOf(item);
       return (
@@ -401,7 +400,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
           <span className="bd3PickStat">
             +{copy[STAT_LABEL_KEY[top.key]]} {top.value}
           </span>
-          {on ? <em className="bd3PickOn">{copy.bEquipped}</em> : open ? null : <em className="bd3PickLock">LV.{item.need}</em>}
+          {on ? <em className="bd3PickOn">{copy.bEquipped}</em> : open ? null : <em className="bd3PickLock">LV.{gearNeed(style, item.id)}</em>}
         </button>
       );
     });
@@ -502,9 +501,9 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                   <span className="bd3BasePic">
                     <RobotRender
                       robot={item.id}
-                      style={DEFAULT_STYLE[item.id]}
-                      gear="none"
-                      color="pearl"
+                      style={SIGNATURE[item.id].style}
+                      gear={SIGNATURE[item.id].gear}
+                      color="pearl-cyan"
                       variant="thumb"
                     />
                     {open ? null : <em aria-hidden="true">🔒</em>}
@@ -688,7 +687,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
               : null}
             {rail === "gear"
               ? styleGears.map((item) => {
-                  const open = isGearOpen(item, level);
+                  const open = isGearOpen(style, item, level);
                   const on = gear === item.id;
                   return (
                     <button
@@ -704,7 +703,7 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                         {open ? null : <em aria-hidden="true">🔒</em>}
                       </span>
                       <b>{gearLabel(item, lang)}</b>
-                      {open ? null : <i className="bd3PartLv">LV.{item.need}</i>}
+                      {open ? null : <i className="bd3PartLv">LV.{gearNeed(style, item.id)}</i>}
                     </button>
                   );
                 })
@@ -851,8 +850,8 @@ export default function BuilderView({ lang, onBack, onToast }: Props) {
                         <span className="bd3PickPic">
                           <RobotRender
                             robot={item.id}
-                            style={DEFAULT_STYLE[item.id]}
-                            gear="none"
+                            style={SIGNATURE[item.id].style}
+                            gear={SIGNATURE[item.id].gear}
                             color={color}
                             variant="thumb"
                           />

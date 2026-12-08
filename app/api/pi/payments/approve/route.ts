@@ -25,6 +25,20 @@ function readPaymentId(body: unknown): string {
   return /^[A-Za-z0-9_-]{6,128}$/.test(value) ? value : "";
 }
 
+/** 결제 직후 Pi가 몇백 ms 동안 404(payment_not_found)를 돌려줄 때가 있어 3회까지 다시 조회한다. */
+const NOT_FOUND_ATTEMPTS = 3;
+const NOT_FOUND_DELAY_MS = 500;
+
+async function fetchPiPaymentRetrying(paymentId: string) {
+  let result = await fetchPiPayment(paymentId);
+  for (let attempt = 1; attempt < NOT_FOUND_ATTEMPTS; attempt += 1) {
+    if (result.ok || result.error !== "payment_not_found") return result;
+    await new Promise((resolve) => setTimeout(resolve, NOT_FOUND_DELAY_MS));
+    result = await fetchPiPayment(paymentId);
+  }
+  return result;
+}
+
 export async function POST(request: Request) {
   if (!hasPiApiKey()) return fail("pi_api_key_not_configured", 503);
 
@@ -38,7 +52,7 @@ export async function POST(request: Request) {
   const paymentId = readPaymentId(body);
   if (!paymentId) return fail("invalid_payment_id", 400);
 
-  const found = await fetchPiPayment(paymentId);
+  const found = await fetchPiPaymentRetrying(paymentId);
   if (!found.ok) return fail(found.error, found.status);
 
   const check = verifyPiPayment(found.payment);
