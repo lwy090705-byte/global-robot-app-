@@ -11,6 +11,7 @@ import SupportView from "./SupportView";
 import BuilderView from "./BuilderView";
 import MissionView from "./MissionView";
 import MissionBanner from "./MissionBanner";
+import PartnerCard from "./PartnerCard";
 import RankStrip from "./RankStrip";
 import RankPanel from "./RankPanel";
 import ReportModal from "./ReportModal";
@@ -454,6 +455,8 @@ function AppShell() {
             onOpen={() => setView("trend")}
           />
         ) : null}
+
+        {view === "home" ? <PartnerCard lang={lang} /> : null}
 
         {view === "home" ? (
           <section className="controls" aria-label={`${copy.budget} · ${copy.cat}`}>

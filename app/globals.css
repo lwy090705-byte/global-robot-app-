@@ -12815,3 +12815,427 @@ body:has(.bd3) .siteFooter {
     text-align: center;
   }
 }
+
+/* ══════════════════════════════════════════════════════════
+   협력업체 · 제조사 제휴 신청 (Partner & Supplier)
+   ══════════════════════════════════════════════════════════ */
+
+.ptnBanner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(150, 130, 255, 0.4);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(150, 120, 255, 0.16), transparent 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 242, 255, 0.96) 58%, rgba(232, 240, 255, 0.96) 100%);
+  color: #172a4a;
+  text-align: left;
+  font-family: inherit;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(24, 44, 92, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ptnBanner.home:active {
+  transform: scale(0.996);
+}
+
+.ptnBanner.trend {
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 16px;
+}
+
+.ptnGlow {
+  position: absolute;
+  top: -70px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 110, 255, 0.24), transparent 68%);
+  pointer-events: none;
+}
+
+.ptnIcon {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  font-size: 20px;
+  border: 1px solid rgba(150, 130, 255, 0.45);
+  background: linear-gradient(160deg, #ffffff, #e7ecff);
+  box-shadow: 0 6px 14px rgba(70, 60, 140, 0.18), inset 0 1px 0 #fff;
+}
+
+.ptnText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ptnKicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #6a5fd0;
+}
+
+.ptnKicker em {
+  font-style: normal;
+  letter-spacing: 0;
+  font-size: 9px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 100, 230, 0.35);
+  background: rgba(120, 100, 230, 0.1);
+  color: #5a4fc0;
+  white-space: nowrap;
+}
+
+.ptnText > b {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: #14264a;
+}
+
+.ptnBody {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #47608a;
+}
+
+.ptnCta {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #4a3fb8;
+  white-space: nowrap;
+}
+
+.ptnBanner.trend .ptnCta {
+  margin-top: 0;
+  align-self: center;
+}
+
+.ptnCta em {
+  font-style: normal;
+}
+
+/* ── 문의 모달 ── */
+.ptnWrap {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px 10px calc(var(--dock-h) + 10px + env(safe-area-inset-bottom));
+  background: rgba(3, 10, 22, 0.66);
+  backdrop-filter: blur(7px);
+}
+
+.ptnSheet {
+  width: min(560px, 100%);
+  max-height: min(88dvh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(150, 170, 255, 0.34);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(70, 70, 190, 0.35), transparent 70%),
+    linear-gradient(180deg, #0b1f3e 0%, #071528 100%);
+  color: #eaf3ff;
+  box-shadow: 0 -12px 40px rgba(2, 8, 22, 0.72);
+}
+
+.ptnHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.ptnHeadIcon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 17px;
+  border: 1px solid rgba(160, 170, 255, 0.4);
+  background: rgba(40, 52, 110, 0.7);
+}
+
+.ptnHeadText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ptnHeadText b {
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.ptnHeadText span {
+  font-size: 10px;
+  line-height: 1.45;
+  color: #a9c0e0;
+}
+
+.ptnX {
+  flex: 0 0 auto;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(160, 190, 255, 0.36);
+  background: rgba(10, 26, 50, 0.8);
+  color: #e2efff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ptnForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ptnField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  grid-column: span 1;
+}
+
+.ptnField.wide,
+.ptnField:has(textarea),
+.ptnField:nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+.ptnField > span {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #a9c0e0;
+}
+
+.ptnField > span i {
+  font-style: normal;
+  color: #ff9a8a;
+  margin-left: 2px;
+}
+
+.ptnField input,
+.ptnField textarea {
+  width: 100%;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.35;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(140, 175, 235, 0.32);
+  background: rgba(6, 18, 36, 0.86);
+  color: #f0f7ff;
+  resize: vertical;
+  -webkit-appearance: none;
+}
+
+.ptnField input::placeholder,
+.ptnField textarea::placeholder {
+  color: #6f88ab;
+  font-size: 12px;
+}
+
+.ptnField input:focus,
+.ptnField textarea:focus {
+  outline: none;
+  border-color: rgba(140, 150, 255, 0.8);
+  box-shadow: 0 0 0 2px rgba(110, 120, 255, 0.22);
+}
+
+.ptnTypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ptnTypes button {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(140, 175, 235, 0.3);
+  background: rgba(8, 24, 48, 0.8);
+  color: #cfe0f7;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ptnTypes button.on {
+  border-color: rgba(160, 160, 255, 0.9);
+  background: linear-gradient(180deg, rgba(96, 92, 220, 0.9), rgba(56, 50, 150, 0.95));
+  color: #f4f4ff;
+  box-shadow: 0 0 14px rgba(120, 120, 255, 0.28);
+}
+
+.ptnWarn {
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #ffb3a3;
+}
+
+.ptnMail {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px dashed rgba(150, 170, 255, 0.36);
+  background: rgba(10, 24, 48, 0.7);
+}
+
+.ptnMail span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8fa8cc;
+}
+
+.ptnMail b {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #d8e6ff;
+  word-break: break-all;
+  min-width: 0;
+}
+
+.ptnMail button {
+  margin-left: auto;
+  appearance: none;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(150, 170, 255, 0.4);
+  background: rgba(30, 44, 90, 0.8);
+  color: #dfe9ff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ptnMail button.on {
+  border-color: rgba(92, 243, 185, 0.7);
+  background: rgba(10, 60, 46, 0.85);
+  color: #8dffd0;
+}
+
+.ptnNote {
+  margin: 6px 2px 0;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: #91a8c8;
+}
+
+.ptnBtns {
+  display: flex;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.ptnBtns button {
+  appearance: none;
+  flex: 1 1 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 11px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.ptnBtns .cancel {
+  border: 1px solid rgba(150, 175, 235, 0.32);
+  background: rgba(8, 22, 44, 0.8);
+  color: #d5e4fb;
+}
+
+.ptnBtns .go {
+  border: 1px solid rgba(170, 170, 255, 0.8);
+  background: linear-gradient(180deg, #6a62e6, #3f37b4);
+  color: #f7f6ff;
+  box-shadow: 0 10px 22px rgba(30, 24, 110, 0.5);
+}
+
+@media (max-width: 420px) {
+  .ptnBanner {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .ptnIcon {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .ptnText > b {
+    font-size: 13px;
+  }
+
+  .ptnForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ptnField,
+  .ptnField:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  .ptnTypes button {
+    flex: 1 1 44%;
+  }
+
+  .ptnMail button {
+    margin-left: 0;
+    width: 100%;
+  }
+}

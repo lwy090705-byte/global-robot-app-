@@ -10,6 +10,7 @@ import { usePiEnv } from "./PiProvider";
 import RoiCalculator from "./RoiCalculator";
 import RentalBanner from "./RentalBanner";
 import RentalRanking from "./RentalRanking";
+import PartnerCard from "./PartnerCard";
 
 const CARDS: Array<[keyof ReturnType<typeof t>, keyof ReturnType<typeof t>]> = [
   ["trend1T", "trend1B"],
@@ -67,6 +68,8 @@ export default function TrendView({ lang, piPrice, rental, favs, compare, onTogg
         totalLabel={market.rmTotal.replace("{n}", String(rental.wishes.length))}
         wishCount={rental.wishes.length}
       />
+
+      <PartnerCard lang={lang} variant="trend" />
 
       <RentalRanking
         lang={lang}
