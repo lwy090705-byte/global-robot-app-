@@ -11719,3 +11719,57 @@ body:has(.bd3) .siteFooter {
     display: none;
   }
 }
+
+/* 완성 카드 — 긴 언어(독일어·힌디어 등)에서도 360×560 같은 낮은 화면에 잘리지 않게 */
+.grCardStats li span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-height: 640px) {
+  .grCardHead h2 {
+    font-size: 12.5px;
+  }
+
+  .grCardStage {
+    height: clamp(126px, 27vh, 196px);
+    margin: 5px 0;
+  }
+
+  .grCardStats {
+    padding: 4px 7px;
+    margin-bottom: 4px;
+  }
+
+  .grCardStats li {
+    grid-template-columns: 56px minmax(0, 1fr) 18px;
+    font-size: 7.8px;
+    gap: 4px;
+  }
+
+  .grCardParts {
+    margin-bottom: 4px;
+  }
+
+  .grCardParts li {
+    padding: 2px 5px;
+  }
+
+  .grCardCanDo {
+    font-size: 7.8px;
+    padding: 4px 7px;
+    margin-bottom: 4px;
+  }
+
+  .grCardBtns button {
+    padding: 7px 2px;
+    font-size: 8.2px;
+  }
+
+  .grCardNote {
+    font-size: 6.2px;
+    margin-top: 3px;
+  }
+}
