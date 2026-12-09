@@ -11932,8 +11932,9 @@ body:has(.bd3) .siteFooter {
 }
 
 .msnGuideCaret {
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
+  color: #ffd88f;
   transition: transform 0.18s ease;
 }
 
