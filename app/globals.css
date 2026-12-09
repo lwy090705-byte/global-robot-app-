@@ -13447,3 +13447,80 @@ body:has(.bd3) .siteFooter {
     width: 100%;
   }
 }
+
+/* ──────────────────────────────────────────────────────────────
+   리포트 PDF 저장 버튼 · TOP 3 카드 가독성 (2026-12-10)
+   카드 배경은 어두운 네이비를 유지하므로, 밝은 테마의 어두운 글자색
+   덮어쓰기를 이 카드 안에서만 되돌려 대비를 확실히 준다.
+   ────────────────────────────────────────────────────────────── */
+.reportPdfRow {
+  margin-top: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.reportPdfBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.reportPdfBtn:disabled {
+  opacity: 0.72;
+}
+
+.reportSheet .pickTop b {
+  color: #ffffff;
+}
+
+.reportSheet .pickMaker {
+  color: #b3cbe4;
+}
+
+.reportSheet .pickPrice {
+  color: #e8f4ff;
+}
+
+.reportSheet .pickPrice .price {
+  color: #ffd98a;
+}
+
+.reportSheet .pickPrice .price.official {
+  color: #7ef0ff;
+}
+
+.reportSheet .pickPrice .price.undisclosed,
+.reportSheet .pickPrice .price.discontinued {
+  color: #c8dbee;
+}
+
+.reportSheet .pickPrice .price.official .coin {
+  color: #7ef0ff;
+}
+
+.reportSheet .pickReason {
+  color: #e2eefb;
+}
+
+.reportSheet .pickReasons {
+  color: #cfe2f4;
+}
+
+/* 리포트 체크리스트도 어두운 카드 위에 놓이므로 글자·상자를 밝게 (밝은 테마 덮어쓰기 무효화) */
+.reportSheet .checkList li {
+  color: #e6f1fc;
+  background: rgba(9, 30, 58, 0.82);
+  border-color: rgba(120, 200, 255, 0.32);
+}
+
+.reportSheet .checkList .box {
+  border-color: rgba(160, 235, 255, 0.75);
+  background: rgba(20, 60, 120, 0.55);
+}
+
+.reportSheet .checkList.locked li {
+  color: #b8cde2;
+}

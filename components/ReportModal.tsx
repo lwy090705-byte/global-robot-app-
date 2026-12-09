@@ -18,6 +18,7 @@ import {
   type ReportBudget,
   type ReportPurpose,
 } from "@/lib/report";
+import { buildReportPdf, saveBlob } from "@/lib/reportPdf";
 import type { Locale } from "@/lib/types";
 import { usePiEnv } from "./PiProvider";
 
@@ -43,6 +44,8 @@ export default function ReportModal({ lang, onClose, ticketCount = 0, onUseTicke
   const [mounted, setMounted] = useState(false);
   /** 이 화면에서 무료 열람권을 쓴 경우 — 결제 권한과 같은 깊이로 내용을 연다 */
   const [ticketUsed, setTicketUsed] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfFailed, setPdfFailed] = useState(false);
 
   const entitled = canReadReport(pi.entitlements) || ticketUsed;
   const paying = pi.payingProductId === "custom_report_05pi";
@@ -72,6 +75,20 @@ export default function ReportModal({ lang, onClose, ticketCount = 0, onUseTicke
     if (outcome.status === "paid") setMessage("paid");
     else if (outcome.status === "cancelled") setMessage("cancelled");
     else setMessage("failed");
+  };
+
+  /** 리포트를 실제 .pdf 파일로 만들어 기기에 저장한다. */
+  const saveReport = async () => {
+    setPdfFailed(false);
+    setPdfBusy(true);
+    try {
+      const { blob, fileName } = await buildReportPdf({ lang, purpose, budget });
+      saveBlob(blob, fileName);
+    } catch {
+      setPdfFailed(true);
+    } finally {
+      setPdfBusy(false);
+    }
   };
 
   if (!mounted) return null;
@@ -202,6 +219,21 @@ export default function ReportModal({ lang, onClose, ticketCount = 0, onUseTicke
               </li>
             ))}
           </ul>
+
+          {entitled ? (
+            <div className="reportPdfRow">
+              <button
+                type="button"
+                className="btn reportPdfBtn"
+                onClick={() => void saveReport()}
+                disabled={pdfBusy}
+                aria-busy={pdfBusy}
+              >
+                <span aria-hidden="true">⬇</span> {pdfBusy ? ui.piReportPdfBusy : ui.piReportPdf}
+              </button>
+              {pdfFailed ? <div className="payMsg bad">{ui.piReportPdfFail}</div> : null}
+            </div>
+          ) : null}
 
           {!entitled ? (
             <div className="reportCta">
