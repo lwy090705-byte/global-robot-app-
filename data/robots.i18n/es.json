@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Los precios y las especificaciones se comprobaron directamente en las páginas oficiales y las notas de prensa el 4 de diciembre de 2026. Los importes en yenes y euros son conversiones aproximadas solo para el filtro de presupuesto y pueden diferir del importe real. El 07/12/2026 se añadieron cuatro modelos recién anunciados (XPENG IRON, AirZero, Cinnamon 2 y Honghu); los importes en yenes, euros y yuanes también son conversiones de referencia para el filtro de presupuesto.",
+  "checkedNote": "Los precios y especificaciones se verificaron en páginas oficiales y notas de prensa el 4 de diciembre de 2026, e incluyen cuatro robots anunciados el 7 de diciembre de 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu) y dos añadidos el 10 de diciembre de 2026 (Honghu-2, FIGUROBOT NIA). Los importes en yenes, euros y yuanes son conversiones aproximadas solo para el filtro de presupuesto.",
   "robots": {
     "atlas": {
       "tag": "Humanoide eléctrico industrial",
@@ -50,8 +50,8 @@
       "tag": "Robot aspirador con brazo",
       "hl": ["Brazo de 5 ejes que recoge calcetines y zapatillas", "Succión de 22.000 Pa", "Base de lavado con agua a 80 °C"],
       "badge": "Precio oficial · Rebajado",
-      "amount": "$949,99 (PVP $2.599,99)",
-      "note": "Precio de la tienda oficial de Roborock en EE. UU. (confirmado 03-12-2026). El PVP indicado es $2.599,99 y ahora se vende con descuento. Al lanzarse en 2025 el precio recomendado en EE. UU. era $1.999,99.",
+      "amount": "$1.099,99 (PVP $2.599,99)",
+      "note": "Precio de la tienda oficial de Roborock en EE. UU. (confirmado 08-12-2026). El PVP es $2.599,99 y la promoción de $949,99 vigente desde el 19 de noviembre terminó: ahora cuesta $1.099,99. Al lanzarse en 2025 el precio recomendado en EE. UU. era $1.999,99.",
       "specs": { "arm": "OmniGrip de 5 ejes · hasta 300 g", "battery": "6.400 mAh · unas 2 h 15 min", "dock": "Lavado a 80 °C · secado con aire caliente · vaciado automático", "nav": "StarSight 2.0 · LiDAR 3D" },
       "source": "Página de producto de us.roborock.com (confirmado 03-12-2026)"
     },
@@ -138,10 +138,10 @@
     },
     "loona": {
       "tag": "Mascota con ruedas que conversa con GPT",
-      "hl": ["Mascota de expresiones que rueda", "Conversación GPT · ojos ToF 3D", "$404 (PVP $529)"],
+      "hl": ["Mascota de expresiones que rueda", "Conversación GPT · ojos ToF 3D", "$429 (PVP $529)"],
       "badge": "Precio oficial · Rebajado",
       "amount": "$404 (PVP $529)",
-      "note": "Precio promocional de la tienda oficial de KEYi en EE. UU. (confirmado 03-12-2026), en el paquete Premium con base de carga y accesorios de juego. Las funciones GPT son gratuitas hoy, aunque KEYi advierte de que los servicios de IA conectados podrían pasar a ser de pago.",
+      "note": "Precio de la tienda oficial de KEYi en EE. UU. (confirmado 08-12-2026). Pasó de $404 en promoción a $429, con PVP de $529; el paquete Premium incluye base de carga y accesorios de juego. Las funciones GPT son gratuitas hoy, aunque KEYi advierte de que los servicios de IA conectados podrían pasar a ser de pago.",
       "specs": { "weight": "1,1 kg", "display": "Pantalla facial LCD de 2,4 pulgadas", "sensor": "RGB 720p + ToF 3D", "battery": "1.350 mAh · unas 1,5~2 h", "ai": "Conversación GPT · 5 TOPS", "coding": "Programación con Google Blockly" },
       "source": "us.keyirobot.com · guía de precios de keyirobot.com (confirmado 03-12-2026)"
     },
@@ -261,6 +261,24 @@
         "release": "Presentado el 2–3 dic. 2026 · precio y cronograma de producción no revelados"
       },
       "source": "Informes de Sichuan Online · Chuanguan News (verificados el 2–3 dic. 2026)"
+    },
+    "honghu2": {
+      "tag": "Humanoide industrial de 2,05 m, el más alto del mundo",
+      "hl": ["2,05 m de altura · 100 kg · 74 articulaciones", "Carga útil de más de 50 kg · giro de 360° de articulaciones y torso", "Piel electrónica de 0,005 N · precio no publicado"],
+      "badge": "No publicado · B2B",
+      "amount": "Precio no publicado",
+      "note": "Humanoide de cuerpo completo para entornos industriales y de obra, presentado por el Centro de Innovación en Robots Humanoides de Chengdu el 7 de diciembre de 2026. Con 2,05 m afirma ser el humanoide bípedo de tamaño completo más alto del mundo, y su «supercerebro» propio procesa reconocimiento del entorno, actualización de memoria, planificación de tareas y ejecución de extremo a extremo. No tiene relación con el Honghu (虹鹄) doméstico de Changhong: son otra empresa y otro modelo. El precio, los planes de producción y la entrega no se han publicado; la cifra de 150.000 USD que aparece en sitios terceros no es oficial y no se incluyó.",
+      "specs": { "payload": "Más de 50 kg", "move": "Bípedo · rotación omnidireccional MRHD-2M", "sensor": "Piel electrónica 0,005 N · 100.000 sensores/cm² · 1500 Hz", "status": "Precio, producción y entrega sin publicar", "release": "Presentado el 07-12-2026 · industria y obra" },
+      "source": "Global Times · IT之家 · Sichuan Daily (verificado 7–8 dic 2026)"
+    },
+    "figurobot-nia": {
+      "tag": "Robot de sobremesa que conversa con más de 1.000 expresiones",
+      "hl": ["28 cm · 10 grados de libertad (7 rostro + 3 cuello)", "Más de 1.000 expresiones · LLM en la nube y memoria a largo plazo", "¥143.000 IVA incl. · envío en abril de 2027"],
+      "badge": "Precio oficial",
+      "amount": "¥143.000 (IVA incl. · ≈ 930 USD)",
+      "note": "Robot de sobremesa desarrollado por Figurobot Inc. (Hangzhou) y distribuido y operado en Japón por NKT3. Se presentó en Tokio el 7 de diciembre de 2026 y la campaña en GREEN FUNDING abrió ese mismo día: precio de catálogo ¥143.000 con impuestos, con un precio de lanzamiento de ¥89.000 durante 48 horas que terminó el 9 de diciembre de 2026. Los envíos empiezan en abril de 2027 y terminan a finales de junio. La conversación con IA es gratuita los primeros 12 meses (unas 10 horas al mes por cuenta) y después pasa a un plan de pago de unos ¥1.000 al mes; las funciones de IA requieren Wi-Fi.",
+      "specs": { "size": "28 cm con base · cabeza de ≈8 cm", "dof": "10 (rostro 7 + cuello 3)", "camera": "2 MP · 90° de campo de visión", "battery": "5.000 mAh · hasta 5 horas", "voice": "Japonés, inglés y chino", "plan": "Primer año gratis (≈10 h/mes) → luego ≈¥1.000/mes", "release": "Envíos desde abril de 2027 · todos antes de finales de junio" },
+      "source": "Nota de prensa de NKT3 · proyecto 9560 de GREEN FUNDING (verificado 7–8 dic 2026)"
     }
   }
 }

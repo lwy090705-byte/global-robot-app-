@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf den offiziellen Seiten und in Pressemitteilungen geprüft. Yen- und Euro-Beträge sind grobe Umrechnungen nur für den Budgetfilter und können vom tatsächlichen Betrag abweichen. Am 07.12.2026 kamen vier neu angekündigte Modelle hinzu (XPENG IRON, AirZero, Cinnamon 2 und Honghu); Yen-, Euro- und Yuan-Beträge sind ebenfalls nur Referenzumrechnungen für den Budgetfilter.",
+  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf offiziellen Seiten und in Pressemitteilungen geprüft; enthalten sind vier am 7. Dezember 2026 vorgestellte Roboter (XPENG IRON, AirZero, Cinnamon 2, Honghu) und zwei am 10. Dezember 2026 ergänzte (Honghu-2, FIGUROBOT NIA). Yen-, Euro- und Yuan-Beträge sind grobe Umrechnungen nur für den Budgetfilter.",
   "robots": {
     "atlas": {
       "tag": "Industrieller elektrischer Humanoide",
@@ -50,8 +50,8 @@
       "tag": "Saugroboter mit Arm",
       "hl": ["5-Achs-Arm hebt Socken und Hausschuhe auf", "22.000 Pa Saugkraft", "Waschstation mit 80 °C heißem Wasser"],
       "badge": "Offizieller Preis · Rabatt",
-      "amount": "949,99 $ (Listenpreis 2.599,99 $)",
-      "note": "Preis im offiziellen US-Store von Roborock (geprüft 03.12.2026). Als Listenpreis stehen 2.599,99 $, verkauft wird derzeit mit Rabatt. Zum Marktstart 2025 lag die US-Empfehlung bei 1.999,99 $.",
+      "amount": "1.099,99 $ (Listenpreis 2.599,99 $)",
+      "note": "Preis im offiziellen US-Store von Roborock (geprüft 08.12.2026). Listenpreis 2.599,99 $; die Aktion zu 949,99 $, die seit dem 19. November lief, ist beendet, der Preis liegt jetzt bei 1.099,99 $. Zum Marktstart 2025 lag die US-Empfehlung bei 1.999,99 $.",
       "specs": { "arm": "5-Achs-OmniGrip · bis 300 g", "battery": "6.400 mAh · etwa 2 h 15", "dock": "Waschen bei 80 °C · Warmlufttrocknung · automatische Entleerung", "nav": "StarSight 2.0 · 3D-LiDAR" },
       "source": "Produktseite us.roborock.com (geprüft 03.12.2026)"
     },
@@ -138,10 +138,10 @@
     },
     "loona": {
       "tag": "Rollender Begleiter, der mit GPT spricht",
-      "hl": ["Rollender Ausdrucks-Pet", "GPT-Gespräch · 3D-ToF-Augen", "404 $ (Listenpreis 529 $)"],
+      "hl": ["Rollender Ausdrucks-Pet", "GPT-Gespräch · 3D-ToF-Augen", "429 $ (Listenpreis 529 $)"],
       "badge": "Offizieller Preis · Rabatt",
       "amount": "404 $ (Listenpreis 529 $)",
-      "note": "Aktionspreis im offiziellen US-Store von KEYi (geprüft 03.12.2026) für das Premium-Paket mit Ladestation und Spielzubehör. Die GPT-Funktionen sind derzeit kostenlos, doch KEYi weist darauf hin, dass verbundene KI-Dienste kostenpflichtig werden können.",
+      "note": "Preis im offiziellen US-Store von KEYi (geprüft 08.12.2026). Der Aktionspreis von 404 $ ist auf 429 $ gestiegen, Listenpreis 529 $; das Premium-Paket enthält Ladestation und Spielzubehör. Die GPT-Funktionen sind derzeit kostenlos, doch KEYi weist darauf hin, dass verbundene KI-Dienste kostenpflichtig werden können.",
       "specs": { "weight": "1,1 kg", "display": "2,4-Zoll-LCD-Gesicht", "sensor": "720p RGB + 3D-ToF", "battery": "1.350 mAh · etwa 1,5–2 h", "ai": "GPT-Gespräch · 5 TOPS", "coding": "Programmieren mit Google Blockly" },
       "source": "us.keyirobot.com · Preisübersicht keyirobot.com (geprüft 03.12.2026)"
     },
@@ -261,6 +261,24 @@
         "release": "Vorgestellt am 2.–3.12.2026 · Preis und Serienfertigung ungenannt"
       },
       "source": "Sichuan Online · Chuanguan News Berichte (geprüft 02.–03.12.2026)"
+    },
+    "honghu2": {
+      "tag": "2,05 m großer Industrie-Humanoide – der höchste der Welt",
+      "hl": ["2,05 m · 100 kg · 74 Gelenke", "Nutzlast über 50 kg · 360°-Drehung von Gelenken und Torso", "Elektronische Haut mit 0,005 N · Preis nicht veröffentlicht"],
+      "badge": "Nicht veröffentlicht · B2B",
+      "amount": "Preis nicht veröffentlicht",
+      "note": "Ganzkörper-Humanoide für Industrie und Baustellen, am 7. Dezember 2026 vom Chengdu Humanoid Robot Innovation Center vorgestellt. Mit 2,05 m beansprucht er den Höhenrekord unter den vollformatigen zweibeinigen Humanoiden; sein eigenes „Superhirn“ verbindet Umgebungserkennung, Gedächtnisaktualisierung, Aufgabenplanung und Ausführung durchgängig. Er ist nicht mit Changhongs Haushalts-Honghu (虹鹄) verwandt – anderes Unternehmen, anderes Modell. Preis, Produktionsplanung und Liefertermin sind nicht veröffentlicht; die auf Drittseiten genannten 150.000 USD sind kein offizieller Preis und wurden weggelassen.",
+      "specs": { "payload": "Über 50 kg", "move": "Zweibeinig · MRHD-2M omnidirektionale Drehung", "sensor": "Elektronische Haut 0,005 N · 100.000 Sensoren/cm² · 1500 Hz", "status": "Preis, Produktion und Lieferung nicht veröffentlicht", "release": "Vorgestellt am 07.12.2026 · Industrie und Baustellen" },
+      "source": "Global Times · IT之家 · Sichuan Daily (geprüft 7.–8. Dez. 2026)"
+    },
+    "figurobot-nia": {
+      "tag": "Tischroboter, der mit über 1.000 Gesichtsausdrücken spricht",
+      "hl": ["28 cm · 10 Freiheitsgrade (7 Gesicht + 3 Hals)", "Über 1.000 Ausdrücke · Cloud-LLM-Gespräch und Langzeitgedächtnis", "143.000 ¥ inkl. Steuer · Versand ab April 2027"],
+      "badge": "Offizieller Preis",
+      "amount": "143.000 ¥ (inkl. Steuer · ≈ 930 $)",
+      "note": "Tischroboter von Figurobot Inc. (Hangzhou), Vertrieb und Betrieb in Japan durch NKT3. Vorgestellt am 7. Dezember 2026 in Tokio, am selben Tag startete die Kampagne bei GREEN FUNDING: Listenpreis 143.000 ¥ inkl. Steuer, der 48-Stunden-Startpreis von 89.000 ¥ endete am 9. Dezember 2026. Der Versand beginnt im April 2027 und ist Ende Juni abgeschlossen. KI-Gespräche sind die ersten 12 Monate kostenlos (etwa 10 Stunden pro Monat und Konto), danach gilt ein Tarif von rund 1.000 ¥ pro Monat; KI-Funktionen benötigen WLAN.",
+      "specs": { "size": "28 cm mit Sockel · Kopf ≈ 8 cm", "dof": "10 (Gesicht 7 + Hals 3)", "camera": "2 MP · 90° Blickfeld", "battery": "5.000 mAh · bis zu 5 Stunden", "voice": "Japanisch, Englisch, Chinesisch", "plan": "Erstes Jahr kostenlos (≈10 h/Monat) → danach ≈1.000 ¥/Monat", "release": "Versand ab April 2027 · alle bis Ende Juni" },
+      "source": "NKT3-Pressemitteilung · GREEN-FUNDING-Projekt 9560 (geprüft 7.–8. Dez. 2026)"
     }
   }
 }

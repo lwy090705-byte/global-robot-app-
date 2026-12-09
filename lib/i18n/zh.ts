@@ -145,7 +145,7 @@ const zh: Dict = {
     "Atlas 的 2026 年产量已全部分配，特斯拉 Optimus 已在弗里蒙特开始初期量产，Figure 03 主打家庭场景。虽然还不是普通消费者购买的阶段，但企业导入已经以合同形式推进。",
   trend2T: "家用市场分成两条路线",
   trend2B:
-    "从普及型扫机器人，到带机械臂的 Saros Z70（$949.99），再到 $20,000 的家用仿生人 NEO。“清洁工具”和“家务机器人”之间的价格差距是 2026 年的特点。",
+    "从普及型扫机器人，到带机械臂的 Saros Z70（$1,099.99），再到 $20,000 的家用仿生人 NEO。“清洁工具”和“家务机器人”之间的价格差距是 2026 年的特点。",
   trend3T: "谁公开价格，谁不公开",
   trend3B:
     "Unitree、1X、Roborock 在官方商店标价。相反，Atlas、Figure 03、Spot、ANYmal X 和工业机器人都是按报价销售。给按报价销售的产品编一个数字，那一刻就成了假信息。",
@@ -225,14 +225,17 @@ const zh: Dict = {
   piReportKicker: "定制机器人推荐报告",
   piReportHeading: "选择预算和用途，我们为您挑出 TOP 3",
   piReportLead:
-    "基于 2026-12-07 通过官方页面确认的 24 款数据，按用途匹配度和预算计算。不会编造未确认的价格。",
+    "基于 2026-12-10 通过官方页面确认的 26 款数据，按用途匹配度和预算计算。不会编造未确认的价格。",
   piBudgetStep: "预算",
   piPurposeStep: "用途",
   piTop3: "推荐 TOP 3",
   piChecklistTitle: "导入清单",
   piPreviewBadge: "预览",
   piLockedNote: "这是预览。支付后可解锁全部推荐理由和导入清单。",
-  piReportNote: "价格为确认日（2026-12-04，新增 4 款为 2026-12-07）数据，会随卖家、汇率和促销变化。购买前请在厂商官方页面再次确认。",
+  piReportNote: "价格为确认日（2026-12-04，新增 6 款为 2026-12-07 至 10 日）数据，会随卖家、汇率和促销变化。购买前请在厂商官方页面再次确认。",
+  piReportPdf: "保存为 PDF",
+  piReportPdfBusy: "正在生成 PDF…",
+  piReportPdfFail: "无法保存 PDF，请重试。",
   piMatchScore: "匹配度",
   piCmpPremiumHint: "使用高级通行证可同时对比最多 4 台。",
   piCmpPremiumOn: "高级通行证使用中 · 最多对比 4 台",

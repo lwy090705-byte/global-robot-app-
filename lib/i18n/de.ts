@@ -148,7 +148,7 @@ const de: Dict = {
     "Alle Atlas-Einheiten für 2026 sind vergeben, Tesla hat die erste Optimus-Produktion in Fremont gestartet und Figure 03 zielt auf den Haushalt. Noch kein Endkundengeschäft – aber Firmenverträge sind real.",
   trend2T: "Der Haushalt teilt sich",
   trend2B:
-    "Vom Saugroboter mit Arm wie dem Saros Z70 (949,99 $) bis zum Haushaltshumanoiden NEO für 20.000 $. Die Preislücke zwischen „Reinigungswerkzeug“ und „Haushaltsroboter“ prägt 2026.",
+    "Vom Saugroboter mit Arm wie dem Saros Z70 (1.099,99 $) bis zum Haushaltshumanoiden NEO für 20.000 $. Die Preislücke zwischen „Reinigungswerkzeug“ und „Haushaltsroboter“ prägt 2026.",
   trend3T: "Wer einen Preis nennt – und wer nicht",
   trend3B:
     "Unitree, 1X und Roborock nennen Preise. Atlas, Figure 03, Spot, ANYmal X und die meisten Industrieroboter laufen nur über Angebote. Eine Zahl an einen Roboter ohne Listenpreis zu schreiben, macht daraus falsche Daten.",
@@ -231,7 +231,7 @@ const de: Dict = {
   piReportKicker: "Roboterempfehlungs-Report",
   piReportHeading: "Budget und Zweck wählen – wir ranken die Top 3",
   piReportLead:
-    "Berechnet aus 24 Robotern, die am 07.12.2026 auf offiziellen Seiten geprüft wurden, bewertet nach Zweck und Budget. Ungeprüfte Preise werden nicht erfunden.",
+    "Berechnet aus 26 Robotern, die am 10.12.2026 auf offiziellen Seiten geprüft wurden, bewertet nach Zweck und Budget. Ungeprüfte Preise werden nicht erfunden.",
   piBudgetStep: "Budget",
   piPurposeStep: "Zweck",
   piTop3: "Top 3",
@@ -239,7 +239,10 @@ const de: Dict = {
   piPreviewBadge: "Vorschau",
   piLockedNote: "Das ist eine Vorschau. Die Zahlung schaltet alle Begründungen und die Checkliste frei.",
   piReportNote:
-    "Preise Stand 04.12.2026 (die 4 neuen Modelle: 07.12.2026), sie ändern sich mit Händler, Währung und Aktionen. Vor dem Kauf auf der offiziellen Herstellerseite erneut prüfen.",
+    "Preise Stand 04.12.2026 (die 6 neuen Modelle: 07.–10.12.2026), sie ändern sich mit Händler, Währung und Aktionen. Vor dem Kauf auf der offiziellen Herstellerseite erneut prüfen.",
+  piReportPdf: "Als PDF speichern",
+  piReportPdfBusy: "PDF wird erstellt…",
+  piReportPdfFail: "PDF konnte nicht gespeichert werden. Bitte erneut versuchen.",
   piMatchScore: "Passung",
   piCmpPremiumHint: "Mit dem Premium-Pass lassen sich bis zu 4 Roboter gleichzeitig vergleichen.",
   piCmpPremiumOn: "Premium-Pass aktiv · bis zu 4 Roboter",

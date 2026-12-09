@@ -148,7 +148,7 @@ const fr: Dict = {
     "Toutes les unités Atlas de 2026 sont attribuées, Tesla a lancé la production initiale d'Optimus à Fremont et Figure 03 vise la maison. Pas encore de vente au grand public, mais les contrats d'entreprise sont bien réels.",
   trend2T: "La maison se divise en deux",
   trend2B:
-    "Du robot aspirateur à bras comme le Saros Z70 (949,99 $) à l'humanoïde domestique NEO à 20 000 $. L'écart de prix entre « outil de nettoyage » et « robot domestique » définit 2026.",
+    "Du robot aspirateur à bras comme le Saros Z70 (1 099,99 $) à l'humanoïde domestique NEO à 20 000 $. L'écart de prix entre « outil de nettoyage » et « robot domestique » définit 2026.",
   trend3T: "Qui publie un prix, et qui ne le fait pas",
   trend3B:
     "Unitree, 1X et Roborock affichent des prix. Atlas, Figure 03, Spot, ANYmal X et la plupart des robots industriels sont vendus sur devis. Mettre un chiffre sur un robot vendu sur devis en fait une fausse information.",
@@ -231,7 +231,7 @@ const fr: Dict = {
   piReportKicker: "Rapport de recommandation de robots",
   piReportHeading: "Choisissez un budget et un usage : nous classons les 3 meilleurs",
   piReportLead:
-    "Calculé à partir de 24 robots vérifiés sur les pages officielles le 07/12/2026, notés selon l'usage et le budget. Aucun prix non vérifié n'est inventé.",
+    "Calculé à partir de 26 robots vérifiés sur les pages officielles au 10/12/2026, notés selon l'usage et le budget. Aucun prix non vérifié n'est inventé.",
   piBudgetStep: "Budget",
   piPurposeStep: "Usage",
   piTop3: "Top 3",
@@ -239,7 +239,10 @@ const fr: Dict = {
   piPreviewBadge: "Aperçu",
   piLockedNote: "Ceci est un aperçu. Le paiement débloque tous les motifs et la liste d'adoption.",
   piReportNote:
-    "Les prix datent du 04/12/2026 (les 4 nouveaux modèles, du 07/12/2026) et varient selon le vendeur, la devise et les promotions. Revérifiez sur la page officielle avant d'acheter.",
+    "Les prix datent du 04/12/2026 (les 6 nouveaux modèles, du 07 au 10/12/2026) et varient selon le vendeur, la devise et les promotions. Revérifiez sur la page officielle avant d'acheter.",
+  piReportPdf: "Enregistrer en PDF",
+  piReportPdfBusy: "Création du PDF…",
+  piReportPdfFail: "Impossible d'enregistrer le PDF. Réessayez.",
   piMatchScore: "Adéquation",
   piCmpPremiumHint: "Avec le pass premium, vous pouvez comparer jusqu'à 4 robots à la fois.",
   piCmpPremiumOn: "Pass premium actif · jusqu'à 4 robots",

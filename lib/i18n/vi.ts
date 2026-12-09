@@ -147,7 +147,7 @@ const vi: Dict = {
     "Toàn bộ Atlas sản xuất năm 2026 đã được phân bổ, Tesla đã bắt đầu sản xuất Optimus ban đầu tại Fremont và Figure 03 nhắm tới gia đình. Chưa phải bán cho người tiêu dùng, nhưng hợp đồng doanh nghiệp đã là thật.",
   trend2T: "Thị trường gia đình chia đôi",
   trend2B:
-    "Từ robot hút bụi có tay như Saros Z70 (949,99 USD) đến humanoid gia đình NEO giá 20.000 USD. Khoảng cách giá giữa “công cụ dọn dẹp” và “robot việc nhà” là nét đặc trưng của 2026.",
+    "Từ robot hút bụi có tay như Saros Z70 (1.099,99 USD) đến humanoid gia đình NEO giá 20.000 USD. Khoảng cách giá giữa “công cụ dọn dẹp” và “robot việc nhà” là nét đặc trưng của 2026.",
   trend3T: "Ai công bố giá, ai không",
   trend3B:
     "Unitree, 1X và Roborock niêm yết giá. Ngược lại Atlas, Figure 03, Spot, ANYmal X và phần lớn robot công nghiệp bán theo báo giá. Gán một con số cho robot bán theo báo giá là biến nó thành thông tin sai.",
@@ -229,7 +229,7 @@ const vi: Dict = {
   piReportKicker: "Báo cáo gợi ý robot",
   piReportHeading: "Chọn ngân sách và mục đích — chúng tôi xếp hạng top 3",
   piReportLead:
-    "Tính từ 24 robot đã kiểm tra trên trang chính thức ngày 07/12/2026, chấm theo độ phù hợp mục đích và ngân sách. Không tạo ra giá chưa kiểm chứng.",
+    "Tính từ 26 robot đã kiểm tra trên trang chính thức đến 10/12/2026, chấm theo độ phù hợp mục đích và ngân sách. Không tạo ra giá chưa kiểm chứng.",
   piBudgetStep: "Ngân sách",
   piPurposeStep: "Mục đích",
   piTop3: "Top 3 gợi ý",
@@ -237,7 +237,10 @@ const vi: Dict = {
   piPreviewBadge: "Xem trước",
   piLockedNote: "Đây là bản xem trước. Thanh toán sẽ mở toàn bộ lý do và danh sách kiểm tra.",
   piReportNote:
-    "Giá tính đến 04/12/2026 (4 mẫu mới: 07/12/2026) và thay đổi theo người bán, tỷ giá, khuyến mãi. Hãy kiểm tra lại trên trang chính thức của hãng trước khi mua.",
+    "Giá tính đến 04/12/2026 (6 mẫu mới: 07–10/12/2026) và thay đổi theo người bán, tỷ giá, khuyến mãi. Hãy kiểm tra lại trên trang chính thức của hãng trước khi mua.",
+  piReportPdf: "Lưu thành PDF",
+  piReportPdfBusy: "Đang tạo PDF…",
+  piReportPdfFail: "Không lưu được PDF. Vui lòng thử lại.",
   piMatchScore: "Độ phù hợp",
   piCmpPremiumHint: "Với gói cao cấp bạn có thể so sánh tới 4 robot cùng lúc.",
   piCmpPremiumOn: "Gói cao cấp đang dùng · tới 4 robot",

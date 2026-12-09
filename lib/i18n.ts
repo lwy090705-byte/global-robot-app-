@@ -327,6 +327,9 @@ export type Dict = {
   piPreviewBadge: string;
   piLockedNote: string;
   piReportNote: string;
+  piReportPdf: string;
+  piReportPdfBusy: string;
+  piReportPdfFail: string;
   piMatchScore: string;
   piCmpPremiumHint: string;
   piCmpPremiumOn: string;
@@ -482,7 +485,7 @@ const ko: Dict = {
     "Atlas는 2026년 물량이 전량 배정됐고, 테슬라 Optimus는 프리몬트에서 초기 양산을 시작했어요. Figure 03은 가정용을 전면에 내세웠습니다. 아직 일반 소비자가 사는 단계는 아니지만, 기업 도입은 이미 계약으로 움직입니다.",
   trend2T: "가정용은 두 갈래로 갈라진다",
   trend2B:
-    "보급형 로봇청소기부터 팔 달린 Saros Z70($949.99), 그리고 $20,000짜리 가정용 휴머노이드 NEO까지. '청소 도구'와 '가사 로봇' 사이의 가격 간격이 2026년의 특징입니다.",
+    "보급형 로봇청소기부터 팔 달린 Saros Z70($1,099.99), 그리고 $20,000짜리 가정용 휴머노이드 NEO까지. '청소 도구'와 '가사 로봇' 사이의 가격 간격이 2026년의 특징입니다.",
   trend3T: "가격을 공개하는 곳과 아닌 곳",
   trend3B:
     "Unitree·1X·Roborock은 공식 스토어에 가격을 씁니다. 반면 Atlas·Figure 03·Spot·ANYmal X와 산업용 로봇은 견적 판매입니다. 견적 제품에 숫자를 붙이면 그 순간 가짜 정보가 됩니다.",
@@ -565,7 +568,7 @@ const ko: Dict = {
   piReportKicker: "맞춤 로봇 추천 리포트",
   piReportHeading: "예산과 용도를 고르면 TOP 3를 골라 드립니다",
   piReportLead:
-    "2026-12-07에 공식 페이지로 확인한 24종 데이터에서 용도 적합도와 예산을 기준으로 계산합니다. 확인되지 않은 가격은 만들지 않습니다.",
+    "2026-12-10 기준 공식 페이지로 확인한 26종 데이터에서 용도 적합도와 예산을 기준으로 계산합니다. 확인되지 않은 가격은 만들지 않습니다.",
   piBudgetStep: "예산",
   piPurposeStep: "용도",
   piTop3: "추천 TOP 3",
@@ -573,7 +576,10 @@ const ko: Dict = {
   piPreviewBadge: "미리보기",
   piLockedNote: "미리보기입니다. 결제하면 추천 근거 전체와 도입 체크리스트가 열립니다.",
   piReportNote:
-    "가격은 확인일(2026-12-04 · 신규 4종은 2026-12-07) 기준이며 판매처·환율·프로모션에 따라 달라집니다. 구매 전 제조사 공식 페이지에서 다시 확인하세요.",
+    "가격은 확인일(2026-12-04 · 신규 6종은 2026-12-07~10) 기준이며 판매처·환율·프로모션에 따라 달라집니다. 구매 전 제조사 공식 페이지에서 다시 확인하세요.",
+  piReportPdf: "PDF로 저장",
+  piReportPdfBusy: "PDF 만드는 중…",
+  piReportPdfFail: "PDF를 저장하지 못했습니다. 다시 시도해 주세요.",
   piMatchScore: "적합도",
   piCmpPremiumHint: "프리미엄 패스로 최대 4종까지 동시 비교할 수 있어요.",
   piCmpPremiumOn: "프리미엄 패스 사용 중 · 최대 4종 비교",
@@ -731,7 +737,7 @@ const en: Dict = {
     "All 2026 Atlas units are committed, Tesla has started early Optimus production at Fremont, and Figure 03 targets the home. Not yet consumer retail — but enterprise contracts are real.",
   trend2T: "Home splits in two",
   trend2B:
-    "From robot vacuums with arms like the Saros Z70 ($949.99) to the $20,000 NEO home humanoid. The price gap between 'cleaning tool' and 'chore robot' defines 2026.",
+    "From robot vacuums with arms like the Saros Z70 ($1,099.99) to the $20,000 NEO home humanoid. The price gap between 'cleaning tool' and 'chore robot' defines 2026.",
   trend3T: "Who publishes a price, and who doesn't",
   trend3B:
     "Unitree, 1X and Roborock post prices. Atlas, Figure 03, Spot, ANYmal X and most industrial robots are quote-only. Putting a number on a quote-only robot turns it into fake data.",
@@ -815,7 +821,7 @@ const en: Dict = {
   piReportKicker: "Robot recommendation report",
   piReportHeading: "Pick a budget and use case — we rank the top 3",
   piReportLead:
-    "Computed from 24 robots checked against official pages on Dec 7, 2026, scored by use-case fit and budget. No unverified prices are invented.",
+    "Computed from 26 robots checked against official pages as of Dec 10, 2026, scored by use-case fit and budget. No unverified prices are invented.",
   piBudgetStep: "Budget",
   piPurposeStep: "Use case",
   piTop3: "Top 3 picks",
@@ -823,7 +829,10 @@ const en: Dict = {
   piPreviewBadge: "Preview",
   piLockedNote: "This is a preview. Payment unlocks the full reasoning and the adoption checklist.",
   piReportNote:
-    "Prices are as of Dec 4, 2026 and change with sellers, currency and promotions. Re-check on the maker's official page before buying.",
+    "Prices are as of Dec 4, 2026 (the six newer robots, Dec 7–10) and change with sellers, currency and promotions. Re-check on the maker's official page before buying.",
+  piReportPdf: "Save as PDF",
+  piReportPdfBusy: "Making PDF…",
+  piReportPdfFail: "Couldn't save the PDF. Please try again.",
   piMatchScore: "Match",
   piCmpPremiumHint: "With the premium pass you can compare up to 4 robots at once.",
   piCmpPremiumOn: "Premium pass active · up to 4 robots",

@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "checkedNote": {
-    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 새로 공식 발표된 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu)을 추가했습니다. 엔·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
-    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four newly announced robots (XPeng IRON, AirZero, Cinnamon 2, Honghu) added on Dec 7, 2026. Yen, euro and yuan amounts are rough conversions used only for the budget filter."
+    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 새로 공식 발표된 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu), 2026-12-10에 2종(Honghu-2·FIGUROBOT NIA)을 추가했습니다. 엔·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
+    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four robots newly announced on Dec 7, 2026 (XPeng IRON, AirZero, Cinnamon 2, Honghu) and two more added on Dec 10, 2026 (Honghu-2, FIGUROBOT NIA). Yen, euro and yuan amounts are rough conversions used only for the budget filter."
   },
   "robots": [
     {
@@ -529,13 +529,13 @@
           "en": "Official · on sale"
         },
         "amount": {
-          "ko": "$949.99 (정가 $2,599.99)",
-          "en": "$949.99 (list $2,599.99)"
+          "ko": "$1,099.99 (정가 $2,599.99)",
+          "en": "$1,099.99 (list $2,599.99)"
         },
-        "usd": 949.99,
+        "usd": 1099.99,
         "note": {
-          "ko": "Roborock 미국 공식 스토어 표시가(2026-12-03 확인). 정가 표시는 $2,599.99이고 현재 할인가로 판매 중입니다. 2025년 출시 당시 미국 권장가는 $1,999.99였습니다.",
-          "en": "Roborock US store price checked Dec 3 2026: $949.99, shown against a $2,599.99 list price. At launch in 2025 the US retail price was $1,999.99."
+          "ko": "로보락 미국 공식 스토어 표시가(2026-12-08 확인). 정가는 $2,599.99이고, 11월 19일부터 이어지던 $949.99 프로모션이 끝나 $1,099.99로 올랐습니다. 2025년 출시 당시 미국 권장가는 $1,999.99였습니다.",
+          "en": "Price shown in Roborock's official US store (checked Dec 8, 2026). The list price is $2,599.99, and the $949.99 promotion that had run since Nov 19 ended, so it is now $1,099.99. The US recommended price at launch in 2025 was $1,999.99."
         },
         "source": "us.roborock.com 제품 페이지 (2026-12-03 확인)"
       },
@@ -1459,13 +1459,13 @@
           "en": "Official · on sale"
         },
         "amount": {
-          "ko": "$404 (정가 $529)",
-          "en": "$404 (list $529)"
+          "ko": "$429 (정가 $529)",
+          "en": "$429 (list $529)"
         },
-        "usd": 404,
+        "usd": 429,
         "note": {
-          "ko": "KEYi 공식 미국 스토어 프로모션가(2026-12-03 확인). 프리미엄 구성으로 충전 도크와 게임 소품이 포함됩니다. GPT 기능은 현재 무료지만, KEYi는 연결 AI 서비스가 유료화될 수 있다고 안내합니다.",
-          "en": "KEYi's US store promotional price checked Dec 3 2026, for the Premium bundle with charging dock and game props. GPT features are free today, though KEYi notes connected AI services may change."
+          "ko": "KEYi 미국 공식 스토어 판매가(2026-12-08 확인). 프로모션가 $404에서 $429로 올랐고 정가는 $529입니다. 프리미엄 구성으로 충전 도크와 게임 소품이 포함됩니다. GPT 기능은 현재 무료지만, KEYi는 연결 AI 서비스가 유료화될 수 있다고 안내합니다.",
+          "en": "Price in KEYi's official US store (checked Dec 8, 2026). It rose from the $404 promo to $429; the list price is $529. The premium bundle includes a charging dock and game props. GPT features are free for now, but KEYi says connected AI services may become paid."
         },
         "source": "us.keyirobot.com · keyirobot.com 가격 가이드 (2026-12-03 확인)"
       },
@@ -2207,6 +2207,208 @@
       },
       "url": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
       "urlLabel": "sichuan.scol.com.cn · robottoday.com"
+    },
+    {
+      "id": "honghu2",
+      "availability": "upcoming",
+      "cat": "humanoid",
+      "maker": "Chengdu Humanoid Innovation Center",
+      "name": "Honghu-2 (鸿鹄贰号)",
+      "tag": {
+        "ko": "2.05 m 세계 최고 신장 산업용 중량 휴머노이드",
+        "en": "World's tallest 2.05 m heavy-duty industrial humanoid"
+      },
+      "highlights": [
+        {
+          "ko": "키 2.05 m · 100 kg · 관절 74개",
+          "en": "2.05 m tall · 100 kg · 74 joints"
+        },
+        {
+          "ko": "적재 50 kg 초과 · 관절·몸통 360° 회전",
+          "en": "Over 50 kg payload · 360° joint and torso rotation"
+        },
+        {
+          "ko": "전자피부 0.005 N 감지 · 가격 미공개",
+          "en": "E-skin senses 0.005 N · price not published"
+        }
+      ],
+      "specs": [
+        [
+          "height",
+          "2.05 m"
+        ],
+        [
+          "weight",
+          "100 kg"
+        ],
+        [
+          "dof",
+          "74"
+        ],
+        [
+          "payload",
+          {
+            "ko": "50 kg 초과",
+            "en": "Over 50 kg"
+          }
+        ],
+        [
+          "move",
+          {
+            "ko": "이족보행 · MRHD-2M 전 방향 회전",
+            "en": "Bipedal · MRHD-2M omnidirectional rotation"
+          }
+        ],
+        [
+          "sensor",
+          {
+            "ko": "전자피부 0.005 N · ㎠당 10만 감지소 · 1500 Hz",
+            "en": "E-skin 0.005 N · 100,000 sensing units/cm² · 1500 Hz"
+          }
+        ],
+        [
+          "status",
+          {
+            "ko": "가격·양산·인도 일정 모두 미공개",
+            "en": "Price, production and delivery all undisclosed"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2026-12-07 공개 · 산업·공사 현장용",
+            "en": "Unveiled Dec 7 2026 · for industrial and construction sites"
+          }
+        ]
+      ],
+      "price": {
+        "status": "undisclosed",
+        "badge": {
+          "ko": "가격 미공개 · B2B",
+          "en": "Undisclosed · B2B"
+        },
+        "amount": {
+          "ko": "가격 미공개",
+          "en": "Price not published"
+        },
+        "usd": null,
+        "note": {
+          "ko": "청두 휴머노이드로봇혁신센터가 2026년 12월 7일 공개한 산업·공사 현장용 전신 휴머노이드입니다. 키 2.05 m로 세계 최고 신장을 표방하고, 자체 개발한 '최강 대뇌'로 환경 인식·기억 갱신·작업 계획·수행을 한 번에 처리한다고 밝혔습니다. 창홍(Changhong)의 가정용 『Honghu(虹鹄)』와는 회사도 모델도 다른 로봇입니다. 가격·양산 계획·인도 일정은 공개되지 않았고, 3자 사이트의 $150,000 표기는 공식가가 아니라 넣지 않았습니다.",
+          "en": "A full-size bipedal humanoid for industrial and construction sites, unveiled by the Chengdu Humanoid Robot Innovation Center on Dec 7, 2026. It claims the world's tallest full-size bipedal humanoid at 2.05 m; its in-house 'super brain' is said to handle environment recognition, memory updates, task planning and execution end to end. It is a different company and a different model from Changhong's home-service Honghu (虹鹄). Price, production plans and delivery timing are undisclosed, and a $150,000 figure on third-party sites is not an official price, so it was left out."
+        },
+        "source": {
+          "ko": "Global Times · IT之家 · 쓰촨일보 (2026-12-07~08 확인)",
+          "en": "Global Times · IT之家 · Sichuan Daily (checked Dec 7–8, 2026)"
+        }
+      },
+      "url": "https://www.globaltimes.cn/page/202612/1375819.shtml",
+      "urlLabel": "globaltimes.cn · ithome.com"
+    },
+    {
+      "id": "figurobot-nia",
+      "availability": "upcoming",
+      "cat": "companion",
+      "maker": "Figurobot · NKT3",
+      "name": "FIGUROBOT NIA",
+      "tag": {
+        "ko": "표정 1,000가지로 대화하는 탁상형 AI 로봇",
+        "en": "Desktop AI companion with 1,000+ expressions"
+      },
+      "highlights": [
+        {
+          "ko": "28 cm · 얼굴 7축 + 목 3축 = 10 자유도",
+          "en": "28 cm · 10 DOF (7 face + 3 neck)"
+        },
+        {
+          "ko": "표정 1,000가지 이상 · 클라우드 LLM 대화·장기 기억",
+          "en": "1,000+ expressions · cloud LLM chat · long-term memory"
+        },
+        {
+          "ko": "143,000엔(세금 포함) · 2027년 4월 발송",
+          "en": "¥143,000 tax incl. · ships April 2027"
+        }
+      ],
+      "specs": [
+        [
+          "size",
+          {
+            "ko": "28 cm (받침 포함) · 머리 약 8 cm",
+            "en": "28 cm incl. base · head ≈ 8 cm"
+          }
+        ],
+        [
+          "dof",
+          {
+            "ko": "10 (얼굴 7 + 목 3)",
+            "en": "10 (face 7 + neck 3)"
+          }
+        ],
+        [
+          "camera",
+          {
+            "ko": "200만 화소 · 화각 90°",
+            "en": "2 MP · 90° field of view"
+          }
+        ],
+        [
+          "battery",
+          {
+            "ko": "5,000 mAh · 최대 5시간",
+            "en": "5,000 mAh · up to 5 hours"
+          }
+        ],
+        [
+          "net",
+          "Wi-Fi 2.4/5 GHz · Bluetooth 5.0"
+        ],
+        [
+          "ip",
+          "IP54"
+        ],
+        [
+          "voice",
+          {
+            "ko": "일본어·영어·중국어",
+            "en": "Japanese, English, Chinese"
+          }
+        ],
+        [
+          "plan",
+          {
+            "ko": "첫 1년 무료 (월 약 10시간) → 이후 월 1,000엔 수준",
+            "en": "First 12 months free (≈10 h/month), then ≈¥1,000/month"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2027-04 발송 시작 · 6월 말까지 순차 배송",
+            "en": "Ships from April 2027, all units by end of June"
+          }
+        ]
+      ],
+      "price": {
+        "status": "official",
+        "badge": {
+          "ko": "공식 판매가",
+          "en": "Official price"
+        },
+        "amount": {
+          "ko": "¥143,000 (세금 포함 · 약 $930)",
+          "en": "¥143,000 (tax incl. · ≈ $930)"
+        },
+        "usd": 930,
+        "note": {
+          "ko": "Figurobot Inc.(항저우)이 개발하고 일본 판매·운영은 NKT3가 맡는 탁상형 AI 로봇입니다. 2026년 12월 7일 도쿄에서 발표하고 같은 날 GREEN FUNDING에서 펀딩을 시작했으며, 정가는 143,000엔(세금 포함), 시작 48시간 한정 89,000엔은 2026년 12월 9일에 끝났습니다. 2027년 4월부터 발송해 6월 말까지 배송을 마칠 예정입니다. AI 대화는 첫 1년 무료(1계정 월 약 10시간)이고 이후 월 1,000엔 수준의 유료 플랜으로 바뀌며, AI 기능에는 Wi-Fi 연결이 필요합니다.",
+          "en": "A desktop AI robot built by Figurobot Inc. (Hangzhou) and sold and operated in Japan by NKT3. It was announced in Tokyo on Dec 7, 2026 and the GREEN FUNDING campaign opened the same day: list price ¥143,000 including tax, with a 48-hour launch price of ¥89,000 that ended on Dec 9, 2026. Shipping starts in April 2027 and finishes by the end of June. AI chat is free for the first 12 months (about 10 hours a month per account) and then moves to a paid plan around ¥1,000 a month; AI features need a Wi-Fi connection."
+        },
+        "source": {
+          "ko": "NKT3 보도자료 · GREEN FUNDING 프로젝트 9560 (2026-12-07~08 확인)",
+          "en": "NKT3 press release · GREEN FUNDING project 9560 (checked Dec 7–8, 2026)"
+        }
+      },
+      "url": "https://greenfunding.jp/figurobot/projects/9560",
+      "urlLabel": "greenfunding.jp/figurobot"
     }
   ]
 }

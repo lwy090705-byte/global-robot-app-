@@ -6,7 +6,7 @@ import type { CategoryId, Locale, PriceStatus } from "./types";
 /**
  * 오늘의 로봇 퀴즈.
  *
- * 24종 데이터(robots.json)만으로 만들 수 있는 문제를 날짜로 순환시킨다.
+ * 26종 데이터(robots.json)만으로 만들 수 있는 문제를 날짜로 순환시킨다.
  * 같은 날에는 언어와 기기가 달라도 같은 문제가 나오고, 정답은 데이터에서만 나온다.
  */
 

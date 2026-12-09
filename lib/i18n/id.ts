@@ -147,7 +147,7 @@ const id: Dict = {
     "Semua unit Atlas 2026 sudah dialokasikan, Tesla memulai produksi awal Optimus di Fremont, dan Figure 03 menyasar rumah. Belum penjualan ke konsumen, tetapi kontrak perusahaan sudah nyata.",
   trend2T: "Pasar rumah terbelah dua",
   trend2B:
-    "Dari robot penyedot berdebu dengan lengan seperti Saros Z70 ($949,99) hingga humanoid rumah NEO seharga $20.000. Jarak harga antara “alat bersih-bersih” dan “robot rumah tangga” menjadi ciri 2026.",
+    "Dari robot penyedot berdebu dengan lengan seperti Saros Z70 ($1.099,99) hingga humanoid rumah NEO seharga $20.000. Jarak harga antara “alat bersih-bersih” dan “robot rumah tangga” menjadi ciri 2026.",
   trend3T: "Siapa mengumumkan harga, siapa tidak",
   trend3B:
     "Unitree, 1X, dan Roborock mencantumkan harga. Sebaliknya Atlas, Figure 03, Spot, ANYmal X, dan sebagian besar robot industri dijual lewat penawaran. Menempelkan angka pada robot yang dijual lewat penawaran langsung menjadikannya informasi palsu.",
@@ -229,7 +229,7 @@ const id: Dict = {
   piReportKicker: "Laporan rekomendasi robot",
   piReportHeading: "Pilih anggaran dan penggunaan — kami peringkat 3 teratas",
   piReportLead:
-    "Dihitung dari 24 robot yang diperiksa di halaman resmi pada 07/12/2026, dinilai menurut kesesuaian penggunaan dan anggaran. Harga yang belum terverifikasi tidak dibuat-buat.",
+    "Dihitung dari 26 robot yang diperiksa di halaman resmi per 10/12/2026, dinilai menurut kesesuaian penggunaan dan anggaran. Harga yang belum terverifikasi tidak dibuat-buat.",
   piBudgetStep: "Anggaran",
   piPurposeStep: "Penggunaan",
   piTop3: "3 teratas",
@@ -237,7 +237,10 @@ const id: Dict = {
   piPreviewBadge: "Pratinjau",
   piLockedNote: "Ini pratinjau. Pembayaran membuka semua alasan dan daftar periksa.",
   piReportNote:
-    "Harga per 04/12/2026 (4 model baru: 07/12/2026) dan berubah menurut penjual, kurs, serta promosi. Periksa lagi di halaman resmi produsen sebelum membeli.",
+    "Harga per 04/12/2026 (6 model baru: 07–10/12/2026) dan berubah menurut penjual, kurs, serta promosi. Periksa lagi di halaman resmi produsen sebelum membeli.",
+  piReportPdf: "Simpan sebagai PDF",
+  piReportPdfBusy: "Membuat PDF…",
+  piReportPdfFail: "PDF gagal disimpan. Silakan coba lagi.",
   piMatchScore: "Kesesuaian",
   piCmpPremiumHint: "Dengan tiket premium Anda bisa membandingkan hingga 4 robot sekaligus.",
   piCmpPremiumOn: "Tiket premium aktif · hingga 4 robot",

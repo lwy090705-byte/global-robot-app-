@@ -3,7 +3,7 @@ import type { PhotoCredit } from "./types";
 const dir = "/images/robots";
 
 /**
- * 24종 실제 제품 사진의 출처와 라이선스.
+ * 26종 실제 제품 사진의 출처와 라이선스.
  * robots-data.md(2026-12-04 조사)의 사진 출처 표를 그대로 옮겼다.
  * Wikimedia Commons CC BY-SA 4.0 사진(Optimus, aibo)은 배포 시 저작자·라이선스 표기가 필요하다.
  */
@@ -207,6 +207,22 @@ export const PHOTOS: Record<string, PhotoCredit> = {
     credit: {
       ko: "사천온라인 · 창홍(장홍) 홀딩스 그룹 제공 사진",
       en: "Sichuan Online · photo provided by Changhong Holding Group",
+    },
+  },
+  honghu2: {
+    src: `${dir}/honghu2.jpg`,
+    sourceUrl: "https://www.globaltimes.cn/page/202612/1375819.shtml",
+    credit: {
+      ko: "Global Times · 청두 휴머노이드로봇혁신센터 발표 자료 사진",
+      en: "Global Times · photo from the Chengdu Humanoid Robot Innovation Center unveiling",
+    },
+  },
+  "figurobot-nia": {
+    src: `${dir}/figurobot-nia.jpg`,
+    sourceUrl: "https://www.atpress.ne.jp/news/656107",
+    credit: {
+      ko: "FIGUROBOT · NIA 제품 발표 사진 (atpress 배포)",
+      en: "FIGUROBOT · NIA product photo (atpress press release)",
     },
   },
 };

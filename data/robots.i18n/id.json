@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Harga dan spesifikasi diperiksa langsung di halaman resmi dan siaran pers pada 4 Desember 2026. Nilai yen dan euro hanya perkiraan konversi untuk filter anggaran dan bisa berbeda dari jumlah pembayaran sebenarnya. Pada 07/12/2026 ditambahkan empat model baru yang diumumkan (XPENG IRON, AirZero, Cinnamon 2 dan Honghu); nominal yen, euro, dan yuan juga hanya konversi acuan untuk filter anggaran.",
+  "checkedNote": "Harga dan spesifikasi diperiksa di halaman resmi dan siaran pers pada 4 Desember 2026, termasuk empat robot yang diumumkan 7 Desember 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu) dan dua yang ditambahkan 10 Desember 2026 (Honghu-2, FIGUROBOT NIA). Angka yen, euro, dan yuan hanya konversi perkiraan untuk filter anggaran.",
   "robots": {
     "atlas": {
       "tag": "Humanoid listrik industri",
@@ -50,8 +50,8 @@
       "tag": "Robot penyedot debu berlengan",
       "hl": ["Lengan 5 sumbu mengambil kaus kaki dan sandal", "Daya hisap 22.000 Pa", "Dok cuci air panas 80 °C"],
       "badge": "Harga resmi · Diskon",
-      "amount": "$949,99 (harga daftar $2.599,99)",
-      "note": "Harga di toko resmi Roborock AS (diperiksa 03/12/2026). Harga daftar $2.599,99 dan saat ini dijual dengan diskon. Saat diluncurkan pada 2025, harga yang disarankan di AS adalah $1.999,99.",
+      "amount": "$1.099,99 (harga daftar $2.599,99)",
+      "note": "Harga di toko resmi Roborock AS (diperiksa 08/12/2026). Harga daftar $2.599,99 dan promo $949,99 yang berjalan sejak 19 November sudah berakhir, kini $1.099,99. Saat diluncurkan pada 2025, harga yang disarankan di AS adalah $1.999,99.",
       "specs": { "arm": "OmniGrip 5 sumbu · hingga 300 g", "battery": "6.400 mAh · sekitar 2 jam 15 menit", "dock": "Cuci air 80 °C · kering udara panas · buang debu otomatis", "nav": "StarSight 2.0 · LiDAR 3D" },
       "source": "Halaman produk us.roborock.com (diperiksa 03/12/2026)"
     },
@@ -138,10 +138,10 @@
     },
     "loona": {
       "tag": "Hewan beroda yang mengobrol dengan GPT",
-      "hl": ["Hewan ekspresif yang berguling", "Obrolan GPT · mata ToF 3D", "$404 (harga daftar $529)"],
+      "hl": ["Hewan ekspresif yang berguling", "Obrolan GPT · mata ToF 3D", "$429 (harga daftar $529)"],
       "badge": "Harga resmi · Diskon",
       "amount": "$404 (harga daftar $529)",
-      "note": "Harga promosi di toko resmi KEYi AS (diperiksa 03/12/2026), paket Premium dengan dok pengisian dan perlengkapan permainan. Fitur GPT gratis saat ini, tetapi KEYi mengingatkan layanan AI terhubung bisa menjadi berbayar.",
+      "note": "Harga di toko resmi KEYi AS (diperiksa 08/12/2026). Naik dari harga promo $404 menjadi $429, dengan harga daftar $529; paket Premium berisi dok pengisian dan perlengkapan permainan. Fitur GPT gratis saat ini, tetapi KEYi mengingatkan layanan AI terhubung bisa menjadi berbayar.",
       "specs": { "weight": "1,1 kg", "display": "Layar wajah LCD 2,4 inci", "sensor": "RGB 720p + ToF 3D", "battery": "1.350 mAh · sekitar 1,5~2 jam", "ai": "Obrolan GPT · 5 TOPS", "coding": "Pemrograman Google Blockly" },
       "source": "us.keyirobot.com · panduan harga keyirobot.com (diperiksa 03/12/2026)"
     },
@@ -261,6 +261,24 @@
         "release": "Diumumkan 2–3 Des 2026 · harga dan jadwal produksi belum dipublikasikan"
       },
       "source": "Laporan Sichuan Online · Chuanguan News (diperiksa 2–3 Des 2026)"
+    },
+    "honghu2": {
+      "tag": "Humanoid industri setinggi 2,05 m, tertinggi di dunia",
+      "hl": ["Tinggi 2,05 m · 100 kg · 74 sendi", "Beban lebih dari 50 kg · sendi dan tubuh berputar 360°", "Kulit elektronik 0,005 N · harga belum diumumkan"],
+      "badge": "Tidak diumumkan · B2B",
+      "amount": "Harga tidak diumumkan",
+      "note": "Humanoid bersosok penuh untuk industri dan lokasi konstruksi, diperkenalkan Pusat Inovasi Robot Humanoid Chengdu pada 7 Desember 2026. Dengan tinggi 2,05 m, klaimnya humanoid bipedal ukuran penuh tertinggi di dunia; 'otak super' buatannya sendiri menangani pengenalan lingkungan, pembaruan memori, perencanaan tugas, dan eksekusi dalam satu alur. Ini perusahaan dan model yang berbeda dari Honghu (虹鹄) rumah tangga milik Changhong. Harga, rencana produksi, dan jadwal pengiriman belum diumumkan; angka US$150.000 di situs pihak ketiga bukan harga resmi sehingga tidak dimasukkan.",
+      "specs": { "payload": "Lebih dari 50 kg", "move": "Bipedal · rotasi segala arah MRHD-2M", "sensor": "Kulit elektronik 0,005 N · 100.000 sensor/cm² · 1500 Hz", "status": "Harga, produksi, dan pengiriman belum diumumkan", "release": "Diperkenalkan 07-12-2026 · untuk industri dan konstruksi" },
+      "source": "Global Times · IT之家 · Sichuan Daily (dicek 7–8 Des 2026)"
+    },
+    "figurobot-nia": {
+      "tag": "Robot AI meja yang mengobrol dengan 1.000+ ekspresi",
+      "hl": ["28 cm · 10 derajat kebebasan (wajah 7 + leher 3)", "1.000+ ekspresi · obrolan LLM awan dan memori jangka panjang", "¥143.000 termasuk pajak · dikirim April 2027"],
+      "badge": "Harga resmi",
+      "amount": "¥143.000 (termasuk pajak · ≈ US$930)",
+      "note": "Robot AI meja yang dikembangkan Figurobot Inc. (Hangzhou) dan dijual serta dioperasikan di Jepang oleh NKT3. Diperkenalkan di Tokyo pada 7 Desember 2026 dan kampanye GREEN FUNDING dibuka hari yang sama: harga daftar ¥143.000 termasuk pajak, dengan harga peluncuran ¥89.000 selama 48 jam yang berakhir 9 Desember 2026. Pengiriman dimulai April 2027 dan selesai akhir Juni. Obrolan AI gratis 12 bulan pertama (sekitar 10 jam per bulan per akun), lalu beralih ke paket berbayar sekitar ¥1.000 per bulan; fitur AI memerlukan Wi-Fi.",
+      "specs": { "size": "28 cm termasuk alas · kepala ≈8 cm", "dof": "10 (wajah 7 + leher 3)", "camera": "2 MP · sudut pandang 90°", "battery": "5.000 mAh · hingga 5 jam", "voice": "Jepang, Inggris, Mandarin", "plan": "Tahun pertama gratis (≈10 jam/bulan) → lalu ≈¥1.000/bulan", "release": "Kirim mulai April 2027 · semua selesai akhir Juni" },
+      "source": "Siaran pers NKT3 · proyek GREEN FUNDING 9560 (dicek 7–8 Des 2026)"
     }
   }
 }

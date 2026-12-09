@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Giá và thông số được kiểm tra trực tiếp trên trang chính thức và thông cáo báo chí ngày 4 tháng 12 năm 2026. Số tiền yên và euro chỉ là quy đổi ước tính cho bộ lọc ngân sách và có thể khác số tiền thực tế. Ngày 07/12/2026 bổ sung 4 mẫu mới công bố (XPENG IRON, AirZero, Cinnamon 2 và Honghu); số yên, euro và nhân dân tệ cũng chỉ là quy đổi tham khảo cho bộ lọc ngân sách.",
+  "checkedNote": "Giá và thông số được kiểm tra trên trang chính thức và thông cáo báo chí ngày 4/12/2026, gồm bốn robot công bố ngày 7/12/2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu) và hai robot bổ sung ngày 10/12/2026 (Honghu-2, FIGUROBOT NIA). Số tiền yên, euro, nhân dân tệ chỉ là quy đổi tham khảo cho bộ lọc ngân sách.",
   "robots": {
     "atlas": {
       "tag": "Humanoid điện công nghiệp",
@@ -50,8 +50,8 @@
       "tag": "Robot hút bụi có tay",
       "hl": ["Tay 5 trục nhặt tất và dép", "Lực hút 22.000 Pa", "Đế giặt nước nóng 80 °C"],
       "badge": "Giá chính thức · Đang giảm",
-      "amount": "949,99 USD (niêm yết 2.599,99 USD)",
-      "note": "Giá trên cửa hàng chính thức của Roborock tại Mỹ (kiểm tra 03/12/2026). Giá niêm yết là 2.599,99 USD và hiện đang bán giảm giá. Khi ra mắt năm 2025, giá đề xuất tại Mỹ là 1.999,99 USD.",
+      "amount": "1.099,99 USD (niêm yết 2.599,99 USD)",
+      "note": "Giá trên cửa hàng chính thức của Roborock tại Mỹ (kiểm tra 08/12/2026). Giá niêm yết là 2.599,99 USD; chương trình khuyến mãi 949,99 USD kéo dài từ 19/11 đã kết thúc nên nay là 1.099,99 USD. Khi ra mắt năm 2025, giá đề xuất tại Mỹ là 1.999,99 USD.",
       "specs": { "arm": "OmniGrip 5 trục · tới 300 g", "battery": "6.400 mAh · khoảng 2 giờ 15 phút", "dock": "Giặt nước 80 °C · sấy khí nóng · tự đổ bụi", "nav": "StarSight 2.0 · LiDAR 3D" },
       "source": "Trang sản phẩm us.roborock.com (kiểm tra 03/12/2026)"
     },
@@ -138,10 +138,10 @@
     },
     "loona": {
       "tag": "Thú cưng bánh xe trò chuyện bằng GPT",
-      "hl": ["Thú cưng biểu cảm lăn tròn", "Trò chuyện GPT · mắt ToF 3D", "404 USD (niêm yết 529 USD)"],
+      "hl": ["Thú cưng biểu cảm lăn tròn", "Trò chuyện GPT · mắt ToF 3D", "429 USD (niêm yết 529 USD)"],
       "badge": "Giá chính thức · Đang giảm",
       "amount": "404 USD (niêm yết 529 USD)",
-      "note": "Giá khuyến mãi trên cửa hàng chính thức của KEYi tại Mỹ (kiểm tra 03/12/2026), gói Premium gồm đế sạc và phụ kiện trò chơi. Tính năng GPT hiện miễn phí, nhưng KEYi lưu ý dịch vụ AI kết nối có thể chuyển sang trả phí.",
+      "note": "Giá trên cửa hàng chính thức của KEYi tại Mỹ (kiểm tra 08/12/2026). Tăng từ giá khuyến mãi 404 USD lên 429 USD, giá niêm yết 529 USD; gói Premium gồm đế sạc và phụ kiện trò chơi. Tính năng GPT hiện miễn phí, nhưng KEYi lưu ý dịch vụ AI kết nối có thể chuyển sang trả phí.",
       "specs": { "weight": "1,1 kg", "display": "Màn hình mặt LCD 2,4 inch", "sensor": "RGB 720p + ToF 3D", "battery": "1.350 mAh · khoảng 1,5~2 giờ", "ai": "Trò chuyện GPT · 5 TOPS", "coding": "Lập trình Google Blockly" },
       "source": "us.keyirobot.com · hướng dẫn giá keyirobot.com (kiểm tra 03/12/2026)"
     },
@@ -261,6 +261,24 @@
         "release": "Công bố 2–3/12/2026 · chưa công bố giá và thời điểm sản xuất"
       },
       "source": "Báo Sichuan Online · Chuanguan News (đã kiểm tra 2–3/12/2026)"
+    },
+    "honghu2": {
+      "tag": "Humanoid công nghiệp cao 2,05 m, cao nhất thế giới",
+      "hl": ["Cao 2,05 m · 100 kg · 74 khớp", "Tải trọng hơn 50 kg · khớp và thân xoay 360°", "Da điện tử cảm nhận 0,005 N · chưa công bố giá"],
+      "badge": "Chưa công bố · B2B",
+      "amount": "Chưa công bố giá",
+      "note": "Robot humanoid toàn thân cho công nghiệp và công trường, được Trung tâm Đổi mới Robot Humanoid Thành Đô công bố ngày 7/12/2026. Với chiều cao 2,05 m, máy tự nhận là humanoid hai chân cỡ lớn cao nhất thế giới; 'siêu bộ não' tự phát triển xử lý nhận thức môi trường, cập nhật ghi nhớ, lập kế hoạch và thực thi liền mạch. Đây là công ty và mẫu máy khác với Honghu (虹鹄) dùng trong gia đình của Changhong. Giá, kế hoạch sản xuất và thời điểm giao hàng đều chưa công bố; con số 150.000 USD trên các trang bên thứ ba không phải giá chính thức nên không đưa vào.",
+      "specs": { "payload": "Hơn 50 kg", "move": "Hai chân · MRHD-2M xoay mọi hướng", "sensor": "Da điện tử 0,005 N · 100.000 cảm biến/cm² · 1500 Hz", "status": "Giá, sản xuất và giao hàng chưa công bố", "release": "Công bố 07/12/2026 · cho công nghiệp và công trường" },
+      "source": "Global Times · IT之家 · Tứ Xuyên nhật báo (kiểm tra 7–8/12/2026)"
+    },
+    "figurobot-nia": {
+      "tag": "Robot AI để bàn trò chuyện với hơn 1.000 biểu cảm",
+      "hl": ["28 cm · 10 bậc tự do (mặt 7 + cổ 3)", "Hơn 1.000 biểu cảm · trò chuyện bằng LLM đám mây, ghi nhớ dài hạn", "143.000 yên (đã gồm thuế) · gửi hàng tháng 4/2027"],
+      "badge": "Giá chính thức",
+      "amount": "¥143.000 (đã gồm thuế · khoảng 930 USD)",
+      "note": "Robot AI để bàn do Figurobot Inc. (Hàng Châu) phát triển, NKT3 bán và vận hành tại Nhật. Máy được công bố tại Tokyo ngày 7/12/2026 và chiến dịch GREEN FUNDING mở cùng ngày: giá niêm yết 143.000 yên đã gồm thuế, mức giá ra mắt 89.000 yên trong 48 giờ đã kết thúc ngày 9/12/2026. Việc gửi hàng bắt đầu từ tháng 4/2027 và hoàn tất trước cuối tháng 6. Trò chuyện với AI miễn phí 12 tháng đầu (khoảng 10 giờ/tháng mỗi tài khoản), sau đó chuyển sang gói trả phí khoảng 1.000 yên/tháng; tính năng AI cần Wi-Fi.",
+      "specs": { "size": "28 cm gồm đế · đầu khoảng 8 cm", "dof": "10 (mặt 7 + cổ 3)", "camera": "2 MP · góc nhìn 90°", "battery": "5.000 mAh · tối đa 5 giờ", "voice": "Tiếng Nhật, Anh, Trung", "plan": "Năm đầu miễn phí (≈10 giờ/tháng) → sau đó ≈1.000 yên/tháng", "release": "Gửi hàng từ 4/2027 · xong trước cuối tháng 6" },
+      "source": "Thông cáo NKT3 · dự án GREEN FUNDING 9560 (kiểm tra 7–8/12/2026)"
     }
   }
 }
