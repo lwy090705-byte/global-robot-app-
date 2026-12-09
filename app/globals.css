@@ -11872,6 +11872,188 @@ body:has(.bd3) .siteFooter {
   color: var(--dim);
 }
 
+/* ── 이용 안내 (3단계 도움말) ── */
+.msnIntro {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 9px;
+}
+
+.msnIntro > .msnLead {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  /* 한국어·중국어·일본어는 단어 중간에서 끊기지 않게 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.msnGuideBtn {
+  appearance: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 214, 140, 0.46);
+  background: linear-gradient(180deg, rgba(78, 61, 26, 0.78), rgba(37, 29, 13, 0.86));
+  color: #ffe6b8;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(2, 12, 28, 0.4);
+}
+
+.msnGuideBtn:active {
+  transform: translateY(1px);
+}
+
+.msnGuideBtn[aria-expanded="true"] {
+  border-color: rgba(255, 226, 165, 0.78);
+  background: linear-gradient(180deg, rgba(112, 87, 34, 0.9), rgba(52, 40, 16, 0.92));
+}
+
+.msnGuideQ {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 214, 140, 0.55);
+  background: rgba(255, 214, 140, 0.16);
+  color: #ffd88f;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.msnGuideCaret {
+  font-size: 9px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.msnGuideBtn[aria-expanded="true"] .msnGuideCaret {
+  transform: rotate(180deg);
+}
+
+.msnGuide {
+  margin-top: 9px;
+  padding: 11px 12px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 214, 140, 0.26);
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(120, 92, 36, 0.26), transparent 62%),
+    linear-gradient(180deg, rgba(11, 29, 55, 0.92), rgba(7, 20, 38, 0.94));
+  box-shadow: 0 14px 30px rgba(2, 12, 28, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: msnGuideIn 0.22s ease-out;
+}
+
+@keyframes msnGuideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.msnGuideHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.msnGuideHead b {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: #ffe6b8;
+}
+
+.msnGuideHead span {
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #c9a869;
+}
+
+.msnGuideSteps {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.msnGuideStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(140, 205, 255, 0.16);
+  background: rgba(8, 26, 50, 0.62);
+}
+
+.msnGuideNum {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd98f, #d9a44e);
+  color: #24180a;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.msnGuideText {
+  display: block;
+  min-width: 0;
+}
+
+.msnGuideText b {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #f2faff;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.msnGuideText span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #a9c6e0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msnGuide {
+    animation: none;
+  }
+  .msnGuideCaret {
+    transition: none;
+  }
+}
+
 .msnSec {
   color: #e9f6ff;
   margin-top: 12px;
@@ -12793,6 +12975,25 @@ body:has(.bd3) .siteFooter {
   .msnSec {
     padding: 11px;
     border-radius: 16px;
+  }
+
+  .msnIntro {
+    gap: 7px;
+  }
+
+  .msnGuideBtn {
+    padding: 5px 8px 5px 5px;
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .msnGuide {
+    padding: 10px 11px 11px;
+    border-radius: 14px;
+  }
+
+  .msnGuideStep {
+    padding: 7px 8px;
   }
 
   .msnSlots {

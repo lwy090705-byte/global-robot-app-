@@ -54,6 +54,9 @@ type Props = {
   onToast: (message: string) => void;
 };
 
+/** 이용 안내를 펼친 채로 두었는지 기억하는 키. 기본은 접힘. */
+const GUIDE_KEY = "gr_msn_guide_v1";
+
 function toMissionDesign(design: Design): MissionDesign {
   return {
     id: design.id,
@@ -93,10 +96,18 @@ export default function MissionView({ lang, onBack, onDesign, onToast }: Props) 
 
   const [styleTab, setStyleTab] = useState<StyleId>("slim");
 
+  /* 이용 안내 */
+  const [guideOpen, setGuideOpen] = useState(false);
+
   useEffect(() => {
     setState(loadMissionState());
     setDesigns(loadDesigns());
     setNow(Date.now());
+    try {
+      setGuideOpen(window.localStorage.getItem(GUIDE_KEY) === "1");
+    } catch {
+      /* 저장소를 막은 브라우저는 접힌 채로 둔다 */
+    }
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
@@ -123,6 +134,24 @@ export default function MissionView({ lang, onBack, onDesign, onToast }: Props) 
 
   const ready = readyCount(state, now);
   const nextReturn = nextReturnMs(state, now);
+
+  const toggleGuide = () => {
+    setGuideOpen((open) => {
+      const next = !open;
+      try {
+        window.localStorage.setItem(GUIDE_KEY, next ? "1" : "0");
+      } catch {
+        /* 저장 실패는 무시하고 이번 화면만 펼친다 */
+      }
+      return next;
+    });
+  };
+
+  const guideSteps = [
+    { title: copy.msnGuideS1, body: copy.msnGuideB1 },
+    { title: copy.msnGuideS2, body: copy.msnGuideB2 },
+    { title: copy.msnGuideS3, body: copy.msnGuideB3 },
+  ];
 
   const durationLabel = (minutes: number) => {
     const h = Math.floor(minutes / 60);
@@ -242,7 +271,46 @@ export default function MissionView({ lang, onBack, onDesign, onToast }: Props) 
         </span>
       </header>
 
-      <p className="msnLead">{copy.msnLead}</p>
+      <div className="msnIntro">
+        <p className="msnLead">{copy.msnLead}</p>
+        <button
+          type="button"
+          className="msnGuideBtn"
+          aria-expanded={guideOpen}
+          aria-controls="msnGuidePanel"
+          onClick={toggleGuide}
+        >
+          <span className="msnGuideQ" aria-hidden="true">
+            ?
+          </span>
+          <span className="msnGuideBtnText">{copy.msnGuideBtn}</span>
+          <span className="msnGuideCaret" aria-hidden="true">
+            ▾
+          </span>
+        </button>
+      </div>
+
+      {guideOpen ? (
+        <div className="msnGuide" id="msnGuidePanel" role="region" aria-label={copy.msnGuideTitle}>
+          <div className="msnGuideHead">
+            <b>{copy.msnGuideTitle}</b>
+            <span aria-hidden="true">1 → 2 → 3</span>
+          </div>
+          <ol className="msnGuideSteps">
+            {guideSteps.map((step, index) => (
+              <li key={step.title} className="msnGuideStep">
+                <span className="msnGuideNum" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span className="msnGuideText">
+                  <b>{step.title}</b>
+                  <span>{step.body}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
 
       {/* ── 출동 슬롯 ── */}
       <section className="msnSec" aria-label={copy.msnSlots}>
