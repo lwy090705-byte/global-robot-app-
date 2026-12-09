@@ -213,6 +213,7 @@ const id: Dict = {
   piPremiumDesc: "Dengan 2 Pi: bandingkan hingga 4 robot, simpanan tanpa batas, lencana premium, dan laporan lengkap.",
   piOwned: "Sudah dimiliki",
   piBuyWith: "Dapatkan dengan {amount} π",
+  piDonateAgain: "Dukung lagi ({amount} π)",
   piOpenReport: "Lihat laporan saya",
   piPreview: "Pratinjau",
   piThanks: "Terima kasih atas dukungan Anda. Lencana pendukung kini ditampilkan.",

@@ -209,6 +209,7 @@ const zh: Dict = {
   piPremiumDesc: "2 Pi 解锁 4 台同时对比、无限收藏、高级徽章和定制报告。",
   piOwned: "已拥有",
   piBuyWith: "{amount} π 获取",
+  piDonateAgain: "再次赞助（{amount} π）",
   piOpenReport: "查看我的报告",
   piPreview: "预览",
   piThanks: "感谢您的支持，现已显示支持者徽章。",

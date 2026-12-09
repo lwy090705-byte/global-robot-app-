@@ -213,6 +213,7 @@ const vi: Dict = {
   piPremiumDesc: "Với 2 Pi: so sánh tới 4 robot, lưu không giới hạn, huy hiệu cao cấp và báo cáo đầy đủ.",
   piOwned: "Đã có",
   piBuyWith: "Nhận với {amount} π",
+  piDonateAgain: "Ủng hộ lại ({amount} π)",
   piOpenReport: "Xem báo cáo của tôi",
   piPreview: "Xem trước",
   piThanks: "Cảm ơn bạn đã ủng hộ. Huy hiệu người ủng hộ đã hiển thị.",

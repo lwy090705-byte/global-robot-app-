@@ -2094,6 +2094,11 @@ table.cmp .rm {
   flex-wrap: wrap;
 }
 
+/* 후원자 배지 + 감사 문구 아래에 재후원 버튼이 붙을 때 간격 */
+.storeRowAfterThanks {
+  margin-top: 8px;
+}
+
 .storeBtn {
   padding: 9px 14px;
   font-size: 11px;

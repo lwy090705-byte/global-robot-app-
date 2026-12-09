@@ -215,6 +215,7 @@ const fr: Dict = {
     "Pour 2 Pi : comparer jusqu'à 4 robots, favoris illimités, badge premium et rapport complet.",
   piOwned: "Acquis",
   piBuyWith: "Obtenir pour {amount} π",
+  piDonateAgain: "Soutenir à nouveau ({amount} π)",
   piOpenReport: "Voir mon rapport",
   piPreview: "Aperçu",
   piThanks: "Merci pour votre soutien. Votre badge de soutien est affiché.",

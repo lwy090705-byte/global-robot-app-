@@ -213,6 +213,7 @@ const ja: Dict = {
     "2 Piで、4台同時比較・お気に入り無制限・プレミアムバッジ・カスタムレポートをすべて開きます。",
   piOwned: "利用中",
   piBuyWith: "{amount} πで受け取る",
+  piDonateAgain: "もう一度応援する（{amount} π）",
   piOpenReport: "レポートを見る",
   piPreview: "プレビュー",
   piThanks: "ご支援ありがとうございます。支援者バッジが表示されます。",

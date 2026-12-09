@@ -210,6 +210,7 @@ const th: Dict = {
   piPremiumDesc: "ด้วย 2 Pi เปรียบเทียบได้ถึง 4 ตัว บันทึกไม่จำกัด ป้ายพรีเมียม และรายงานเต็ม",
   piOwned: "มีแล้ว",
   piBuyWith: "รับด้วย {amount} π",
+  piDonateAgain: "สนับสนุนอีกครั้ง ({amount} π)",
   piOpenReport: "ดูรายงานของฉัน",
   piPreview: "ดูตัวอย่าง",
   piThanks: "ขอบคุณที่สนับสนุน ป้ายผู้สนับสนุนแสดงแล้ว",

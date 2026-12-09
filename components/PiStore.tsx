@@ -114,9 +114,17 @@ export default function PiStore({ lang }: { lang: Locale }) {
           <p>{tx(copy.supporterDesc, lang)}</p>
           {owned.supporter ? (
             <div className="storeThanks">{tx(copy.thanks, lang)}</div>
-          ) : (
-            renderPay("supporter_1pi", tx(copy.buyWith, lang).replace("{amount}", String(SUPPORTER.amount)))
-          )}
+          ) : null}
+          {/* 후원 여부와 상관없이 버튼은 늘 남긴다. 이미 후원한 경우에는 '다시 후원하기'로 재후원을 받는다. */}
+          <div className={owned.supporter ? "storeRow storeRowAfterThanks" : "storeRow"}>
+            {renderPay(
+              "supporter_1pi",
+              (owned.supporter ? tx(copy.donateAgain, lang) : tx(copy.buyWith, lang)).replace(
+                "{amount}",
+                String(SUPPORTER.amount),
+              ),
+            )}
+          </div>
         </article>
 
         {/* 2) 맞춤 추천 리포트 */}
@@ -174,7 +182,11 @@ export default function PiStore({ lang }: { lang: Locale }) {
       </div>
 
       {message === "paid" && paidProduct ? (
-        <div className="payMsg good">{tx(copy.payDone, lang)}</div>
+        <div className="payMsg good">
+          {paidProduct === "supporter_1pi"
+            ? `${tx(copy.payDone, lang)} ${tx(copy.thanks, lang)}`
+            : tx(copy.payDone, lang)}
+        </div>
       ) : null}
       {message === "cancelled" ? <div className="payMsg">{tx(copy.payCancelled, lang)}</div> : null}
       {message === "failed" ? (

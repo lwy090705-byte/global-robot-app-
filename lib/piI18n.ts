@@ -22,6 +22,7 @@ const PI_KEYS = {
   premiumDesc: "piPremiumDesc",
   owned: "piOwned",
   buyWith: "piBuyWith",
+  donateAgain: "piDonateAgain",
   openReport: "piOpenReport",
   preview: "piPreview",
   thanks: "piThanks",

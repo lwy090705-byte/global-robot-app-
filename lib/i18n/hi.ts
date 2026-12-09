@@ -213,6 +213,7 @@ const hi: Dict = {
   piPremiumDesc: "2 Pi में 4 रोबोट की एक साथ तुलना, असीमित सेव, प्रीमियम बैज और पूरी रिपोर्ट।",
   piOwned: "खरीदा हुआ",
   piBuyWith: "{amount} π में पाएँ",
+  piDonateAgain: "फिर से सहयोग करें ({amount} π)",
   piOpenReport: "मेरी रिपोर्ट देखें",
   piPreview: "झलक",
   piThanks: "सहयोग के लिए धन्यवाद। आपका सहयोगी बैज दिख रहा है।",

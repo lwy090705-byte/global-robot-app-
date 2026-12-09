@@ -305,6 +305,7 @@ export type Dict = {
   piPremiumDesc: string;
   piOwned: string;
   piBuyWith: string;
+  piDonateAgain: string;
   piOpenReport: string;
   piPreview: string;
   piThanks: string;
@@ -548,6 +549,7 @@ const ko: Dict = {
     "2 Pi로 비교 4종 동시 비교 · 무제한 찜 · 프리미엄 배지 · 맞춤 리포트까지 모두 엽니다.",
   piOwned: "보유 중",
   piBuyWith: "{amount} π로 받기",
+  piDonateAgain: "다시 후원하기 ({amount} π)",
   piOpenReport: "맞춤 리포트 보기",
   piPreview: "미리보기",
   piThanks: "후원해 주셔서 감사합니다. 후원자 배지가 표시됩니다.",
@@ -797,6 +799,7 @@ const en: Dict = {
     "For 2 Pi: compare up to 4 robots, unlimited saves, a premium badge and the full report.",
   piOwned: "Owned",
   piBuyWith: "Get for {amount} π",
+  piDonateAgain: "Donate again ({amount} π)",
   piOpenReport: "Open my report",
   piPreview: "Preview",
   piThanks: "Thank you for your support. Your supporter badge is now shown.",

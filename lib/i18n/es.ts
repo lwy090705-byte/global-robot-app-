@@ -214,6 +214,7 @@ const es: Dict = {
   piPremiumDesc: "Por 2 Pi: compara hasta 4 robots, favoritos ilimitados, insignia premium y el informe completo.",
   piOwned: "Adquirido",
   piBuyWith: "Obtener por {amount} π",
+  piDonateAgain: "Volver a apoyar ({amount} π)",
   piOpenReport: "Ver mi informe",
   piPreview: "Vista previa",
   piThanks: "Gracias por tu apoyo. Ya se muestra tu insignia de colaborador.",

@@ -215,6 +215,7 @@ const de: Dict = {
     "Für 2 Pi: bis zu 4 Roboter vergleichen, unbegrenzte Merkliste, Premium-Abzeichen und der volle Report.",
   piOwned: "Vorhanden",
   piBuyWith: "Für {amount} π holen",
+  piDonateAgain: "Erneut unterstützen ({amount} π)",
   piOpenReport: "Meinen Report öffnen",
   piPreview: "Vorschau",
   piThanks: "Danke für die Unterstützung. Dein Unterstützer-Abzeichen wird jetzt angezeigt.",
