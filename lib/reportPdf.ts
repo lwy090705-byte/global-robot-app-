@@ -300,17 +300,6 @@ export async function buildReportPdf(
     roundedRect(ctx, MARGIN, top, CONTENT_W, cardH, 12);
     ctx.stroke();
 
-    // 순번
-    ctx.fillStyle = "#1668d8";
-    ctx.beginPath();
-    ctx.arc(MARGIN + 22, top + 22, 12, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    font(ctx, 12, 800);
-    ctx.textAlign = "center";
-    ctx.fillText(String(index + 1), MARGIN + 22, top + 26.5);
-    ctx.textAlign = "left";
-
     // 사진
     if (img) drawImageCover(ctx, img, MARGIN + 12, top + 12, 76, 54);
     else {
@@ -318,6 +307,20 @@ export async function buildReportPdf(
       roundedRect(ctx, MARGIN + 12, top + 12, 76, 54, 8);
       ctx.fill();
     }
+
+    // 순번 — 사진 위에 얹어 카드 모서리를 덮는다
+    ctx.fillStyle = "#1668d8";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(MARGIN + 20, top + 20, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    font(ctx, 11.5, 800);
+    ctx.textAlign = "center";
+    ctx.fillText(String(index + 1), MARGIN + 20, top + 24);
+    ctx.textAlign = "left";
 
     let ty = top + 30;
     ctx.fillStyle = "#0a2440";
