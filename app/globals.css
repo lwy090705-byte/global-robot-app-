@@ -3556,6 +3556,37 @@ table.cmp .rm {
   }
 }
 
+/* 폭이 좁은 폰에서는 'Bahasa Indonesia' 같은 가장 긴 언어 이름도
+   로고 워드마크를 가리지 않도록 버튼을 조금 줄인다. */
+@media (max-width: 430px) {
+  .lang {
+    right: 10px;
+    padding: 2px;
+  }
+
+  .lang .langCurrent {
+    gap: 4px;
+    padding: 5px 8px;
+    font-size: 10.5px;
+  }
+
+  .lang .langCurrent .globe svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .lang .langCurrent .caret {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 379px) {
+  .lang .langCurrent {
+    padding: 4px 6px;
+    font-size: 9.5px;
+  }
+}
+
 /* ═══════════════════════ 메카 등급 · 출석 · 퀴즈 ═══════════════════════ */
 
 .mrkStrip {
