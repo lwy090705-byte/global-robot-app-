@@ -16,6 +16,7 @@ import {
   type Entitlements,
   type ProductId,
 } from "@/lib/piProducts";
+import { isSandbox } from "@/lib/pi-mode";
 
 export type PiEnvStatus = "checking" | "browser" | "ready" | "error";
 
@@ -64,14 +65,18 @@ const SDK_WAIT_MS = 8000;
 const AUTH_TIMEOUT_MS = 30000;
 
 /**
- * develop.pinet.com에 등록된 Global Robot Hub는 Pi Testnet 앱이다.
- * 메인넷 앱으로 옮길 때 Vercel 환경변수 NEXT_PUBLIC_PI_SANDBOX=false 만 바꾸면 된다.
+ * develop.pinet.com에는 Testnet(Staging) 앱과 Mainnet(Production) 앱이 함께 등록되어 있고,
+ * 두 앱을 같은 Vercel 프로젝트가 서빙한다. 그래서 sandbox 여부는 빌드 시 환경변수가 아니라
+ * 지금 열린 호스트로 정한다(`lib/pi-mode.ts`). NEXT_PUBLIC_PI_SANDBOX를 명시하면 그 값이 우선한다.
  *
  * 참고: 현재 sdk.minepi.com의 pi-sdk.js는 init의 sandbox 값을 읽지 않고,
  * ① 부모 프레임이 sandbox.minepi.com인지 ② 주소의 sandbox=true 로 테스트넷을 판별한다.
- * 그래서 Pi Browser가 이 앱을 테스트넷 앱으로 열었는지가 중요하고, 그래도 sandbox 의도를 남겨 둔다.
+ * 그래도 sandbox 의도를 남겨 둔다.
  */
-const PI_SANDBOX = process.env.NEXT_PUBLIC_PI_SANDBOX !== "false";
+function piSandboxNow(): boolean {
+  if (typeof window === "undefined") return process.env.NEXT_PUBLIC_PI_SANDBOX !== "false";
+  return isSandbox(window.location.hostname);
+}
 
 /** 결제 서버 설정이 아직 없는 경우 — 사용자 잘못이 아니라 운영 설정 문제로 안내한다. */
 const UNAVAILABLE_ERRORS = new Set([
@@ -415,7 +420,7 @@ export function PiProvider({ children }: { children: ReactNode }) {
       void waitForPi(SDK_WAIT_MS).then((pi) => {
         if (!pi || cancelled) return;
         try {
-          pi.init({ version: "2.0", sandbox: PI_SANDBOX });
+          pi.init({ version: "2.0", sandbox: piSandboxNow() });
         } catch {
           /* 일반 브라우저에서는 실패해도 무시 */
         }
@@ -433,8 +438,8 @@ export function PiProvider({ children }: { children: ReactNode }) {
         return;
       }
       try {
-        // 테스트넷 앱이므로 sandbox로 초기화한다(현재 SDK는 부모 프레임을 보고 한 번 더 판별한다).
-        pi.init({ version: "2.0", sandbox: PI_SANDBOX });
+        // 호스트가 Testnet이면 sandbox, Mainnet이면 실결제로 초기화한다(현재 SDK는 부모 프레임을 보고 한 번 더 판별한다).
+        pi.init({ version: "2.0", sandbox: piSandboxNow() });
       } catch {
         setStatus("error");
         return;

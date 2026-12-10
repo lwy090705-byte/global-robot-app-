@@ -35,23 +35,33 @@ export type PiPayment = {
 
 export type PiFailure = { ok: false; error: string; status: number };
 
-function apiKey(): string | null {
-  const key = process.env.PI_NETWORK_API_KEY;
-  return typeof key === "string" && key.trim() ? key.trim() : null;
+/**
+ * 이 요청이 쓸 Pi API 키.
+ *
+ * 같은 Vercel 프로젝트가 Testnet(Staging)과 Mainnet(Production) 두 Pi 앱을 함께
+ * 서빙하므로, 라우트가 호스트로 고른 키를 넘겨 준다(`lib/pi-mode.ts`의
+ * `piServerKey`). 넘기지 않으면 예전처럼 `PI_NETWORK_API_KEY`(Testnet)를 쓴다.
+ */
+function apiKey(explicit?: string | null): string | null {
+  const candidate =
+    typeof explicit === "string" && explicit.trim() ? explicit : process.env.PI_NETWORK_API_KEY;
+  return typeof candidate === "string" && candidate.trim() ? candidate.trim() : null;
 }
 
-export function hasPiApiKey(): boolean {
-  return apiKey() !== null;
+export function hasPiApiKey(explicit?: string | null): boolean {
+  return apiKey(explicit) !== null;
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : null;
 }
 
-async function callPi(path: string, init: { method: "GET" | "POST"; body?: unknown }): Promise<
-  { ok: true; payment: PiPayment } | PiFailure
-> {
-  const key = apiKey();
+async function callPi(
+  path: string,
+  init: { method: "GET" | "POST"; body?: unknown },
+  explicitKey?: string | null,
+): Promise<{ ok: true; payment: PiPayment } | PiFailure> {
+  const key = apiKey(explicitKey);
   if (!key) return { ok: false, error: "pi_api_key_not_configured", status: 503 };
 
   let response: Response;
@@ -95,19 +105,20 @@ async function callPi(path: string, init: { method: "GET" | "POST"; body?: unkno
   return { ok: true, payment: record as PiPayment };
 }
 
-export function fetchPiPayment(paymentId: string) {
-  return callPi(`/v2/payments/${encodeURIComponent(paymentId)}`, { method: "GET" });
+export function fetchPiPayment(paymentId: string, key?: string | null) {
+  return callPi(`/v2/payments/${encodeURIComponent(paymentId)}`, { method: "GET" }, key);
 }
 
-export function approvePiPayment(paymentId: string) {
-  return callPi(`/v2/payments/${encodeURIComponent(paymentId)}/approve`, { method: "POST" });
+export function approvePiPayment(paymentId: string, key?: string | null) {
+  return callPi(`/v2/payments/${encodeURIComponent(paymentId)}/approve`, { method: "POST" }, key);
 }
 
-export function completePiPayment(paymentId: string, txid: string) {
-  return callPi(`/v2/payments/${encodeURIComponent(paymentId)}/complete`, {
-    method: "POST",
-    body: { txid },
-  });
+export function completePiPayment(paymentId: string, txid: string, key?: string | null) {
+  return callPi(
+    `/v2/payments/${encodeURIComponent(paymentId)}/complete`,
+    { method: "POST", body: { txid } },
+    key,
+  );
 }
 
 export type PaymentCheck = { ok: true; product: PiProduct } | { ok: false; error: string };
@@ -156,12 +167,16 @@ const inFlight = new Map<string, Promise<SettleOutcome>>();
  * 3) 블록체인 txid가 있고 아직 완료가 아니면 완료 처리한다.
  * 4) 이미 개발자 완료 상태면 아무것도 다시 보내지 않고 성공으로 돌려준다(멱등).
  */
-export function settlePiPayment(paymentId: string, txid?: string): Promise<SettleOutcome> {
+export function settlePiPayment(
+  paymentId: string,
+  txid?: string,
+  key?: string | null,
+): Promise<SettleOutcome> {
   const existing = inFlight.get(paymentId);
   if (existing) return existing;
 
   const run = (async (): Promise<SettleOutcome> => {
-    const found = await fetchPiPayment(paymentId);
+    const found = await fetchPiPayment(paymentId, key);
     if (!found.ok) return found;
 
     const payment = found.payment;
@@ -175,7 +190,7 @@ export function settlePiPayment(paymentId: string, txid?: string): Promise<Settl
 
     let approved = Boolean(status.developer_approved);
     if (!approved) {
-      const approvedRes = await approvePiPayment(paymentId);
+      const approvedRes = await approvePiPayment(paymentId, key);
       if (!approvedRes.ok) return approvedRes;
       approved = true;
     }
@@ -212,7 +227,7 @@ export function settlePiPayment(paymentId: string, txid?: string): Promise<Settl
       return { ok: false, error: "transaction_not_verified", status: 409 };
     }
 
-    const completedRes = await completePiPayment(paymentId, actualTxid);
+    const completedRes = await completePiPayment(paymentId, actualTxid, key);
     if (!completedRes.ok) return completedRes;
 
     return {

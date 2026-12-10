@@ -6,6 +6,7 @@ import {
   type Entitlements,
   type PiProduct,
 } from "./piProducts";
+import { piServerKey } from "./pi-mode";
 
 /**
  * Pi 결제 권한(후원자·리포트·프리미엄)을 서버 서명 쿠키로 발급한다 (서버 전용).
@@ -32,20 +33,22 @@ export type EntitlementReading = {
   paymentIds: string[];
 };
 
-function signingKey(): string | null {
+function signingKey(host?: string | null): string | null {
   const secret = process.env.PI_ENTITLEMENT_SECRET;
   if (typeof secret === "string" && secret.trim().length >= 16) return secret.trim();
-  const apiKey = process.env.PI_NETWORK_API_KEY;
-  if (typeof apiKey === "string" && apiKey.trim()) {
-    return createHmac("sha256", apiKey.trim())
+  // 호스트별 Pi 키에서 파생한다. Testnet·Mainnet 키가 다르므로 파생 키도 따로 가고,
+  // 쿠키는 도메인별로 저장되니 서로 섞이지 않는다.
+  const apiKey = piServerKey(host);
+  if (apiKey) {
+    return createHmac("sha256", apiKey)
       .update("global-robot-app/pi-entitlements/v1")
       .digest("hex");
   }
   return null;
 }
 
-export function hasEntitlementKey(): boolean {
-  return signingKey() !== null;
+export function hasEntitlementKey(host?: string | null): boolean {
+  return signingKey(host) !== null;
 }
 
 function b64url(input: Buffer | string): string {
@@ -80,10 +83,13 @@ function parseClaims(raw: string): Claims | null {
 }
 
 /** 쿠키 값을 검증해 권한과 처리 이력을 돌려준다. 서명이 틀리면 아무 권한도 주지 않는다. */
-export function readEntitlements(token: string | undefined | null): EntitlementReading {
+export function readEntitlements(
+  token: string | undefined | null,
+  host?: string | null,
+): EntitlementReading {
   const empty: EntitlementReading = { entitlements: emptyEntitlements(), paymentIds: [] };
   if (!token) return empty;
-  const key = signingKey();
+  const key = signingKey(host);
   if (!key) return empty;
 
   const dot = token.lastIndexOf(".");
@@ -108,11 +114,12 @@ export function issueEntitlements(
   existingToken: string | undefined | null,
   product: PiProduct,
   paymentId: string,
+  host?: string | null,
 ): { token: string; entitlements: Entitlements } | null {
-  const key = signingKey();
+  const key = signingKey(host);
   if (!key) return null;
 
-  const current = readEntitlements(existingToken);
+  const current = readEntitlements(existingToken, host);
   const entitlements = mergeEntitlements(current.entitlements, entitlementsOf([product]));
   const paymentIds = [paymentId, ...current.paymentIds.filter((id) => id !== paymentId)].slice(
     0,

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { piServerKey } from "@/lib/pi-mode";
 import { approvePiPayment, fetchPiPayment, hasPiApiKey, verifyPiPayment } from "@/lib/piServer";
 
 /**
@@ -9,6 +10,7 @@ import { approvePiPayment, fetchPiPayment, hasPiApiKey, verifyPiPayment } from "
  * 3) 통과하면 /approve 를 호출한다.
  *
  * API 키가 없으면 503을 돌려주고 키 값은 응답·로그에 절대 쓰지 않는다.
+ * Staging(Testnet)과 Production(Mainnet)이 같은 프로젝트에서 서로 다른 키를 쓴다.
  */
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -29,18 +31,20 @@ function readPaymentId(body: unknown): string {
 const NOT_FOUND_ATTEMPTS = 5;
 const NOT_FOUND_DELAY_MS = 700;
 
-async function fetchPiPaymentRetrying(paymentId: string) {
-  let result = await fetchPiPayment(paymentId);
+async function fetchPiPaymentRetrying(paymentId: string, key: string) {
+  let result = await fetchPiPayment(paymentId, key);
   for (let attempt = 1; attempt < NOT_FOUND_ATTEMPTS; attempt += 1) {
     if (result.ok || result.error !== "payment_not_found") return result;
     await new Promise((resolve) => setTimeout(resolve, NOT_FOUND_DELAY_MS));
-    result = await fetchPiPayment(paymentId);
+    result = await fetchPiPayment(paymentId, key);
   }
   return result;
 }
 
 export async function POST(request: Request) {
-  if (!hasPiApiKey()) return fail("pi_api_key_not_configured", 503);
+  // 이 요청이 온 호스트의 네트워크(Testnet/Mainnet) 키를 쓴다.
+  const apiKey = piServerKey(request.headers.get("host"));
+  if (!hasPiApiKey(apiKey)) return fail("pi_api_key_not_configured", 503);
 
   let body: unknown;
   try {
@@ -52,7 +56,7 @@ export async function POST(request: Request) {
   const paymentId = readPaymentId(body);
   if (!paymentId) return fail("invalid_payment_id", 400);
 
-  const found = await fetchPiPaymentRetrying(paymentId);
+  const found = await fetchPiPaymentRetrying(paymentId, apiKey);
   if (!found.ok) return fail(found.error, found.status);
 
   const check = verifyPiPayment(found.payment);
@@ -67,7 +71,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const approved = await approvePiPayment(paymentId);
+  const approved = await approvePiPayment(paymentId, apiKey);
   if (!approved.ok) return fail(approved.error, approved.status);
 
   return NextResponse.json(

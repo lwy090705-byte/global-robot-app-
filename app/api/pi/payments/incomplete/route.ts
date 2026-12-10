@@ -5,6 +5,7 @@ import {
   hasEntitlementKey,
   issueEntitlements,
 } from "@/lib/piEntitlements";
+import { piServerKey } from "@/lib/pi-mode";
 import { hasPiApiKey, settlePiPayment } from "@/lib/piServer";
 
 /**
@@ -30,8 +31,11 @@ function readPaymentId(body: unknown): string {
 }
 
 export async function POST(request: NextRequest) {
-  if (!hasPiApiKey()) return fail("pi_api_key_not_configured", 503);
-  if (!hasEntitlementKey()) return fail("entitlement_secret_not_configured", 503);
+  // 이 요청이 온 호스트의 네트워크(Testnet/Mainnet) 키와 그 키에서 파생한 서명 키를 쓴다.
+  const host = request.headers.get("host");
+  const apiKey = piServerKey(host);
+  if (!hasPiApiKey(apiKey)) return fail("pi_api_key_not_configured", 503);
+  if (!hasEntitlementKey(host)) return fail("entitlement_secret_not_configured", 503);
 
   let body: unknown;
   try {
@@ -43,7 +47,7 @@ export async function POST(request: NextRequest) {
   const paymentId = readPaymentId(body);
   if (!paymentId) return fail("invalid_payment_id", 400);
 
-  const outcome = await settlePiPayment(paymentId);
+  const outcome = await settlePiPayment(paymentId, undefined, apiKey);
   if (!outcome.ok) return fail(outcome.error, outcome.status);
 
   if (!outcome.completed) {
@@ -58,6 +62,7 @@ export async function POST(request: NextRequest) {
     request.cookies.get(ENTITLEMENT_COOKIE)?.value,
     outcome.product,
     paymentId,
+    host,
   );
   if (!issued) return fail("entitlement_secret_not_configured", 503);
 

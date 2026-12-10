@@ -9,7 +9,11 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
-  const reading = readEntitlements(request.cookies.get(ENTITLEMENT_COOKIE)?.value);
+  // 서명 키가 호스트의 네트워크(Testnet/Mainnet)에 따라 파생되므로 호스트를 함께 넘긴다.
+  const reading = readEntitlements(
+    request.cookies.get(ENTITLEMENT_COOKIE)?.value,
+    request.headers.get("host"),
+  );
   return NextResponse.json(
     { ok: true, entitlements: reading.entitlements },
     { headers: { "Cache-Control": "no-store" } },
