@@ -6,7 +6,7 @@ import { pc } from "@/lib/partnerI18n";
 import type { Locale } from "@/lib/types";
 
 /** 제휴 문의를 받는 메일 주소 (서버 저장 없이 mailto로만 넘긴다) */
-const PARTNER_MAIL = "lwy2016@naver.com";
+const PARTNER_MAIL = "lwy090705@gmail.com";
 
 type Props = {
   lang: Locale;
