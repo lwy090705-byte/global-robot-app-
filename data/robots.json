@@ -2499,8 +2499,8 @@
           "en": "Official price"
         },
         "amount": {
-          "ko": "$2,490 (개발자 툴킷 $390 상당 포함)",
-          "en": "$2,490 (incl. $390-value developer tool kit)"
+          "ko": "$2,490 (개발자 툴킷 포함)",
+          "en": "$2,490 (dev tool kit incl.)"
         },
         "usd": 2490,
         "note": {
