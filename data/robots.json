@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-14",
   "checkedNote": {
-    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 새로 공식 발표된 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu), 2026-12-10에 2종(Honghu-2·FIGUROBOT NIA)을 추가했습니다. 엔·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
-    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four robots newly announced on Dec 7, 2026 (XPeng IRON, AirZero, Cinnamon 2, Honghu) and two more added on Dec 10, 2026 (Honghu-2, FIGUROBOT NIA). Yen, euro and yuan amounts are rough conversions used only for the budget filter."
+    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 새로 공식 발표된 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu), 2026-12-10에 2종(Honghu-2·FIGUROBOT NIA), 2026-12-14에 3종(FF Nova·FF Nova Mini·ALLEX-02)을 추가했습니다. 엔·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
+    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four robots newly announced on Dec 7, 2026 (XPeng IRON, AirZero, Cinnamon 2, Honghu), two more added on Dec 10, 2026 (Honghu-2, FIGUROBOT NIA) and three added on Dec 14, 2026 (FF Nova, FF Nova Mini, ALLEX-02). Yen, euro and yuan amounts are rough conversions used only for the budget filter."
   },
   "robots": [
     {
@@ -2409,6 +2409,328 @@
       },
       "url": "https://greenfunding.jp/figurobot/projects/9560",
       "urlLabel": "greenfunding.jp/figurobot"
+    },
+    {
+      "id": "ff-nova",
+      "cat": "humanoid",
+      "maker": "Faraday Future · FFR",
+      "name": "FF Nova",
+      "tag": {
+        "ko": "2,500달러 미만의 개발자용 휴머노이드",
+        "en": "Entry-level humanoid under $2,500"
+      },
+      "highlights": [
+        {
+          "ko": "전신 20관절 · 49.7 cm · 2.8 kg",
+          "en": "20 DoF · 49.7 cm · 2.8 kg"
+        },
+        {
+          "ko": "두 발로 걷고, 분리형 바퀴 베이스로 이동",
+          "en": "Walks on two legs, rolls on a detachable base"
+        },
+        {
+          "ko": "공식가 $2,490 · 사전예약, 2027년 1월 첫 출고",
+          "en": "$2,490 official · preorder, ships from Jan 2027"
+        }
+      ],
+      "specs": [
+        [
+          "height",
+          "49.7 cm (19.6 in)"
+        ],
+        [
+          "weight",
+          {
+            "ko": "2.8 kg (본체) · 2.12 kg (카트)",
+            "en": "2.8 kg robot · 2.12 kg cart"
+          }
+        ],
+        [
+          "dof",
+          {
+            "ko": "20 (머리 2 · 팔 6 · 다리 12)",
+            "en": "20 (head 2 · arms 6 · legs 12)"
+          }
+        ],
+        [
+          "speed",
+          {
+            "ko": "이족 0.1 m/s · 카트 0.8 m/s · 단차 2 cm",
+            "en": "Biped 0.1 m/s · cart 0.8 m/s · 2 cm obstacle"
+          }
+        ],
+        [
+          "compute",
+          {
+            "ko": "10 TOPS · 8 GB RAM · 32 GB 저장",
+            "en": "10 TOPS · 8 GB RAM · 32 GB storage"
+          }
+        ],
+        [
+          "sensor",
+          {
+            "ko": "2D LiDAR · 4 MP 광각 카메라 · 3D ToF · 3마이크 링",
+            "en": "2D LiDAR · 4 MP wide camera · 3D ToF · 3-mic ring"
+          }
+        ],
+        [
+          "sdk",
+          {
+            "ko": "오픈 SDK · ROS 2 · Sim2Real 강화학습",
+            "en": "Open SDK · ROS 2 · Sim2Real reinforcement learning"
+          }
+        ],
+        [
+          "net",
+          "Wi-Fi 6 · BLE 5.4"
+        ],
+        [
+          "release",
+          {
+            "ko": "사전예약 판매 중 · 첫 물량 2027년 1월경 출고",
+            "en": "On preorder · first wave ships around Jan 2027"
+          }
+        ]
+      ],
+      "price": {
+        "status": "official",
+        "badge": {
+          "ko": "공식 판매가",
+          "en": "Official price"
+        },
+        "amount": {
+          "ko": "$2,490 (개발자 툴킷 $390 상당 포함)",
+          "en": "$2,490 (incl. $390-value developer tool kit)"
+        },
+        "usd": 2490,
+        "note": {
+          "ko": "패러데이퓨처(FFAI)와 로봇 자회사 FFR이 2026년 10월 15일(미국 행사는 10월 14일) 발표한 개발자·교육기관용 엔트리 휴머노이드입니다. 회사는 미국에서 2,500달러 미만 휴머노이드는 처음이라고 밝혔습니다. 1단계는 초청제 100대 한정으로 첫 20대를 바로 인도했고, 지금은 누구나 사전예약할 수 있으며 첫 사전예약 물량은 2027년 1월경 출고 예정입니다. 가격은 본체 $2,490이고 개발자 스킬 패키지는 $390이며, 스토어에서는 개발자 툴킷($390 상당)을 무료로 줍니다. 세금·배송비는 별도입니다.",
+          "en": "An entry-level humanoid for developers and education, launched by Faraday Future (FFAI) and its robotics arm FFR on Oct 15, 2026 (the US event was Oct 14). The company calls it the first humanoid in the US under $2,500. Phase One was invitation-only, limited to 100 units, with the first 20 delivered immediately; preorders are now open to everyone and the first preorder wave is expected to ship around January 2027. The robot is $2,490, the Developer Skills Package $390, and the store adds a free Developer Tool Kit ($390 value). Tax and shipping are extra."
+        },
+        "source": {
+          "ko": "FF·FFR 보도자료 · robotics.ff.com · shop.ff.com (2026-12-14 확인)",
+          "en": "FF/FFR press release · robotics.ff.com · shop.ff.com (checked Dec 14, 2026)"
+        }
+      },
+      "url": "https://robotics.ff.com/us/nova/",
+      "urlLabel": "robotics.ff.com/us/nova"
+    },
+    {
+      "id": "ff-nova-mini",
+      "cat": "humanoid",
+      "maker": "Faraday Future · FFR",
+      "name": "FF Nova Mini",
+      "tag": {
+        "ko": "8세부터 배우는 299달러 교육용 휴머노이드",
+        "en": "$299 educational humanoid for ages 8+"
+      },
+      "highlights": [
+        {
+          "ko": "34.9 cm · 0.94 kg · 알루미늄 프레임",
+          "en": "34.9 cm · 0.94 kg · aluminium frame"
+        },
+        {
+          "ko": "서보 17개 · 앞구르기까지 하는 이족보행",
+          "en": "17 servos · bipedal, even forward rolls"
+        },
+        {
+          "ko": "$299 판매 중 · 커리큘럼은 $499 별도",
+          "en": "$299 on sale · curriculum $499 extra"
+        }
+      ],
+      "specs": [
+        [
+          "height",
+          "34.9 cm (13.7 in)"
+        ],
+        [
+          "weight",
+          "0.94 kg (2.1 lb)"
+        ],
+        [
+          "dof",
+          {
+            "ko": "17 (머리 1 · 팔 3×2 · 다리 5×2)",
+            "en": "17 (head 1 · arms 3×2 · legs 5×2)"
+          }
+        ],
+        [
+          "battery",
+          {
+            "ko": "약 1시간 사용 · 같은 시간 충전",
+            "en": "About 1 h use, 1 h recharge"
+          }
+        ],
+        [
+          "control",
+          {
+            "ko": "음성 명령 40+ · 블록 코딩 · 손동작 티칭",
+            "en": "40+ voice commands · block coding · pose teaching"
+          }
+        ],
+        [
+          "moves",
+          {
+            "ko": "기본 동작·춤 50+ 내장",
+            "en": "50+ preloaded moves and dances"
+          }
+        ],
+        [
+          "age",
+          {
+            "ko": "만 8세 이상 · K-12 교실·가정",
+            "en": "Ages 8+ · K–12 classrooms and home"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2026-10-15 판매 시작",
+            "en": "On sale since Oct 15, 2026"
+          }
+        ]
+      ],
+      "price": {
+        "status": "official",
+        "badge": {
+          "ko": "공식 판매가",
+          "en": "Official price"
+        },
+        "amount": {
+          "ko": "$299 (커리큘럼 $499 별도)",
+          "en": "$299 (curriculum $499 extra)"
+        },
+        "usd": 299,
+        "note": {
+          "ko": "패러데이퓨처와 FFR이 2026년 10월 15일 FF Nova와 함께 내놓고 같은 날부터 판매한 교육용 휴머노이드입니다. 무게 0.94 kg의 알루미늄 프레임에 서보 17개를 넣어 걷고 돌고 스스로 일어나며 앞구르기까지 합니다. 음성 명령 40여 가지, 손으로 자세를 잡아 가르치는 티칭, 앱의 블록 코딩으로 움직이며 기본 동작·춤 50여 가지가 들어 있습니다. 대상은 만 8세 이상이고 K-12 교실·방과후·가정용입니다. 16차시 8주 라이브 수업인 'Physical AI Spark Program' 커리큘럼은 $499이며 로봇 가격에 포함되지 않습니다(수강생에게는 로봇 구매용 바우처 제공). 개발자용 전체 SDK는 공개하지 않았습니다. 가격은 미국 MSRP이고 세금·배송비는 결제 시 계산됩니다.",
+          "en": "An educational humanoid that Faraday Future and FFR launched alongside FF Nova on Oct 15, 2026 and began selling the same day. A 0.94 kg aluminium-alloy frame with 17 servos lets it walk, turn, stand up on its own and even do a forward roll. It runs on 40+ voice commands, hands-on pose teaching and block coding in the app, with 50+ preloaded moves and dances. It is aimed at children aged eight and up in K–12 classrooms, after-school programmes and at home. The 'Physical AI Spark Program' curriculum — 16 live sessions over eight weeks — costs $499 and is not included in the robot price (course buyers get a voucher toward the robot). No full developer SDK is published. The price is the US MSRP; tax and shipping are calculated at checkout."
+        },
+        "source": {
+          "ko": "FF·FFR 보도자료 · robotics.ff.com · shop.ff.com (2026-12-14 확인)",
+          "en": "FF/FFR press release · robotics.ff.com · shop.ff.com (checked Dec 14, 2026)"
+        }
+      },
+      "url": "https://robotics.ff.com/us/nova-mini/",
+      "urlLabel": "robotics.ff.com/us/nova-mini"
+    },
+    {
+      "id": "allex-02",
+      "availability": "upcoming",
+      "cat": "humanoid",
+      "maker": "WIRobotics",
+      "name": "ALLEX-02",
+      "tag": {
+        "ko": "바퀴로 이동하는 전신 힘감지 휴머노이드",
+        "en": "Wheeled mobile humanoid with whole-body force sensing"
+      },
+      "highlights": [
+        {
+          "ko": "전신 52자유도 · 180 cm · 120 kg",
+          "en": "52 DoF · 180 cm · 120 kg"
+        },
+        {
+          "ko": "바닥부터 2 m 높이까지 작업 · 손끝 40 N",
+          "en": "Works from the floor to 2 m high · 40 N fingertips"
+        },
+        {
+          "ko": "CES 2027(1/6~9) 첫 공개 · 2027년 국내 공급",
+          "en": "CES 2027 debut (Jan 6–9) · Korea supply in 2027"
+        }
+      ],
+      "specs": [
+        [
+          "height",
+          {
+            "ko": "약 180 cm (직립)",
+            "en": "About 180 cm upright"
+          }
+        ],
+        [
+          "weight",
+          {
+            "ko": "약 120 kg",
+            "en": "About 120 kg"
+          }
+        ],
+        [
+          "dof",
+          {
+            "ko": "52 (팔 7×2 · 손 15×2 · 목·허리·하체 5 · 이동부 3)",
+            "en": "52 (arms 7×2 · hands 15×2 · neck/waist/lower body 5 · base 3)"
+          }
+        ],
+        [
+          "move",
+          {
+            "ko": "4륜 각각 구동·조향 · 최고 1.5 m/s · 경사 7° · 단차 20 mm",
+            "en": "4 wheels driven and steered individually · 1.5 m/s · 7° slope · 20 mm step"
+          }
+        ],
+        [
+          "reach",
+          {
+            "ko": "하체 높이 조절로 바닥~2 m 이상 작업",
+            "en": "Height-adjustable lower body, floor to 2 m+"
+          }
+        ],
+        [
+          "payload",
+          {
+            "ko": "팔 3 kg · 손 훅 그립 30 kg 이상",
+            "en": "Arms 3 kg · hands hold 30 kg+ in hook grip"
+          }
+        ],
+        [
+          "hand",
+          {
+            "ko": "15자유도 · 손끝 40 N · 50 gf 감지",
+            "en": "15 DoF · 40 N fingertips · detects 50 gf"
+          }
+        ],
+        [
+          "sensor",
+          {
+            "ko": "RGB-D 스테레오 + ToF · 2D LiDAR 3대 · 6축 IMU",
+            "en": "Stereo RGB-D + ToF · 3× 2D LiDAR · 6-axis IMU"
+          }
+        ],
+        [
+          "safety",
+          {
+            "ko": "중력보상으로 전원이 끊겨도 자세 유지 · 전신 역구동",
+            "en": "Gravity compensation holds the pose when powered off · whole-body back-drivability"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2027년 1월 CES 첫 공개 · 2027년 국내 공급 · 2028년 양산",
+            "en": "CES debut Jan 2027 · Korea supply 2027 · mass production 2028"
+          }
+        ]
+      ],
+      "price": {
+        "status": "undisclosed",
+        "badge": {
+          "ko": "가격 미공개 · B2B",
+          "en": "Undisclosed · B2B"
+        },
+        "amount": {
+          "ko": "가격 미공개",
+          "en": "Price not published"
+        },
+        "usd": null,
+        "note": {
+          "ko": "위로보틱스가 2026년 12월 14일 CES 2027(2027년 1월 6~9일, 라스베이거스)에서 처음 공개한다고 밝힌 이동형 휴머노이드입니다. CES 2026에서 소개한 ALLEX 상체를 개선하고 바퀴 4개를 각각 구동·조향하는 하체를 붙였습니다. 하체 높이를 조절해 바닥의 물체부터 2 m가 넘는 높이까지 작업할 수 있고, 목·허리·하체의 중력보상 장치로 전원이 끊겨도 자세를 유지합니다. 2027년부터 국내 주문을 받아 공급하고, 미국에는 상체 연구용 플랫폼과 팔·손 모듈형 양팔 시스템을 먼저 공급합니다. 2028년에는 양산 제품과 이족보행 ALLEX 연구용 플랫폼을 낼 계획이며, 양산형에는 배터리 핫스왑을 적용할 예정입니다. 가격은 공개하지 않았습니다(B2B). CES에서는 라스베이거스 컨벤션센터 사우스홀 3 위로보틱스 부스(40708)에서 하루 4차례 시연합니다.",
+          "en": "A mobile humanoid that WIRobotics said on Dec 14, 2026 it will unveil for the first time at CES 2027 (Jan 6–9, Las Vegas). It takes the improved ALLEX upper body shown at CES 2026 and adds a lower body with four individually driven and steered wheels. Height adjustment lets it work on objects from the floor up to more than 2 m, and gravity-compensation mechanisms in the neck, waist and lower body hold its pose when power is cut. Orders open in Korea in 2027; in the US the company will first supply an upper-body research platform and a dual-arm system made of arm and hand modules. In 2028 it plans the production model plus a research platform for a bipedal ALLEX, with battery hot-swap on the production version. No price has been published (B2B). At CES it demonstrates four times a day at the WIRobotics booth (40708), LVCC South Hall 3."
+        },
+        "source": {
+          "ko": "위로보틱스 발표 · 서울경제 · 이투데이 (2026-12-14 확인)",
+          "en": "WIRobotics announcement · Seoul Economic Daily · etoday (checked Dec 14, 2026)"
+        }
+      },
+      "url": "https://www.wirobotics.com/",
+      "urlLabel": "wirobotics.com"
     }
   ]
 }

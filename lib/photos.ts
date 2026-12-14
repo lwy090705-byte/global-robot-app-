@@ -3,7 +3,7 @@ import type { PhotoCredit } from "./types";
 const dir = "/images/robots";
 
 /**
- * 26종 실제 제품 사진의 출처와 라이선스.
+ * 29종 실제 제품 사진의 출처와 라이선스.
  * robots-data.md(2026-12-04 조사)의 사진 출처 표를 그대로 옮겼다.
  * Wikimedia Commons CC BY-SA 4.0 사진(Optimus, aibo)은 배포 시 저작자·라이선스 표기가 필요하다.
  */
@@ -223,6 +223,30 @@ export const PHOTOS: Record<string, PhotoCredit> = {
     credit: {
       ko: "FIGUROBOT · NIA 제품 발표 사진 (atpress 배포)",
       en: "FIGUROBOT · NIA product photo (atpress press release)",
+    },
+  },
+  "ff-nova": {
+    src: `${dir}/ff-nova.jpg`,
+    sourceUrl: "https://shop.ff.com/products/ff-nova",
+    credit: {
+      ko: "shop.ff.com · FF Nova 공식 제품 이미지",
+      en: "shop.ff.com · FF Nova official product image",
+    },
+  },
+  "ff-nova-mini": {
+    src: `${dir}/ff-nova-mini.jpg`,
+    sourceUrl: "https://shop.ff.com/products/ff-nova-mini",
+    credit: {
+      ko: "shop.ff.com · FF Nova Mini 공식 제품 이미지",
+      en: "shop.ff.com · FF Nova Mini official product image",
+    },
+  },
+  "allex-02": {
+    src: `${dir}/allex-02.jpg`,
+    sourceUrl: "https://www.etoday.co.kr/news/view/2660298",
+    credit: {
+      ko: "위로보틱스 제공 사진 (이투데이 2026-12-14)",
+      en: "Photo provided by WIRobotics (etoday, Dec 14 2026)",
     },
   },
 };

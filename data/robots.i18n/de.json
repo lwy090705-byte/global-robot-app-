@@ -1,187 +1,394 @@
 {
-  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf offiziellen Seiten und in Pressemitteilungen geprüft; enthalten sind vier am 7. Dezember 2026 vorgestellte Roboter (XPENG IRON, AirZero, Cinnamon 2, Honghu) und zwei am 10. Dezember 2026 ergänzte (Honghu-2, FIGUROBOT NIA). Yen-, Euro- und Yuan-Beträge sind grobe Umrechnungen nur für den Budgetfilter.",
+  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf offiziellen Seiten und in Pressemitteilungen geprüft; enthalten sind vier am 7. Dezember 2026 vorgestellte Roboter (XPENG IRON, AirZero, Cinnamon 2, Honghu) und zwei am 10. Dezember 2026 ergänzte (Honghu-2, FIGUROBOT NIA). Yen-, Euro- und Yuan-Beträge sind grobe Umrechnungen nur für den Budgetfilter. Am 14. Dezember 2026 kamen drei weitere hinzu (FF Nova, FF Nova Mini, ALLEX-02).",
   "robots": {
     "atlas": {
       "tag": "Industrieller elektrischer Humanoide",
-      "hl": ["56 Gelenke · Reichweite 2,3 m", "Hebt 50 kg im Moment", "Wechselt den Akku in 3 Min"],
+      "hl": [
+        "56 Gelenke · Reichweite 2,3 m",
+        "Hebt 50 kg im Moment",
+        "Wechselt den Akku in 3 Min"
+      ],
       "badge": "Nicht veröffentlicht · B2B",
       "amount": "Preis nicht veröffentlicht",
       "note": "Boston Dynamics nennt keinen Preis. Auf der CES 2026 (05.01.2026) zeigte das Unternehmen die Produktversion und erklärte, die gesamte Produktion 2026 sei vergeben, unter anderem an Hyundai RMAC und Google DeepMind. Anfragen: sales@bostondynamics.com.",
-      "specs": { "payload": "50 kg momentan / 30 kg dauerhaft", "battery": "4 h (2 h bei schwerer Last)", "charge": "Automatischer Wechsel 3 Min · Laden 1,5 h" },
+      "specs": {
+        "payload": "50 kg momentan / 30 kg dauerhaft",
+        "battery": "4 h (2 h bei schwerer Last)",
+        "charge": "Automatischer Wechsel 3 Min · Laden 1,5 h"
+      },
       "source": "Pressemitteilungen und Produktseite von Boston Dynamics (geprüft 04.12.2026)"
     },
     "optimus": {
       "tag": "Allzweck-Humanoide in Serienproduktion gestartet",
-      "hl": ["Erste Serienfertigung in Fremont", "Noch kein offizielles Datenblatt", "Zielpreis 20k–30k $ (bei Serie)"],
+      "hl": [
+        "Erste Serienfertigung in Fremont",
+        "Noch kein offizielles Datenblatt",
+        "Zielpreis 20k–30k $ (bei Serie)"
+      ],
       "badge": "Zielpreis · Nicht im Verkauf",
       "amount": "Ziel 20.000 – 30.000 $",
       "note": "Das ist kein Verkaufspreis, sondern das langfristige Ziel bei „einer Million Einheiten pro Jahr“ (Musk, Weltwirtschaftsforum Davos, 22.01.2026). Tesla hat keine Bestellseite geöffnet und nur mitgeteilt, im Oktober 2026 sei die erste Serienfertigung auf der Hochvolumen-Linie in Fremont gestartet. Lieferungen an externe Firmen sind für Ende 2027 geplant.",
-      "specs": { "height": "173 cm (Zielwert 2021)", "weight": "57 kg (Zielwert 2021)", "payload": "20 kg (Zielwert 2021)", "hand": "22 DoF pro Hand (Ankündigung 2024)", "battery": "Nicht veröffentlicht", "runtime": "Nicht veröffentlicht", "status": "Erste Serienfertigung in Fremont 2026 · externe Lieferung Ende 2027" },
+      "specs": {
+        "height": "173 cm (Zielwert 2021)",
+        "weight": "57 kg (Zielwert 2021)",
+        "payload": "20 kg (Zielwert 2021)",
+        "hand": "22 DoF pro Hand (Ankündigung 2024)",
+        "battery": "Nicht veröffentlicht",
+        "runtime": "Nicht veröffentlicht",
+        "status": "Erste Serienfertigung in Fremont 2026 · externe Lieferung Ende 2027"
+      },
       "source": "Tesla Q3-2026-Update und Berichte zu Davos (geprüft 04.12.2026)"
     },
     "g1": {
       "tag": "Leichter Humanoide für Entwickler",
-      "hl": ["1,32 m · etwa 35 kg", "3D-LiDAR + Tiefenkamera", "Ab 13.500 $ · sofort bestellbar"],
+      "hl": [
+        "1,32 m · etwa 35 kg",
+        "3D-LiDAR + Tiefenkamera",
+        "Ab 13.500 $ · sofort bestellbar"
+      ],
       "badge": "Offizieller Preis",
       "amount": "Ab 13.500 $",
       "note": "Preis im offiziellen Unitree-Store (geprüft 04.12.2026). Steuern, Versand und Zoll kommen hinzu; der Versand wird beim Bezahlen nach Adresse berechnet. G1 Pro kostet 21.500 $, G1 EDU gibt es auf Anfrage bei sales_global@unitree.cc.",
-      "specs": { "weight": "Etwa 35 kg (mit Akku)", "dof": "23 (EDU 23–43)", "payload": "Arm etwa 2 kg (EDU 3 kg)", "battery": "9.000 mAh · etwa 2 h", "sensor": "3D-LiDAR + Tiefenkamera · 4 Mikrofone", "torque": "Knie 90 N·m (EDU 120 N·m)", "warranty": "8 Monate (EDU 18 Monate)" },
+      "specs": {
+        "weight": "Etwa 35 kg (mit Akku)",
+        "dof": "23 (EDU 23–43)",
+        "payload": "Arm etwa 2 kg (EDU 3 kg)",
+        "battery": "9.000 mAh · etwa 2 h",
+        "sensor": "3D-LiDAR + Tiefenkamera · 4 Mikrofone",
+        "torque": "Knie 90 N·m (EDU 120 N·m)",
+        "warranty": "8 Monate (EDU 18 Monate)"
+      },
       "source": "shop.unitree.com/products/unitree-g1 · unitree.com/g1 (geprüft 04.12.2026)"
     },
     "figure03": {
       "tag": "Humanoide der dritten Generation für den Haushalt",
-      "hl": ["173 cm · 61 kg · 20 kg Nutzlast", "5 h Laufzeit · kabelloses Laden", "Fingerspitzen spüren 3 g"],
+      "hl": [
+        "173 cm · 61 kg · 20 kg Nutzlast",
+        "5 h Laufzeit · kabelloses Laden",
+        "Fingerspitzen spüren 3 g"
+      ],
       "badge": "Nicht veröffentlicht · B2B",
       "amount": "Preis nicht veröffentlicht",
       "note": "Figure nennt keinen Preis und liefert über Unternehmens- und Haushalts-Pilotprojekte. Der Figure 03 ist für hohe Stückzahlen im BotQ-Werk ausgelegt; der Figure 02 wurde im November 2025 nach seinem BMW-Einsatz ausgemustert.",
-      "specs": { "runtime": "5 h", "charge": "Kabelloses Laden über Fußsohlenspule, 2 kW", "hands": "Kamera in der Handfläche · Fingerspitzen-Tastsinn 3 g", "ai": "Helix (eigenes VLA-Modell)" },
+      "specs": {
+        "runtime": "5 h",
+        "charge": "Kabelloses Laden über Fußsohlenspule, 2 kW",
+        "hands": "Kamera in der Handfläche · Fingerspitzen-Tastsinn 3 g",
+        "ai": "Helix (eigenes VLA-Modell)"
+      },
       "source": "Produktseite und Release-Notes von figure.ai (geprüft 04.12.2026)"
     },
     "astro": {
       "tag": "Alexa-Roboter, der durchs Haus fährt",
-      "hl": ["Fahrendes 10,1-Zoll-Alexa", "Patrouillenkamera · Erkennung ungewöhnlicher Geräusche", "Nur auf Einladung · 1.599,99 $"],
+      "hl": [
+        "Fahrendes 10,1-Zoll-Alexa",
+        "Patrouillenkamera · Erkennung ungewöhnlicher Geräusche",
+        "Nur auf Einladung · 1.599,99 $"
+      ],
       "badge": "Offizieller Preis · Nur auf Einladung",
       "amount": "1.599,99 $",
       "note": "Die UVP von Amazon liegt bei 1.599,99 $, doch das Gerät ist „ausschließlich auf Einladung“ für Adressen in den 50 US-Bundesstaaten erhältlich, und der Preis erscheint erst nach der Anmeldung. Astro for Business wurde am 25.09.2024 eingestellt.",
-      "specs": { "display": "10,1 Zoll 1.280×800 Touch", "camera": "5 MP + 1080p-Periskop", "charge": "Etwa 45 Min Ladezeit", "move": "2 Räder + Lenkrolle · Periskop 42 in" },
+      "specs": {
+        "display": "10,1 Zoll 1.280×800 Touch",
+        "camera": "5 MP + 1080p-Periskop",
+        "charge": "Etwa 45 Min Ladezeit",
+        "move": "2 Räder + Lenkrolle · Periskop 42 in"
+      },
       "source": "Astro-Produktseite auf amazon.com · PCMag (aktualisiert 06.2026)"
     },
     "sarosz70": {
       "tag": "Saugroboter mit Arm",
-      "hl": ["5-Achs-Arm hebt Socken und Hausschuhe auf", "22.000 Pa Saugkraft", "Waschstation mit 80 °C heißem Wasser"],
+      "hl": [
+        "5-Achs-Arm hebt Socken und Hausschuhe auf",
+        "22.000 Pa Saugkraft",
+        "Waschstation mit 80 °C heißem Wasser"
+      ],
       "badge": "Offizieller Preis · Rabatt",
       "amount": "1.099,99 $ (Listenpreis 2.599,99 $)",
       "note": "Preis im offiziellen US-Store von Roborock (geprüft 08.12.2026). Listenpreis 2.599,99 $; die Aktion zu 949,99 $, die seit dem 19. November lief, ist beendet, der Preis liegt jetzt bei 1.099,99 $. Zum Marktstart 2025 lag die US-Empfehlung bei 1.999,99 $.",
-      "specs": { "arm": "5-Achs-OmniGrip · bis 300 g", "battery": "6.400 mAh · etwa 2 h 15", "dock": "Waschen bei 80 °C · Warmlufttrocknung · automatische Entleerung", "nav": "StarSight 2.0 · 3D-LiDAR" },
+      "specs": {
+        "arm": "5-Achs-OmniGrip · bis 300 g",
+        "battery": "6.400 mAh · etwa 2 h 15",
+        "dock": "Waschen bei 80 °C · Warmlufttrocknung · automatische Entleerung",
+        "nav": "StarSight 2.0 · 3D-LiDAR"
+      },
       "source": "Produktseite us.roborock.com (geprüft 03.12.2026)"
     },
     "x8pro": {
       "tag": "Saugroboter, der sich mit einer Walze selbst wäscht",
-      "hl": ["Dauerhafte Selbstreinigung der Walze", "18.000 Pa · 98 mm flach", "YIKO-GPT-Sprachassistent"],
+      "hl": [
+        "Dauerhafte Selbstreinigung der Walze",
+        "18.000 Pa · 98 mm flach",
+        "YIKO-GPT-Sprachassistent"
+      ],
       "badge": "Offizieller Preis",
       "amount": "1.099,99 $",
       "note": "Preis im offiziellen US-Store von ECOVACS (geprüft 04.12.2026). Die Seite zeigt derzeit allerdings „Sold out“ und verweist auf den Nachfolger X12. In Japan kam er am 28.02.2025 für 199.800 Yen inkl. Steuer auf den Markt.",
-      "specs": { "mop": "OZMO-Walze mit Dauer-Selbstreinigung", "battery": "6.400 mAh · bis 291 Min / 311 m²", "bag": "3 L · bis 150 Tage wartungsfrei", "ai": "AIVI 3D 3.0 · YIKO-GPT" },
+      "specs": {
+        "mop": "OZMO-Walze mit Dauer-Selbstreinigung",
+        "battery": "6.400 mAh · bis 291 Min / 311 m²",
+        "bag": "3 L · bis 150 Tage wartungsfrei",
+        "ai": "AIVI 3D 3.0 · YIKO-GPT"
+      },
       "source": "US-Store ecovacs.com · japanische Pressemitteilung (geprüft 04.12.2026)"
     },
     "neo": {
       "tag": "Haushaltshumanoide, der Aufgaben übernimmt",
-      "hl": ["167 cm · 30 kg für den Haushalt", "Hebt 70 kg", "20.000 $ oder 499 $/Monat"],
+      "hl": [
+        "167 cm · 30 kg für den Haushalt",
+        "Hebt 70 kg",
+        "20.000 $ oder 499 $/Monat"
+      ],
       "badge": "Offizieller Preis · Vorbestellung",
       "amount": "20.000 $ Kauf / 499 $ pro Monat",
       "note": "Von der offiziellen 1X-Bestellseite (geprüft 04.12.2026). Early-Access-Kauf kostet 20.000 $ (3 Jahre Garantie, bevorzugte Lieferung), das Standard-Abo 499 $ pro Monat. Die Anzahlung von 200 $ ist erstattbar. Lieferung in den USA ab 2026, andere Märkte ab 2027.",
-      "specs": { "payload": "8 kg pro Arm · 25 kg Transport", "dof": "Hände 22×2 · Arme 7×2 · Beine 6×2", "runtime": "4 h (842 Wh)", "speed": "Gehen 1,4 m/s", "ip": "Körper IP44 · Hände IP68", "ai": "Redwood AI · NVIDIA Jetson Thor" },
+      "specs": {
+        "payload": "8 kg pro Arm · 25 kg Transport",
+        "dof": "Hände 22×2 · Arme 7×2 · Beine 6×2",
+        "runtime": "4 h (842 Wh)",
+        "speed": "Gehen 1,4 m/s",
+        "ip": "Körper IP44 · Hände IP68",
+        "ai": "Redwood AI · NVIDIA Jetson Thor"
+      },
       "source": "1x.tech/order · 1x.tech/neo (geprüft 04.12.2026)"
     },
     "walkers2": {
       "tag": "Industrie-Humanoide, der seinen Akku selbst wechselt",
-      "hl": ["Automatischer Akkuwechsel in 3 Min", "15 kg Nutzlast · 52 Gelenke", "Industriehand mit 11 DoF"],
+      "hl": [
+        "Automatischer Akkuwechsel in 3 Min",
+        "15 kg Nutzlast · 52 Gelenke",
+        "Industriehand mit 11 DoF"
+      ],
       "badge": "Händlerangebot",
       "amount": "Ab 152.990 € (zzgl. MwSt.)",
       "note": "UBTECH nennt keinen offiziellen Preis. Der europäische Vertriebspartner Robot Distribution bietet ab 152.990 € netto oder 5.199 €/Monat als RaaS über 36 Monate an (geprüft 10.2026); RobotShop listet dasselbe Modell für 242.000 €. Das Angebot hängt von Ausstattung und Standort ab.",
-      "specs": { "weight": "70 kg (ohne Hände)", "payload": "15 kg mit beiden Armen", "battery": "Doppelakku · automatischer Wechsel in 3 Min", "runtime": "2,5 h", "hand": "11 DoF · 7,5 kg pro Hand", "display": "Rundes 4-Zoll-Gesichtsdisplay" },
+      "specs": {
+        "weight": "70 kg (ohne Hände)",
+        "payload": "15 kg mit beiden Armen",
+        "battery": "Doppelakku · automatischer Wechsel in 3 Min",
+        "runtime": "2,5 h",
+        "hand": "11 DoF · 7,5 kg pro Hand",
+        "display": "Rundes 4-Zoll-Gesichtsdisplay"
+      },
       "source": "robot-distribution.com · eu.robotshop.com (geprüft 10.2026)"
     },
     "digit5": {
       "tag": "Laufender Humanoide für Logistiklager",
-      "hl": ["90 Min Laufzeit, 9 Min Laden · 20 h Betrieb", "22,7 kg wiederholt gehoben", "Early Access im 1. Halbjahr 2027"],
+      "hl": [
+        "90 Min Laufzeit, 9 Min Laden · 20 h Betrieb",
+        "22,7 kg wiederholt gehoben",
+        "Early Access im 1. Halbjahr 2027"
+      ],
       "badge": "Nicht veröffentlicht · B2B",
       "amount": "Preis nicht veröffentlicht (RaaS-Vertrag)",
       "note": "Agility nennt keinen Preis und liefert über RaaS-Verträge (Roboter-Abo). Die Angaben von 8.500 $/Monat und 200.000 $ Kaufpreis im Börsenprospekt (S-4, 09.2026) sind vom Unternehmen ausdrücklich als „illustrativ“ bezeichnete Annahmen, keine echten Preise.",
-      "specs": { "payload": "22,7 kg (50 lb) wiederholt", "runtime": "90 Min", "charge": "Autonomes Laden in 9 Min", "release": "Early Access im 1. Halbjahr 2027 · allgemeine Verfügbarkeit Ende 2027" },
+      "specs": {
+        "payload": "22,7 kg (50 lb) wiederholt",
+        "runtime": "90 Min",
+        "charge": "Autonomes Laden in 9 Min",
+        "release": "Early Access im 1. Halbjahr 2027 · allgemeine Verfügbarkeit Ende 2027"
+      },
       "source": "Agility S-4 · The Robot Report (09.2026)"
     },
     "stretch": {
       "tag": "Logistikroboter, der Lkw entlädt",
-      "hl": ["Bis zu 1.000 Kisten pro Stunde", "3,2 m vertikale Reichweite", "16-h-Akku für zwei Schichten"],
+      "hl": [
+        "Bis zu 1.000 Kisten pro Stunde",
+        "3,2 m vertikale Reichweite",
+        "16-h-Akku für zwei Schichten"
+      ],
       "badge": "Nicht veröffentlicht · B2B",
       "amount": "Preis nicht veröffentlicht (Angebot)",
       "note": "Boston Dynamics nennt keinen Preis für Stretch und verkauft per Angebot nach Standortbedingungen. Stretch Gen 2 wurde am 03.11.2026 vorgestellt.",
-      "specs": { "payload": "Kisten mit 23 kg (50 lb)", "rate": "Bis zu 1.000 Kisten pro Stunde", "reach": "3,2 m vertikal / 1,95 m horizontal", "battery": "Bis 16 h", "charge": "90 % in etwa 75 Min", "size": "Grundfläche 1 × 1,25 m · 1.500 kg", "vision": "Vortrainierte Vision · arbeitet auch im dunklen Auflieger" },
+      "specs": {
+        "payload": "Kisten mit 23 kg (50 lb)",
+        "rate": "Bis zu 1.000 Kisten pro Stunde",
+        "reach": "3,2 m vertikal / 1,95 m horizontal",
+        "battery": "Bis 16 h",
+        "charge": "90 % in etwa 75 Min",
+        "size": "Grundfläche 1 × 1,25 m · 1.500 kg",
+        "vision": "Vortrainierte Vision · arbeitet auch im dunklen Auflieger"
+      },
       "source": "Ankündigung und Broschüre zu Stretch Gen 2 von Boston Dynamics (geprüft 04.12.2026)"
     },
     "yumi": {
       "tag": "Zweiamiger Cobot für die Arbeit neben Menschen",
-      "hl": ["14 Achsen · Wiederholgenauigkeit 0,02 mm", "Ohne Zaun neben Menschen", "Montage von 0,5-kg-Teilen"],
+      "hl": [
+        "14 Achsen · Wiederholgenauigkeit 0,02 mm",
+        "Ohne Zaun neben Menschen",
+        "Montage von 0,5-kg-Teilen"
+      ],
       "badge": "Händlerangebot",
       "amount": "Ab 51.000 € (zzgl. MwSt.)",
       "note": "ABB nennt keinen Listenpreis. Der deutsche Händler Unchained Robotics verkauft für 51.000 € netto (geprüft 10.2026), der US-Händler Robotics Center zeigt einen Richtpreis von 45.000 $. Installation und Integration kommen extra.",
-      "specs": { "payload": "0,5 kg pro Arm", "dof": "14 (7×2)", "weight": "38 kg (Controller integriert)", "safety": "Kollisionserkennung · kollaborative Sicherheit PL b" },
+      "specs": {
+        "payload": "0,5 kg pro Arm",
+        "dof": "14 (7×2)",
+        "weight": "38 kg (Controller integriert)",
+        "safety": "Kollisionserkennung · kollaborative Sicherheit PL b"
+      },
       "source": "unchainedrobotics.de · roboticscenter.ai (geprüft 10.2026)"
     },
     "go2": {
       "tag": "Roboterhund, der rennt und springt",
-      "hl": ["4D-LiDAR erkennt das Gelände", "Rennt · springt · gibt Pfote", "Ab 1.600 $ (AIR)"],
+      "hl": [
+        "4D-LiDAR erkennt das Gelände",
+        "Rennt · springt · gibt Pfote",
+        "Ab 1.600 $ (AIR)"
+      ],
       "badge": "Offizieller Preis",
       "amount": "Ab 1.600 $",
       "note": "Offizieller Unitree-Store (geprüft 04.12.2026): Go2 AIR 1.600 $, Pro 2.800 $, X 4.500 $. Steuern, Versand und Zoll kommen hinzu.",
-      "specs": { "weight": "Etwa 15 kg", "dof": "12", "payload": "Etwa 7–8 kg (max. 10–12 kg)", "speed": "2,5–3,7 m/s (je Modell)", "lidar": "4D-LiDAR 360°×96°", "battery": "8.000 mAh · 1–2 h", "terrain": "Stufen 15–16 cm · Steigung 40°" },
+      "specs": {
+        "weight": "Etwa 15 kg",
+        "dof": "12",
+        "payload": "Etwa 7–8 kg (max. 10–12 kg)",
+        "speed": "2,5–3,7 m/s (je Modell)",
+        "lidar": "4D-LiDAR 360°×96°",
+        "battery": "8.000 mAh · 1–2 h",
+        "terrain": "Stufen 15–16 cm · Steigung 40°"
+      },
       "source": "shop.unitree.com/products/unitree-go2 · unitree.com/go2 (geprüft 04.12.2026)"
     },
     "aibo": {
       "tag": "Roboterhund, dessen Persönlichkeit wächst",
-      "hl": ["22 Gelenke · OLED-Augen", "LTE hält ihn draußen verbunden", "AI-Cloud-Plan erforderlich"],
+      "hl": [
+        "22 Gelenke · OLED-Augen",
+        "LTE hält ihn draußen verbunden",
+        "AI-Cloud-Plan erforderlich"
+      ],
       "badge": "Offizieller Preis · USA",
       "amount": "3.199,99 $ (USA)",
       "note": "Der offizielle Sony-Store in den USA nennt eine UVP von 3.199,99 $ inklusive 3 Jahren AI Cloud. In Japan endet der Verkauf laut Hinweis vom 25.06.2026, sobald der Bestand erschöpft ist (japanischer Preis 272.800 Yen inkl. Steuer). aibo wird nur in ausgewählten Ländern verkauft.",
-      "specs": { "weight": "Etwa 2,2 kg", "battery": "Etwa 120 Min · Laden 3 h", "eyes": "OLED × 2", "net": "LTE · Wi-Fi", "sensor": "SLAM-Kamera · ToF · Tastsinn", "plan": "AI-Cloud-Plan erforderlich (in den USA 3 Jahre inklusive)" },
+      "specs": {
+        "weight": "Etwa 2,2 kg",
+        "battery": "Etwa 120 Min · Laden 3 h",
+        "eyes": "OLED × 2",
+        "net": "LTE · Wi-Fi",
+        "sensor": "SLAM-Kamera · ToF · Tastsinn",
+        "plan": "AI-Cloud-Plan erforderlich (in den USA 3 Jahre inklusive)"
+      },
       "source": "electronics.sony.com · Pressemitteilung sony.co.jp (geprüft 04.12.2026)"
     },
     "lovot": {
       "tag": "Familienroboter zum In-den-Arm-Nehmen",
-      "hl": ["Blickkontakt · eine Milliarde Gesichtsausdrücke", "4,6 kg zum Kuscheln", "Monatliche „Lebenshaltungskosten“ extra"],
+      "hl": [
+        "Blickkontakt · eine Milliarde Gesichtsausdrücke",
+        "4,6 kg zum Kuscheln",
+        "Monatliche „Lebenshaltungskosten“ extra"
+      ],
       "badge": "Offizieller Preis · Japan",
       "amount": "599.500 ¥ (etwa 3.890 $)",
       "note": "Offizieller Preis von GROOVE X. Seit dem 26.10.2026 kostet er 599.500 Yen (inkl. Steuer, Gebühren und Versand), ab dem 13.01.2027 dann 649.000 Yen. Zusätzlich zum Gerät ist ein „Lebenshaltungs“-Vertrag von 9.900–19.800 Yen pro Monat mit Software und Wartung nötig. Der Dollar-Betrag ist eine grobe Umrechnung nur für den Filter.",
-      "specs": { "size": "280 × 450 × 290 mm (fahrend)", "weight": "Etwa 4,6 kg (ohne Kleidung)", "dof": "11 (inkl. 2 Räder)", "eyes": "OLED × 2", "ai": "NVIDIA Jetson Orin NX · bis 100 TOPS", "battery": "LFP 52 Wh · 30–45 Min Aktivität + 15–30 Min Laden", "camera": "Nasenturm · Front · Tiefe", "plan": "Lebenshaltung 9.900–19.800 Yen pro Monat" },
+      "specs": {
+        "size": "280 × 450 × 290 mm (fahrend)",
+        "weight": "Etwa 4,6 kg (ohne Kleidung)",
+        "dof": "11 (inkl. 2 Räder)",
+        "eyes": "OLED × 2",
+        "ai": "NVIDIA Jetson Orin NX · bis 100 TOPS",
+        "battery": "LFP 52 Wh · 30–45 Min Aktivität + 15–30 Min Laden",
+        "camera": "Nasenturm · Front · Tiefe",
+        "plan": "Lebenshaltung 9.900–19.800 Yen pro Monat"
+      },
       "source": "lovot.life · Pressemitteilungen von GROOVE X (01.09.2026, 27.11.2026)"
     },
     "loona": {
       "tag": "Rollender Begleiter, der mit GPT spricht",
-      "hl": ["Rollender Ausdrucks-Pet", "GPT-Gespräch · 3D-ToF-Augen", "429 $ (Listenpreis 529 $)"],
+      "hl": [
+        "Rollender Ausdrucks-Pet",
+        "GPT-Gespräch · 3D-ToF-Augen",
+        "429 $ (Listenpreis 529 $)"
+      ],
       "badge": "Offizieller Preis · Rabatt",
       "amount": "404 $ (Listenpreis 529 $)",
       "note": "Preis im offiziellen US-Store von KEYi (geprüft 08.12.2026). Der Aktionspreis von 404 $ ist auf 429 $ gestiegen, Listenpreis 529 $; das Premium-Paket enthält Ladestation und Spielzubehör. Die GPT-Funktionen sind derzeit kostenlos, doch KEYi weist darauf hin, dass verbundene KI-Dienste kostenpflichtig werden können.",
-      "specs": { "weight": "1,1 kg", "display": "2,4-Zoll-LCD-Gesicht", "sensor": "720p RGB + 3D-ToF", "battery": "1.350 mAh · etwa 1,5–2 h", "ai": "GPT-Gespräch · 5 TOPS", "coding": "Programmieren mit Google Blockly" },
+      "specs": {
+        "weight": "1,1 kg",
+        "display": "2,4-Zoll-LCD-Gesicht",
+        "sensor": "720p RGB + 3D-ToF",
+        "battery": "1.350 mAh · etwa 1,5–2 h",
+        "ai": "GPT-Gespräch · 5 TOPS",
+        "coding": "Programmieren mit Google Blockly"
+      },
       "source": "us.keyirobot.com · Preisübersicht keyirobot.com (geprüft 03.12.2026)"
     },
     "spot": {
       "tag": "Roboterhund für Patrouillen auf Industriegeländen",
-      "hl": ["Treppen und unwegsames Gelände mit 1,6 m/s", "20 kg Nutzlast", "IP54 · -20 bis 55 °C"],
+      "hl": [
+        "Treppen und unwegsames Gelände mit 1,6 m/s",
+        "20 kg Nutzlast",
+        "IP54 · -20 bis 55 °C"
+      ],
       "badge": "Nicht veröffentlicht · B2B",
       "amount": "Preis nicht veröffentlicht (Angebot)",
       "note": "Auf der Spot-Produktseite steht kein Preis; verkauft wird nur über Angebote des Vertriebs. Das Spot Explorer Kit kostete 2020 zum Start 74.500 $, das ist aber nicht der heutige Preis. Im Oktober 2026 sagte der Finanzchef von Boston Dynamics zu Fortune, die Basisplattform koste etwa 100.000 $, mit Nutzlast bis zu 300.000 $.",
-      "specs": { "weight": "33,8 kg (mit Akku)", "runtime": "Etwa 90 Min", "charge": "60 Min", "stair": "Stufen bis 300 mm" },
+      "specs": {
+        "weight": "33,8 kg (mit Akku)",
+        "runtime": "Etwa 90 Min",
+        "charge": "60 Min",
+        "stair": "Stufen bis 300 mm"
+      },
       "source": "bostondynamics.com/products/spot · Fortune-Bericht (10.2026)"
     },
     "anymalx": {
       "tag": "Roboterhund für Patrouillen in explosionsgefährdeten Bereichen",
-      "hl": ["Zertifiziert für ATEX-Zone 1", "Thermo- · Akustik- · Gasinspektion", "IP67 · autonome Patrouille"],
+      "hl": [
+        "Zertifiziert für ATEX-Zone 1",
+        "Thermo- · Akustik- · Gasinspektion",
+        "IP67 · autonome Patrouille"
+      ],
       "badge": "Nicht veröffentlicht · B2B",
       "amount": "Preis nicht veröffentlicht (Angebot pro Standort)",
       "note": "ANYbotics nennt keinen Preis, analysiert die Inspektionsrunden vor Ort, berechnet den Return on Investment (ROI) und erstellt ein Angebot je Standort. Die ersten Kundenlieferungen begannen am 27.10.2026, darunter Equinor und DSM-Firmenich.",
-      "specs": { "weight": "60,1 kg (mit Inspektionsnutzlast)", "runtime": "60–120 Min", "speed": "Bis 1,0 m/s", "range": "2,5 km pro Ladung (1,5 km bei normaler Mission)", "stair": "Bis 45° · 230 mm", "cert": "ATEX-Zone 1 · IIB T4 · IECEx geplant" },
+      "specs": {
+        "weight": "60,1 kg (mit Inspektionsnutzlast)",
+        "runtime": "60–120 Min",
+        "speed": "Bis 1,0 m/s",
+        "range": "2,5 km pro Ladung (1,5 km bei normaler Mission)",
+        "stair": "Bis 45° · 230 mm",
+        "cert": "ATEX-Zone 1 · IIB T4 · IECEx geplant"
+      },
       "source": "anybotics.com/anymal-x · Ankündigung (27.10.2026)"
     },
     "b2": {
       "tag": "Industrie-Roboterhund für schwere Lasten",
-      "hl": ["40 kg im Gehen · 120 kg im Stand", "4–6 h · IP67", "Gelenkdrehmoment 360 N·m"],
+      "hl": [
+        "40 kg im Gehen · 120 kg im Stand",
+        "4–6 h · IP67",
+        "Gelenkdrehmoment 360 N·m"
+      ],
       "badge": "Händlerangebot",
       "amount": "Ab 49.000 € (zzgl. MwSt.)",
       "note": "Unitree nennt keinen Preis für den B2. Der europäische Integrator Dart Solutions bietet ab 49.000 € netto, der US-Anbieter Stokes Robotics ab 88.900 $ an (geprüft 10.2026). Mit LiDAR- und Inspektionspaketen ändert sich der Preis stark.",
-      "specs": { "weight": "Etwa 60 kg", "payload": "40 kg+ im Gehen / 120 kg im Stand", "runtime": "4–6 h (über 20 km)", "speed": "Bis 6 m/s (Sonderkonfiguration)", "torque": "360 N·m pro Gelenk" },
+      "specs": {
+        "weight": "Etwa 60 kg",
+        "payload": "40 kg+ im Gehen / 120 kg im Stand",
+        "runtime": "4–6 h (über 20 km)",
+        "speed": "Bis 6 m/s (Sonderkonfiguration)",
+        "torque": "360 N·m pro Gelenk"
+      },
       "source": "dartsolutions.tech · stokesrobotics.com (geprüft 10.2026)"
     },
     "pepper": {
       "tag": "Empfangsroboter, der Emotionen las",
-      "hl": ["121-cm-Roboter mit Emotionserkennung", "3 omnidirektionale Räder · 12 h", "Neuware eingestellt · in Japan nur Miete"],
+      "hl": [
+        "121-cm-Roboter mit Emotionserkennung",
+        "3 omnidirektionale Räder · 12 h",
+        "Neuware eingestellt · in Japan nur Miete"
+      ],
       "badge": "Eingestellt",
       "amount": "Verkauf von Neuware beendet",
       "note": "Die Produktion endete 2020–21. Seit dem 02.02.2026 vermietet SoftBank Robotics Japan einen überarbeiteten „Pepper+“ für 79.800 Yen pro Monat mit Einjahresvertrag. Gebraucht kosten sie in Großbritannien 2.000–5.000 £; der US-Händler RobotLAB listet ab 32.000 $. Die europäischen Cloud-Dienste wurden am 01.10.2026 eingestellt.",
-      "specs": { "weight": "29 kg", "dof": "20 (20 Motoren)", "battery": "795 Wh · etwa 12 h", "display": "10,1 Zoll Touch", "speed": "Bis 2 km/h", "move": "3 omnidirektionale Räder" },
+      "specs": {
+        "weight": "29 kg",
+        "dof": "20 (20 Motoren)",
+        "battery": "795 Wh · etwa 12 h",
+        "display": "10,1 Zoll Touch",
+        "speed": "Bis 2 km/h",
+        "move": "3 omnidirektionale Räder"
+      },
       "source": "SoftBank Robotics Japan · Zusammenfassung physicalailab.io (aktualisiert 23.11.2026)"
-    }
-,
+    },
     "xpeng-iron": {
       "tag": "Allzweck-Humanoid vor der Serienfertigung",
       "hl": [
@@ -264,21 +471,111 @@
     },
     "honghu2": {
       "tag": "2,05 m großer Industrie-Humanoide – der höchste der Welt",
-      "hl": ["2,05 m · 100 kg · 74 Gelenke", "Nutzlast über 50 kg · 360°-Drehung von Gelenken und Torso", "Elektronische Haut mit 0,005 N · Preis nicht veröffentlicht"],
+      "hl": [
+        "2,05 m · 100 kg · 74 Gelenke",
+        "Nutzlast über 50 kg · 360°-Drehung von Gelenken und Torso",
+        "Elektronische Haut mit 0,005 N · Preis nicht veröffentlicht"
+      ],
       "badge": "Nicht veröffentlicht · B2B",
       "amount": "Preis nicht veröffentlicht",
       "note": "Ganzkörper-Humanoide für Industrie und Baustellen, am 7. Dezember 2026 vom Chengdu Humanoid Robot Innovation Center vorgestellt. Mit 2,05 m beansprucht er den Höhenrekord unter den vollformatigen zweibeinigen Humanoiden; sein eigenes „Superhirn“ verbindet Umgebungserkennung, Gedächtnisaktualisierung, Aufgabenplanung und Ausführung durchgängig. Er ist nicht mit Changhongs Haushalts-Honghu (虹鹄) verwandt – anderes Unternehmen, anderes Modell. Preis, Produktionsplanung und Liefertermin sind nicht veröffentlicht; die auf Drittseiten genannten 150.000 USD sind kein offizieller Preis und wurden weggelassen.",
-      "specs": { "payload": "Über 50 kg", "move": "Zweibeinig · MRHD-2M omnidirektionale Drehung", "sensor": "Elektronische Haut 0,005 N · 100.000 Sensoren/cm² · 1500 Hz", "status": "Preis, Produktion und Lieferung nicht veröffentlicht", "release": "Vorgestellt am 07.12.2026 · Industrie und Baustellen" },
+      "specs": {
+        "payload": "Über 50 kg",
+        "move": "Zweibeinig · MRHD-2M omnidirektionale Drehung",
+        "sensor": "Elektronische Haut 0,005 N · 100.000 Sensoren/cm² · 1500 Hz",
+        "status": "Preis, Produktion und Lieferung nicht veröffentlicht",
+        "release": "Vorgestellt am 07.12.2026 · Industrie und Baustellen"
+      },
       "source": "Global Times · IT之家 · Sichuan Daily (geprüft 7.–8. Dez. 2026)"
     },
     "figurobot-nia": {
       "tag": "Tischroboter, der mit über 1.000 Gesichtsausdrücken spricht",
-      "hl": ["28 cm · 10 Freiheitsgrade (7 Gesicht + 3 Hals)", "Über 1.000 Ausdrücke · Cloud-LLM-Gespräch und Langzeitgedächtnis", "143.000 ¥ inkl. Steuer · Versand ab April 2027"],
+      "hl": [
+        "28 cm · 10 Freiheitsgrade (7 Gesicht + 3 Hals)",
+        "Über 1.000 Ausdrücke · Cloud-LLM-Gespräch und Langzeitgedächtnis",
+        "143.000 ¥ inkl. Steuer · Versand ab April 2027"
+      ],
       "badge": "Offizieller Preis",
       "amount": "143.000 ¥ (inkl. Steuer · ≈ 930 $)",
       "note": "Tischroboter von Figurobot Inc. (Hangzhou), Vertrieb und Betrieb in Japan durch NKT3. Vorgestellt am 7. Dezember 2026 in Tokio, am selben Tag startete die Kampagne bei GREEN FUNDING: Listenpreis 143.000 ¥ inkl. Steuer, der 48-Stunden-Startpreis von 89.000 ¥ endete am 9. Dezember 2026. Der Versand beginnt im April 2027 und ist Ende Juni abgeschlossen. KI-Gespräche sind die ersten 12 Monate kostenlos (etwa 10 Stunden pro Monat und Konto), danach gilt ein Tarif von rund 1.000 ¥ pro Monat; KI-Funktionen benötigen WLAN.",
-      "specs": { "size": "28 cm mit Sockel · Kopf ≈ 8 cm", "dof": "10 (Gesicht 7 + Hals 3)", "camera": "2 MP · 90° Blickfeld", "battery": "5.000 mAh · bis zu 5 Stunden", "voice": "Japanisch, Englisch, Chinesisch", "plan": "Erstes Jahr kostenlos (≈10 h/Monat) → danach ≈1.000 ¥/Monat", "release": "Versand ab April 2027 · alle bis Ende Juni" },
+      "specs": {
+        "size": "28 cm mit Sockel · Kopf ≈ 8 cm",
+        "dof": "10 (Gesicht 7 + Hals 3)",
+        "camera": "2 MP · 90° Blickfeld",
+        "battery": "5.000 mAh · bis zu 5 Stunden",
+        "voice": "Japanisch, Englisch, Chinesisch",
+        "plan": "Erstes Jahr kostenlos (≈10 h/Monat) → danach ≈1.000 ¥/Monat",
+        "release": "Versand ab April 2027 · alle bis Ende Juni"
+      },
       "source": "NKT3-Pressemitteilung · GREEN-FUNDING-Projekt 9560 (geprüft 7.–8. Dez. 2026)"
+    },
+    "ff-nova": {
+      "tag": "Einstiegs-Humanoide für Entwickler unter 2.500 $",
+      "hl": [
+        "20 Gelenke · 49,7 cm · 2,8 kg",
+        "Läuft auf Beinen, fährt auf abnehmbarem Wagen",
+        "2.490 $ offiziell · Vorbestellung, Lieferung ab Januar 2027"
+      ],
+      "badge": "Offizieller Preis",
+      "amount": "2.490 $ (Developer-Toolkit im Wert von 390 $ inklusive)",
+      "note": "Ein Einstiegs-Humanoide für Entwickler und Bildungseinrichtungen, den Faraday Future (FFAI) und seine Robotertochter FFR am 15. Oktober 2026 vorstellten (US-Event am 14. Oktober). Laut Hersteller der erste Humanoide in den USA unter 2.500 $. Phase One war auf 100 eingeladene Einheiten begrenzt, die ersten 20 wurden sofort ausgeliefert; inzwischen kann jeder vorbestellen, die erste Vorbestell-Welle soll rund um Januar 2027 verschickt werden. Preis: 2.490 $ für den Roboter, 390 $ für das Developer Skills Package; im Store gibt es das Developer Tool Kit (Wert 390 $) gratis. Steuern und Versand kommen hinzu.",
+      "specs": {
+        "height": "49,7 cm (19,6 in)",
+        "weight": "2,8 kg (Roboter) · 2,12 kg (Wagen)",
+        "dof": "20 (Kopf 2 · Arme 6 · Beine 12)",
+        "speed": "Zweibeinig 0,1 m/s · Wagen 0,8 m/s · 2 cm Hindernis",
+        "compute": "10 TOPS · 8 GB RAM · 32 GB Speicher",
+        "sensor": "2D-LiDAR · 4-MP-Weitwinkelkamera · 3D-ToF · 3-Mikrofon-Ring",
+        "sdk": "Offenes SDK · ROS 2 · Sim2Real-RL",
+        "release": "Vorbestellung läuft · erste Lieferung um Januar 2027"
+      },
+      "source": "FF-Pressemitteilung · robotics.ff.com · shop.ff.com (geprüft 14.12.2026)"
+    },
+    "ff-nova-mini": {
+      "tag": "299-$-Lernhumanoide für Kinder ab 8 Jahren",
+      "hl": [
+        "34,9 cm · 0,94 kg · Aluminiumrahmen",
+        "17 Servos · zweibeinig, sogar eine Rolle vorwärts",
+        "299 $ im Verkauf · Kurs 499 $ zusätzlich"
+      ],
+      "badge": "Offizieller Preis",
+      "amount": "299 $ (Kurs 499 $ zusätzlich)",
+      "note": "Ein Lernhumanoide, den Faraday Future und FFR am 15. Oktober 2026 zusammen mit dem FF Nova vorstellten und am selben Tag in den Verkauf brachten. Der 0,94 kg leichte Aluminiumrahmen mit 17 Servos lässt ihn gehen, drehen, selbst aufstehen und sogar eine Rolle vorwärts machen. Er reagiert auf über 40 Sprachbefehle, lässt sich per Pose-Teaching von Hand führen und in der App per Blockprogrammierung steuern; über 50 Bewegungen und Tänze sind vorinstalliert. Gedacht für Kinder ab acht Jahren in K-12-Klassen, Ganztagsangeboten und zu Hause. Der Kurs „Physical AI Spark Program“ (16 Live-Stunden in 8 Wochen) kostet 499 $ und ist im Roboterpreis nicht enthalten (Kursteilnehmer erhalten einen Gutschein für den Roboter). Ein vollständiges Entwickler-SDK gibt es nicht. Der Preis ist die US-MS RP; Steuern und Versand werden beim Bezahlen berechnet.",
+      "specs": {
+        "height": "34,9 cm (13,7 in)",
+        "weight": "0,94 kg (2,1 lb)",
+        "dof": "17 (Kopf 1 · Arme 3×2 · Beine 5×2)",
+        "battery": "Etwa 1 h Nutzung, 1 h Laden",
+        "control": "40+ Sprachbefehle · Blockcoding · Pose-Teaching",
+        "moves": "50+ vorinstallierte Bewegungen und Tänze",
+        "age": "Ab 8 Jahren · K-12-Klassen und Zuhause",
+        "release": "Seit 15.10.2026 im Verkauf"
+      },
+      "source": "FF-Pressemitteilung · robotics.ff.com · shop.ff.com (geprüft 14.12.2026)"
+    },
+    "allex-02": {
+      "tag": "Mobiler Humanoide auf Rädern mit Ganzkörper-Kraftmessung",
+      "hl": [
+        "52 Gelenke · 180 cm · 120 kg",
+        "Arbeitet vom Boden bis über 2 m Höhe · 40 N an den Fingerspitzen",
+        "Erstvorstellung CES 2027 (6.–9.1.) · Korea-Vertrieb 2027"
+      ],
+      "badge": "Nicht veröffentlicht · B2B",
+      "amount": "Preis nicht veröffentlicht",
+      "note": "Ein mobiler Humanoide, den WIRobotics am 14. Dezember 2026 für die Erstvorstellung auf der CES 2027 (6.–9. Januar, Las Vegas) ankündigte. Er übernimmt den auf der CES 2026 gezeigten ALLEX-Oberkörper und ergänzt einen Unterkörper mit vier einzeln angetriebenen und gelenkten Rädern. Die Höhenverstellung erlaubt Arbeiten vom Boden bis über 2 m, und Gravitationsausgleich in Hals, Taille und Unterkörper hält die Pose auch bei Stromausfall. In Korea nimmt das Unternehmen ab 2027 Bestellungen an; in den USA liefert es zuerst eine Forschungsplattform für den Oberkörper und ein Doppelarmsystem aus Arm- und Handmodulen. 2028 sind das Serienmodell und eine Forschungsplattform für einen zweibeinigen ALLEX geplant, die Serie mit Hot-Swap-Akku. Ein Preis wurde nicht genannt (B2B). Auf der CES gibt es viermal täglich eine Demonstration am WIRobotics-Stand (40708), LVCC South Hall 3.",
+      "specs": {
+        "height": "Etwa 180 cm aufrecht",
+        "weight": "Etwa 120 kg",
+        "dof": "52 (Arme 7×2 · Hände 15×2 · Hals/Taille/Unterkörper 5 · Basis 3)",
+        "move": "4 Räder einzeln angetrieben und gelenkt · 1,5 m/s · 7° Steigung · 20 mm Stufe",
+        "reach": "Höhenverstellbarer Unterkörper, Boden bis über 2 m",
+        "payload": "Arme 3 kg · Hände halten über 30 kg im Hakengriff",
+        "hand": "15 DoF · 40 N an der Fingerspitze · erkennt 50 gf",
+        "sensor": "Stereo-RGB-D + ToF · 3× 2D-LiDAR · 6-Achsen-IMU",
+        "safety": "Gravitationsausgleich hält die Pose ohne Strom · Ganzkörper-Rücktreibbarkeit",
+        "release": "CES-2027-Premiere · Korea-Vertrieb 2027 · Serie 2028"
+      },
+      "source": "WIRobotics-Mitteilung · Seoul Economic Daily · etoday (geprüft 14.12.2026)"
     }
   }
 }
