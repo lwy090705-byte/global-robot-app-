@@ -42,7 +42,7 @@ const fr: Dict = {
   supportTab: "Soutenir",
   supportTitle: "Soutien et premium",
   supportLead: "Soutenez l'app avec Pi et débloquez un rapport personnalisé et le pass premium.",
-  detail: "Voir le détail",
+  detail: "Détails",
   addCmp: "Comparer",
   inCmp: "Dans le comparateur",
   favOn: "Robots favoris",

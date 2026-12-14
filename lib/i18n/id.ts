@@ -42,7 +42,7 @@ const id: Dict = {
   supportTab: "Dukung",
   supportTitle: "Dukungan & premium",
   supportLead: "Dukung aplikasi dengan Pi dan buka laporan khusus serta tiket premium.",
-  detail: "Lihat detail",
+  detail: "Detail",
   addCmp: "Bandingkan",
   inCmp: "Ada di daftar banding",
   favOn: "Robot disimpan",

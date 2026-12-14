@@ -381,7 +381,7 @@ const ko: Dict = {
   supportTab: "후원",
   supportTitle: "후원 & 프리미엄",
   supportLead: "Pi로 앱을 후원하고, 맞춤 추천 리포트와 프리미엄 패스를 이용해 보세요.",
-  detail: "자세히 보기",
+  detail: "자세히",
   addCmp: "비교 담기",
   inCmp: "비교함에 있음",
   favOn: "찜한 로봇",

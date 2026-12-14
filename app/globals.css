@@ -741,10 +741,14 @@ body::before {
 
 .actions {
   display: flex;
-  gap: 5px;
+  gap: 4px;
   margin-top: 8px;
 }
 
+/* 카드 한 장이 390px 폰에서 175px(360px 폰에서 160px)이고, 그 안에서
+   글자 버튼과 아이콘 버튼 둘이 한 줄을 나눠 쓴다. 12개국어 라벨이 가장 긴
+   언어(독일어·태국어)에서도 잘리지 않도록 아이콘 버튼 폭·간격·패딩을
+   조금씩 줄여 글자 자리를 넓히고, 라벨 자체도 짧은 낱말로 맞췄다. */
 .actions .btn {
   flex: 1;
   min-width: 0;
@@ -752,14 +756,16 @@ body::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  padding: 0 6px;
+  gap: 0;
+  padding: 0 4px;
   border-radius: 999px;
   font-family: inherit;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: -0.02em;
   white-space: nowrap;
+  /* 어떤 언어가 와도 글자가 알약 밖으로 삐져나오지 않게 하는 최후 방어선. */
+  overflow: clip;
   cursor: pointer;
   color: #eafaff;
   border: 1px solid rgba(120, 225, 255, 0.5);
@@ -769,8 +775,8 @@ body::before {
 }
 
 .actions .btn > svg {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   flex: none;
   stroke: currentColor;
   fill: none;
@@ -783,7 +789,7 @@ body::before {
 
 .actions .btn.icon {
   flex: none;
-  width: 32px;
+  width: 30px;
   padding: 0;
   border-color: rgba(90, 180, 255, 0.35);
   background: linear-gradient(180deg, rgba(18, 52, 96, 0.95), rgba(8, 26, 54, 0.98));
@@ -810,6 +816,24 @@ body::before {
   border-color: rgba(255, 210, 120, 0.75);
   background: linear-gradient(180deg, rgba(112, 82, 22, 0.9), rgba(52, 34, 6, 0.95));
   box-shadow: 0 0 15px rgba(255, 190, 80, 0.38);
+}
+
+/* 360px 이하 좁은 폰에서도 12개국어 카드 버튼 글자가 잘리지 않게. */
+@media (max-width: 379px) {
+  .actions .btn {
+    font-size: 10px;
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 344px) {
+  .actions .btn.icon {
+    width: 28px;
+  }
+
+  .actions .btn.primary > svg {
+    display: none;
+  }
 }
 
 /* ─────────────────────────── panels / empty ─────────────────────────── */

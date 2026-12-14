@@ -42,7 +42,7 @@ const vi: Dict = {
   supportTab: "Ủng hộ",
   supportTitle: "Ủng hộ & cao cấp",
   supportLead: "Ủng hộ ứng dụng bằng Pi và mở khóa báo cáo riêng cùng gói cao cấp.",
-  detail: "Xem chi tiết",
+  detail: "Chi tiết",
   addCmp: "Thêm so sánh",
   inCmp: "Đang trong so sánh",
   favOn: "Robot đã lưu",

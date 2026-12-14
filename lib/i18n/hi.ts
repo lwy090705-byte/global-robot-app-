@@ -42,7 +42,7 @@ const hi: Dict = {
   supportTab: "सहयोग",
   supportTitle: "सहयोग और प्रीमियम",
   supportLead: "Pi से ऐप को सहयोग दें और अपना खास रिपोर्ट तथा प्रीमियम पास पाएँ।",
-  detail: "विवरण देखें",
+  detail: "विवरण",
   addCmp: "तुलना में डालें",
   inCmp: "तुलना में है",
   favOn: "सहेजे गए रोबोट",

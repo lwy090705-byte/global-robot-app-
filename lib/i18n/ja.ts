@@ -42,7 +42,7 @@ const ja: Dict = {
   supportTab: "支援",
   supportTitle: "支援 & プレミアム",
   supportLead: "Piでアプリを支援し、カスタム提案レポートとプレミアムパスをご利用ください。",
-  detail: "詳細を見る",
+  detail: "詳細",
   addCmp: "比較に追加",
   inCmp: "比較リストにあり",
   favOn: "お気に入りのロボット",

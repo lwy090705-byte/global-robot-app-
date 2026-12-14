@@ -42,7 +42,7 @@ const zh: Dict = {
   supportTab: "支持",
   supportTitle: "支持 & 高级版",
   supportLead: "用 Pi 支持本应用，并解锁定制推荐报告和高级通行证。",
-  detail: "查看详情",
+  detail: "详情",
   addCmp: "加入对比",
   inCmp: "已在对比中",
   favOn: "收藏的机器人",
