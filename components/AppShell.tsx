@@ -20,6 +20,7 @@ import IntroSplash from "./IntroSplash";
 import RentalBanner from "./RentalBanner";
 import { RankProvider, useRank } from "./RankProvider";
 import { PiProvider, usePiEnv } from "./PiProvider";
+import { PiAdsProvider, usePiAds } from "./PiAdsProvider";
 import { PI_COPY } from "@/lib/piI18n";
 import {
   CalendarIcon,
@@ -69,6 +70,7 @@ function readList(key: string): string[] {
 
 function AppShell() {
   const pi = usePiEnv();
+  const ads = usePiAds();
   const rank = useRank();
   const premium = pi.entitlements.premium;
   const cmpLimit = premium ? CMP_PREMIUM_LIMIT : CMP_FREE_LIMIT;
@@ -650,7 +652,17 @@ function AppShell() {
             />
           ) : null}
 
-          {view === "design" ? <BuilderView lang={lang} onBack={goHome} onToast={showToast} /> : null}
+          {view === "design" ? (
+            <BuilderView
+              lang={lang}
+              onBack={() => {
+                // 설계실을 나가는 화면 전환 지점 — 홈을 먼저 열고, 광고는 조건이 맞을 때만 겹쳐 띄운다.
+                goHome();
+                ads.maybeShow("design");
+              }}
+              onToast={showToast}
+            />
+          ) : null}
 
           {view === "missions" ? (
             <MissionView lang={lang} onBack={goHome} onDesign={() => setView("design")} onToast={showToast} />
@@ -701,7 +713,11 @@ function AppShell() {
           fav={favs.includes(openRobots.id)}
           inCompare={compare.includes(openRobots.id)}
           wished={rental.wishes.includes(openRobots.id)}
-          onClose={() => setOpenId(null)}
+          onClose={() => {
+            // 상세를 닫는 화면 전환 지점 — 닫은 뒤에만 광고를 시도한다(상세를 가리지 않는다).
+            setOpenId(null);
+            ads.maybeShow("detail");
+          }}
           onToggleFav={toggleFav}
           onToggleCompare={toggleCompare}
           onToggleWish={toggleWishFor}
@@ -747,9 +763,11 @@ function AppShell() {
 export default function App() {
   return (
     <PiProvider>
-      <RankProvider>
-        <AppShell />
-      </RankProvider>
+      <PiAdsProvider>
+        <RankProvider>
+          <AppShell />
+        </RankProvider>
+      </PiAdsProvider>
     </PiProvider>
   );
 }
