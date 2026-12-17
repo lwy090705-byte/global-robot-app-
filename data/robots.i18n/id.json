@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Harga dan spesifikasi diperiksa di halaman resmi dan siaran pers pada 4 Desember 2026, termasuk empat robot yang diumumkan 7 Desember 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu) dan dua yang ditambahkan 10 Desember 2026 (Honghu-2, FIGUROBOT NIA). Angka yen, euro, dan yuan hanya konversi perkiraan untuk filter anggaran. Pada 14 Desember 2026 ditambahkan tiga model lagi (FF Nova, FF Nova Mini, ALLEX-02).",
+  "checkedNote": "Harga dan spesifikasi diperiksa langsung di halaman resmi dan siaran pers pada 4 Desember 2026; empat robot ditambahkan pada 7 Desember 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu), dua pada 10 Desember (Honghu-2, FIGUROBOT NIA), tiga pada 14 Desember (FF Nova, FF Nova Mini, ALLEX-02) dan dua pada 17 Desember (UNI-DOGGIE, AIDOL 2.0 OEM), serta harga Roborock Saros Z70 dikoreksi menjadi $1.299,99. Nilai yen, rubel, euro, dan yuan hanya konversi perkiraan untuk filter anggaran.",
   "robots": {
     "atlas": {
       "tag": "Humanoid listrik industri",
@@ -104,15 +104,15 @@
         "Dok cuci air panas 80 °C"
       ],
       "badge": "Harga resmi · Diskon",
-      "amount": "$1.099,99 (harga daftar $2.599,99)",
-      "note": "Harga di toko resmi Roborock AS (diperiksa 08/12/2026). Harga daftar $2.599,99 dan promo $949,99 yang berjalan sejak 19 November sudah berakhir, kini $1.099,99. Saat diluncurkan pada 2025, harga yang disarankan di AS adalah $1.999,99.",
+      "amount": "$1.299,99 (harga daftar $2.599,99)",
+      "note": "Harga di toko resmi Roborock AS (diperiksa 17/12/2026). Harga daftar $2.599,99; setelah promo $949,99 yang berjalan sejak 19 November berakhir, harganya $1.099,99 lalu naik menjadi $1.299,99 pada pertengahan Desember. Toko resmi kini menjual stok terbatas. Saat diluncurkan pada 2025, harga yang disarankan di AS adalah $1.999,99.",
       "specs": {
         "arm": "OmniGrip 5 sumbu · hingga 300 g",
         "battery": "6.400 mAh · sekitar 2 jam 15 menit",
         "dock": "Cuci air 80 °C · kering udara panas · buang debu otomatis",
         "nav": "StarSight 2.0 · LiDAR 3D"
       },
-      "source": "Halaman produk us.roborock.com (diperiksa 03/12/2026)"
+      "source": "Halaman produk us.roborock.com (diperiksa 17/12/2026)"
     },
     "x8pro": {
       "tag": "Robot penyedot debu yang mencuci diri dengan roller",
@@ -573,6 +573,49 @@
         "release": "Debut CES Januari 2027 · pasokan Korea 2027 · produksi 2028"
       },
       "source": "Pengumuman WIRobotics · Seoul Economic Daily · etoday (diperiksa 14-12-2026)"
+    },
+    "uni-doggie": {
+      "tag": "Anjing robot edisi terbatas dari rumah IP Jay Chou dan Unitree",
+      "hl": [
+        "19 kg · 12 motor · hingga 2 m/s",
+        "Mata OLED lentur · kamera di moncong untuk foto dan video",
+        "2.000 unit di seluruh dunia · 43.900 yuan (sekitar $6.600)"
+      ],
+      "badge": "Harga resmi",
+      "amount": "43.900 yuan (sekitar $6.600)",
+      "note": "Anjing robot koleksi konsumen pertama yang dibuat Star Plus Legend — perusahaan Hong Kong yang mengelola IP Jay Chou — bersama Unitree Robotics. Diperkenalkan pada 6 November 2026 di Pameran Impor Internasional Tiongkok (CIIE) ke-9 di Shanghai dengan harga 43.900 yuan dan hanya 2.000 unit di seluruh dunia; distributor Taiwan ADATA memesan 1.000 unit pada hari pertama, jadi separuh produksi sudah terpesan. Toko resmi Hong Kong (unidoggie.com) menjual edisi Standard seharga HK$51.520 (sekitar $6.577) siap kirim, dan edisi Custom dengan pilihan warna telinga, sendi, dan ekor seharga HK$93.880 (sekitar $11.984). Wajahnya layar OLED lentur penuh, matanya mengikuti orang dan berubah ekspresi sesuai suasana hati; kamera di moncongnya memotret dan merekam video, dan aplikasi Unitree Go mengendalikannya lewat 4G saat pemilik pergi. Smart Companion System 3.0 membuatnya mengikuti tanpa tali; ia juga berjalan dengan kaki depan, menari, melangkah seperti barongsai, bersalaman, dan bangkit setelah jatuh. Harga di atas adalah harga di Tiongkok dan toko Hong Kong; ongkos kirim, pajak, dan bea masuk terpisah.",
+      "specs": {
+        "height": "Sekitar 71 cm (berdiri)",
+        "weight": "Sekitar 19 kg",
+        "payload": "4 kg (maksimal 6 kg)",
+        "speed": "Hingga 2 m/s (7,2 km/jam) · tanjakan 16 cm · kemiringan 40°",
+        "battery": "15.000 mAh · sekitar 2–4 jam",
+        "eyes": "OLED lentur seluruh wajah (ekspresi berubah)",
+        "sensor": "Sensor sentuh di belakang kepala · kamera di moncong",
+        "modes": "Smart Companion 3.0 (tanpa tali) · jalan dengan tali",
+        "release": "Debut di CIIE 06-11-2026 · sudah dijual"
+      },
+      "source": "unidoggie.com · NBD · Jiemian · RoboGeeks (diperiksa 17/12/2026)"
+    },
+    "aidol-2-oem": {
+      "tag": "Platform humanoid Rusia yang bisa dijual dengan merek sendiri",
+      "hl": [
+        "175 cm · 73 kg · 33 derajat kebebasan · beban 10 kg",
+        "Hingga 9 km/jam · 6 jam sekali cas",
+        "Mulai 5,5 juta rubel (sekitar $66.000) untuk produksi massal · 81% lokal"
+      ],
+      "badge": "Harga target produksi",
+      "amount": "Mulai RUB 5,5 juta (sekitar $66.000)",
+      "note": "Platform humanoid produksi massal yang diperkenalkan perusahaan robotika Rusia AIDOL pada 15 Desember 2026. Ini bukan robot jadi melainkan basis OEM: pelanggan memakai mekanik, elektronik, dan perangkat lunak AIDOL, merancang sendiri cangkang dan peralatan ujungnya (misalnya gripper penyortir), lalu menjualnya dengan merek sendiri. Tinggi 175 cm, berat 73 kg, 33 derajat kebebasan, kecepatan hingga 9 km/jam, beban 10 kg, tahan hingga 6 jam, dengan 81% komponen lokal. Lewat reinforcement learning ia menjaga keseimbangan di satu kaki, bangkit dari lantai, dan melompat; model VLA dan kendali seluruh tubuh membuatnya menjalankan perintah bahasa alami. Sistem dialog bawaannya tetap bisa mengobrol tanpa koneksi internet. Pada 2027 perusahaan berencana menguji pemindahan barang di rumah sakit dan membahas uji coba di pabrik minyak dan gas, serta merilis versi Custom (AIDOL 2.0 Custom) pada tahun yang sama. Harga mulai RUB 5,5 juta adalah target perusahaan untuk produksi massal; penawaran sebenarnya bergantung pada konfigurasi.",
+      "specs": {
+        "speed": "Hingga 9 km/jam (2,5 m/s)",
+        "runtime": "Hingga 6 jam",
+        "ai": "Smart Dialogue System buatan sendiri · dialog tanpa internet · analisis video",
+        "sensor": "Analisis video (lawan bicara dan sekitar)",
+        "safety": "Kendali gerak dengan reinforcement learning · seimbang satu kaki · bangkit setelah jatuh",
+        "release": "Uji coba di rumah sakit 2027 · versi Custom tahun yang sama"
+      },
+      "source": "Pengumuman AIDOL · Vedomosti · CRP Kementerian Perindustrian Rusia · vc.ru (diperiksa 17/12/2026)"
     }
   }
 }

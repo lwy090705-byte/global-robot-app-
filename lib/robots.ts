@@ -13,7 +13,8 @@ import { LOCALES, type Locale, type Localized, type Robot, type RobotsFile, type
 
 /**
  * 2026-12-04에 확인한 20종 + 2026-12-07에 새로 발표된 4종 + 2026-12-10에 추가한 2종
- * + 2026-12-14에 추가한 3종(FF Nova·FF Nova Mini·ALLEX-02) = 총 29종 로봇 데이터.
+ * + 2026-12-14에 추가한 3종(FF Nova·FF Nova Mini·ALLEX-02)
+ * + 2026-12-17에 추가한 2종(UNI-DOGGIE·AIDOL 2.0 OEM) = 총 31종 로봇 데이터.
  * data/robots.json 은 ko·en 원본이고, 나머지 10개 언어는 data/robots.i18n.json
  * 번역 사전을 읽어 여기서 합친다(원본 데이터는 건드리지 않는다).
  */
@@ -96,9 +97,9 @@ export const CHECKED_NOTE: Localized = {
 
 export const ROBOTS: Robot[] = file.robots;
 
-if (ROBOTS.length !== 29) {
-  // 데이터가 잘려 들어오면 조용히 28종을 보여 주는 대신 바로 알 수 있게 한다.
-  throw new Error(`robots.json: expected 29 robots, found ${ROBOTS.length}`);
+if (ROBOTS.length !== 31) {
+  // 데이터가 잘려 들어오면 조용히 30종을 보여 주는 대신 바로 알 수 있게 한다.
+  throw new Error(`robots.json: expected 31 robots, found ${ROBOTS.length}`);
 }
 
 export function robotById(id: string): Robot | undefined {

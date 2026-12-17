@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Giá và thông số được kiểm tra trên trang chính thức và thông cáo báo chí ngày 4/12/2026, gồm bốn robot công bố ngày 7/12/2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu) và hai robot bổ sung ngày 10/12/2026 (Honghu-2, FIGUROBOT NIA). Số tiền yên, euro, nhân dân tệ chỉ là quy đổi tham khảo cho bộ lọc ngân sách. Ngày 14/12/2026 đã bổ sung thêm ba mẫu (FF Nova, FF Nova Mini, ALLEX-02).",
+  "checkedNote": "Giá và thông số được kiểm tra trực tiếp trên trang chính thức và thông cáo báo chí ngày 4/12/2026; ngày 7/12/2026 thêm bốn robot (XPENG IRON, AirZero, Cinnamon 2, Honghu), ngày 10/12 thêm hai (Honghu-2, FIGUROBOT NIA), ngày 14/12 thêm ba (FF Nova, FF Nova Mini, ALLEX-02) và ngày 17/12 thêm hai (UNI-DOGGIE, AIDOL 2.0 OEM), đồng thời sửa giá Roborock Saros Z70 thành 1.299,99 USD. Giá yên, rúp, euro và nhân dân tệ chỉ là quy đổi tham khảo cho bộ lọc ngân sách.",
   "robots": {
     "atlas": {
       "tag": "Humanoid điện công nghiệp",
@@ -104,15 +104,15 @@
         "Đế giặt nước nóng 80 °C"
       ],
       "badge": "Giá chính thức · Đang giảm",
-      "amount": "1.099,99 USD (niêm yết 2.599,99 USD)",
-      "note": "Giá trên cửa hàng chính thức của Roborock tại Mỹ (kiểm tra 08/12/2026). Giá niêm yết là 2.599,99 USD; chương trình khuyến mãi 949,99 USD kéo dài từ 19/11 đã kết thúc nên nay là 1.099,99 USD. Khi ra mắt năm 2025, giá đề xuất tại Mỹ là 1.999,99 USD.",
+      "amount": "1.299,99 USD (niêm yết 2.599,99 USD)",
+      "note": "Giá trên cửa hàng chính thức của Roborock tại Mỹ (kiểm tra 17/12/2026). Giá niêm yết là 2.599,99 USD; sau khi chương trình khuyến mãi 949,99 USD kéo dài từ 19/11 kết thúc, giá là 1.099,99 USD rồi tăng lên 1.299,99 USD vào giữa tháng 12. Cửa hàng chính thức hiện bán lượng hàng ít. Khi ra mắt năm 2025, giá đề xuất tại Mỹ là 1.999,99 USD.",
       "specs": {
         "arm": "OmniGrip 5 trục · tới 300 g",
         "battery": "6.400 mAh · khoảng 2 giờ 15 phút",
         "dock": "Giặt nước 80 °C · sấy khí nóng · tự đổ bụi",
         "nav": "StarSight 2.0 · LiDAR 3D"
       },
-      "source": "Trang sản phẩm us.roborock.com (kiểm tra 03/12/2026)"
+      "source": "Trang sản phẩm us.roborock.com (kiểm tra 17/12/2026)"
     },
     "x8pro": {
       "tag": "Robot hút bụi tự giặt bằng con lăn",
@@ -573,6 +573,49 @@
         "release": "Ra mắt CES tháng 1/2027 · cấp hàng Hàn 2027 · sản xuất loạt 2028"
       },
       "source": "Công bố của WIRobotics · Seoul Economic Daily · etoday (kiểm tra 14-12-2026)"
+    },
+    "uni-doggie": {
+      "tag": "Chú chó robot giới hạn của nhà IP Jay Chou và Unitree",
+      "hl": [
+        "19 kg · 12 động cơ · tối đa 2 m/s",
+        "Mắt OLED dẻo · camera ở mũi chụp ảnh, quay video",
+        "2.000 chiếc toàn cầu · 43.900 CNY (khoảng 6.600 USD)"
+      ],
+      "badge": "Giá chính thức",
+      "amount": "43.900 CNY (khoảng 6.600 USD)",
+      "note": "Chú chó robot sưu tầm dành cho người tiêu dùng đầu tiên do Star Plus Legend — công ty Hồng Kông quản lý IP của Châu Kiệt Luân — cùng Unitree Robotics chế tạo. Máy ra mắt ngày 6/11/2026 tại Hội chợ nhập khẩu quốc tế Trung Quốc lần thứ 9 (CIIE) ở Thượng Hải với giá 43.900 CNY, chỉ 2.000 chiếc trên toàn thế giới; nhà phân phối ADATA (Đài Loan) đã đặt 1.000 chiếc ngay ngày đầu, tức một nửa sản lượng đã có chủ. Cửa hàng chính thức tại Hồng Kông (unidoggie.com) bán bản Standard giá HK$51.520 (khoảng 6.577 USD), giao ngay, và bản Custom chọn màu tai, khớp, đuôi giá HK$93.880 (khoảng 11.984 USD). Khuôn mặt là màn hình OLED dẻo phủ cả mặt, mắt theo dõi người và đổi biểu cảm theo tâm trạng; camera ở mũi chụp ảnh, quay video và ứng dụng Unitree Go điều khiển qua 4G khi chủ vắng nhà. Hệ thống Smart Companion 3.0 giúp nó đi theo không cần dây; ngoài ra nó còn đi bằng hai chân trước, nhảy múa, bước múa lân, bắt tay và tự đứng dậy sau khi ngã. Giá trên là giá bán tại Trung Quốc và cửa hàng Hồng Kông; phí vận chuyển, thuế và thuế nhập khẩu tính riêng.",
+      "specs": {
+        "height": "Khoảng 71 cm (khi đứng)",
+        "weight": "Khoảng 19 kg",
+        "payload": "4 kg (tối đa 6 kg)",
+        "speed": "Tối đa 2 m/s (7,2 km/h) · bậc 16 cm · dốc 40°",
+        "battery": "15.000 mAh · khoảng 2–4 giờ",
+        "eyes": "OLED dẻo toàn mặt (đổi biểu cảm)",
+        "sensor": "Cảm ứng sau đầu · camera ở mũi",
+        "modes": "Smart Companion 3.0 (không dây) · dắt đi dạo",
+        "release": "Ra mắt tại CIIE ngày 06-11-2026 · đang bán"
+      },
+      "source": "unidoggie.com · NBD · Jiemian · RoboGeeks (kiểm tra 17/12/2026)"
+    },
+    "aidol-2-oem": {
+      "tag": "Nền tảng robot hình người Nga để khách hàng bán dưới thương hiệu riêng",
+      "hl": [
+        "175 cm · 73 kg · 33 bậc tự do · tải 10 kg",
+        "Tối đa 9 km/h · 6 giờ mỗi lần sạc",
+        "Từ 5,5 triệu rúp (khoảng 66.000 USD) khi sản xuất hàng loạt · nội địa hóa 81%"
+      ],
+      "badge": "Giá mục tiêu hàng loạt",
+      "amount": "Từ 5,5 triệu RUB (khoảng 66.000 USD)",
+      "note": "Nền tảng robot hình người sản xuất hàng loạt do công ty Nga AIDOL công bố ngày 15/12/2026. Đây không phải robot thành phẩm mà là nền OEM: khách hàng dùng cơ khí, điện tử và phần mềm của AIDOL, tự thiết kế vỏ và thiết bị đầu cuối (ví dụ kẹp phân loại) rồi bán dưới thương hiệu của mình. Robot cao 175 cm, nặng 73 kg, 33 bậc tự do, tốc độ tối đa 9 km/h, tải 10 kg, chạy tới 6 giờ, tỷ lệ nội địa hóa 81%. Nhờ học tăng cường, nó giữ thăng bằng trên một chân, tự đứng dậy từ mặt đất và bật nhảy; mô hình VLA cùng điều khiển toàn thân giúp thực hiện lệnh bằng ngôn ngữ tự nhiên. Hệ thống đối thoại riêng vẫn trò chuyện khi không có internet. Năm 2027 công ty dự kiến thử vận chuyển hàng trong bệnh viện và đàm phán thử tại nhà máy dầu khí, đồng thời ra bản Custom (AIDOL 2.0 Custom). Mức từ 5,5 triệu rúp là giá mục tiêu cho sản xuất hàng loạt; báo giá thực tế tùy cấu hình.",
+      "specs": {
+        "speed": "Tối đa 9 km/h (2,5 m/s)",
+        "runtime": "Tối đa 6 giờ",
+        "ai": "Smart Dialogue System tự phát triển · trò chuyện không cần internet · phân tích video",
+        "sensor": "Phân tích video (người đối diện và môi trường)",
+        "safety": "Điều khiển bằng học tăng cường · thăng bằng một chân · tự đứng dậy sau khi ngã",
+        "release": "Thử nghiệm tại bệnh viện 2027 · bản Custom cùng năm"
+      },
+      "source": "Công bố của AIDOL · Vedomosti · CRP Bộ Công nghiệp Nga · vc.ru (kiểm tra 17/12/2026)"
     }
   }
 }

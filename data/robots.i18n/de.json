@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf offiziellen Seiten und in Pressemitteilungen geprüft; enthalten sind vier am 7. Dezember 2026 vorgestellte Roboter (XPENG IRON, AirZero, Cinnamon 2, Honghu) und zwei am 10. Dezember 2026 ergänzte (Honghu-2, FIGUROBOT NIA). Yen-, Euro- und Yuan-Beträge sind grobe Umrechnungen nur für den Budgetfilter. Am 14. Dezember 2026 kamen drei weitere hinzu (FF Nova, FF Nova Mini, ALLEX-02).",
+  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf offiziellen Seiten und in Pressemitteilungen geprüft; am 7. Dezember 2026 kamen vier Roboter hinzu (XPENG IRON, AirZero, Cinnamon 2, Honghu), am 10. Dezember zwei (Honghu-2, FIGUROBOT NIA), am 14. Dezember drei (FF Nova, FF Nova Mini, ALLEX-02) und am 17. Dezember zwei (UNI-DOGGIE, AIDOL 2.0 OEM); der Preis des Roborock Saros Z70 wurde auf 1.299,99 $ korrigiert. Yen-, Rubel-, Euro- und Yuan-Beträge sind grobe Umrechnungen nur für den Budgetfilter.",
   "robots": {
     "atlas": {
       "tag": "Industrieller elektrischer Humanoide",
@@ -104,15 +104,15 @@
         "Waschstation mit 80 °C heißem Wasser"
       ],
       "badge": "Offizieller Preis · Rabatt",
-      "amount": "1.099,99 $ (Listenpreis 2.599,99 $)",
-      "note": "Preis im offiziellen US-Store von Roborock (geprüft 08.12.2026). Listenpreis 2.599,99 $; die Aktion zu 949,99 $, die seit dem 19. November lief, ist beendet, der Preis liegt jetzt bei 1.099,99 $. Zum Marktstart 2025 lag die US-Empfehlung bei 1.999,99 $.",
+      "amount": "1.299,99 $ (Listenpreis 2.599,99 $)",
+      "note": "Preis im offiziellen US-Store von Roborock (geprüft 17.12.2026). Listenpreis 2.599,99 $; nach dem Ende der Aktion zu 949,99 $, die seit dem 19. November lief, lag der Preis bei 1.099,99 $ und stieg Mitte Dezember auf 1.299,99 $. Der offizielle Store verkauft derzeit einen kleinen Restbestand. Zum Marktstart 2025 lag die US-Empfehlung bei 1.999,99 $.",
       "specs": {
         "arm": "5-Achs-OmniGrip · bis 300 g",
         "battery": "6.400 mAh · etwa 2 h 15",
         "dock": "Waschen bei 80 °C · Warmlufttrocknung · automatische Entleerung",
         "nav": "StarSight 2.0 · 3D-LiDAR"
       },
-      "source": "Produktseite us.roborock.com (geprüft 03.12.2026)"
+      "source": "Produktseite us.roborock.com (geprüft 17.12.2026)"
     },
     "x8pro": {
       "tag": "Saugroboter, der sich mit einer Walze selbst wäscht",
@@ -576,6 +576,49 @@
         "release": "CES-2027-Premiere · Korea-Vertrieb 2027 · Serie 2028"
       },
       "source": "WIRobotics-Mitteilung · Seoul Economic Daily · etoday (geprüft 14.12.2026)"
+    },
+    "uni-doggie": {
+      "tag": "Der limitierte Roboterhund der Jay-Chou-IP-Firma und Unitrees",
+      "hl": [
+        "19 kg · 12 Motoren · bis 2 m/s",
+        "Flexible OLED-Augen · Kamera in der Schnauze für Fotos und Videos",
+        "Weltweit 2.000 Stück · 43.900 CNY (rund 6.600 $)"
+      ],
+      "badge": "Offizieller Preis",
+      "amount": "43.900 CNY (rund 6.600 $)",
+      "note": "Der erste Sammler-Roboterhund für Endkunden, den Star Plus Legend — die Hongkonger Firma hinter der IP von Jay Chou — gemeinsam mit Unitree Robotics gebaut hat. Vorgestellt am 6. November 2026 auf der 9. China International Import Expo (CIIE) in Shanghai: 43.900 CNY in China, weltweit auf 2.000 Stück limitiert. Der taiwanesische Distributor ADATA bestellte am ersten Tag 1.000 Stück, damit ist die Hälfte der Auflage vergeben. Im offiziellen Hongkonger Shop (unidoggie.com) kostet die Standard-Edition 51.520 HKD (rund 6.577 $) und ist sofort lieferbar, die Custom-Edition mit wählbaren Farben für Ohren, Gelenke und Schwanz 93.880 HKD (rund 11.984 $). Das Gesicht ist ein durchgehendes flexibles OLED-Display, dessen Augen Personen folgen und sich mit der Stimmung ändern; die Kamera in der Schnauze fotografiert und filmt, und die Unitree-Go-App steuert ihn unterwegs über 4G. Das Smart-Companion-System 3.0 lässt ihn ohne Leine folgen; er läuft auf den Vorderbeinen, tanzt, zeigt einen Löwentanz-Schritt, gibt die Pfote und steht nach einem Sturz wieder auf. Die Preise gelten für China und den Hongkonger Shop; Versand, Steuern und Zoll kommen hinzu.",
+      "specs": {
+        "height": "Etwa 71 cm (aufgerichtet)",
+        "weight": "Etwa 19 kg",
+        "payload": "4 kg (max. 6 kg)",
+        "speed": "Bis 2 m/s (7,2 km/h) · 16 cm Stufe · 40° Steigung",
+        "battery": "15.000 mAh · etwa 2–4 h",
+        "eyes": "Durchgehendes flexibles OLED (Mimik)",
+        "sensor": "Touchsensor hinter dem Kopf · Kamera in der Schnauze",
+        "modes": "Smart Companion 3.0 (ohne Leine) · an der Leine",
+        "release": "Premiere auf der CIIE am 06.11.2026 · im Verkauf"
+      },
+      "source": "unidoggie.com · NBD · Jiemian · RoboGeeks (geprüft 17.12.2026)"
+    },
+    "aidol-2-oem": {
+      "tag": "Russische Humanoiden-Plattform, die Kunden unter eigener Marke bauen",
+      "hl": [
+        "175 cm · 73 kg · 33 Freiheitsgrade · 10 kg Nutzlast",
+        "Bis 9 km/h · 6 Stunden pro Ladung",
+        "Ab 5,5 Mio. Rubel (rund 66.000 $) in Serie · 81 % lokalisiert"
+      ],
+      "badge": "Zielpreis Serie",
+      "amount": "Ab 5,5 Mio. RUB (rund 66.000 $)",
+      "note": "Seriennahe Humanoiden-Plattform, die das russische Unternehmen AIDOL am 15. Dezember 2026 vorgestellt hat. Sie ist kein fertiger Roboter, sondern eine OEM-Basis: Kunden nutzen Mechanik, Elektronik und Software von AIDOL, entwerfen Gehäuse und Endeffektor (etwa Greifer zum Sortieren) selbst und verkaufen das Gerät unter eigener Marke. 175 cm, 73 kg, 33 Freiheitsgrade, bis 9 km/h, 10 kg Nutzlast und bis zu 6 Stunden Laufzeit bei 81 % Lokalisierung. Mit Reinforcement Learning balanciert er auf einem Bein, steht vom Boden auf und springt; VLA-Modelle und Ganzkörpersteuerung setzen Anweisungen in natürlicher Sprache um. Das eigene Dialogsystem spricht auch ohne Internetverbindung. 2027 sind ein Praxistest im Krankenhaus für Lastentransport und Versuche bei einem Öl- und Gasunternehmen geplant; im selben Jahr soll die Custom-Version (AIDOL 2.0 Custom) kommen. Die 5,5 Mio. Rubel sind der vom Unternehmen genannte Zielpreis für die Serie; das konkrete Angebot hängt von der Ausstattung ab.",
+      "specs": {
+        "speed": "Bis 9 km/h (2,5 m/s)",
+        "runtime": "Bis 6 h",
+        "ai": "Eigenes Smart Dialogue System · Dialog ohne Internet · Videoanalyse",
+        "sensor": "Videoanalyse (Gesprächspartner und Umfeld)",
+        "safety": "Bewegungssteuerung per Reinforcement Learning · Ein-Bein-Balance · steht nach Sturz auf",
+        "release": "Kliniktest 2027 · Custom-Version im selben Jahr"
+      },
+      "source": "AIDOL-Ankündigung · Vedomosti · CRP des russischen Industrieministeriums · vc.ru (geprüft 17.12.2026)"
     }
   }
 }

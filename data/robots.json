@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "checkedNote": {
-    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 새로 공식 발표된 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu), 2026-12-10에 2종(Honghu-2·FIGUROBOT NIA), 2026-12-14에 3종(FF Nova·FF Nova Mini·ALLEX-02)을 추가했습니다. 엔·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
-    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four robots newly announced on Dec 7, 2026 (XPeng IRON, AirZero, Cinnamon 2, Honghu), two more added on Dec 10, 2026 (Honghu-2, FIGUROBOT NIA) and three added on Dec 14, 2026 (FF Nova, FF Nova Mini, ALLEX-02). Yen, euro and yuan amounts are rough conversions used only for the budget filter."
+    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu), 2026-12-10에 2종(Honghu-2·FIGUROBOT NIA), 2026-12-14에 3종(FF Nova·FF Nova Mini·ALLEX-02), 2026-12-17에 2종(UNI-DOGGIE·AIDOL 2.0 OEM)을 더했고 Roborock Saros Z70 가격을 $1,299.99로 바로잡았습니다. 엔·루블·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
+    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four robots added on Dec 7, 2026 (XPeng IRON, AirZero, Cinnamon 2, Honghu), two on Dec 10 (Honghu-2, FIGUROBOT NIA), three on Dec 14 (FF Nova, FF Nova Mini, ALLEX-02) and two on Dec 17 (UNI-DOGGIE, AIDOL 2.0 OEM); the Roborock Saros Z70 price was corrected to $1,299.99. Yen, rouble, euro and yuan amounts are rough conversions used only for the budget filter."
   },
   "robots": [
     {
@@ -529,15 +529,18 @@
           "en": "Official · on sale"
         },
         "amount": {
-          "ko": "$1,099.99 (정가 $2,599.99)",
-          "en": "$1,099.99 (list $2,599.99)"
+          "ko": "$1,299.99 (정가 $2,599.99)",
+          "en": "$1,299.99 (list $2,599.99)"
         },
-        "usd": 1099.99,
+        "usd": 1299.99,
         "note": {
-          "ko": "로보락 미국 공식 스토어 표시가(2026-12-08 확인). 정가는 $2,599.99이고, 11월 19일부터 이어지던 $949.99 프로모션이 끝나 $1,099.99로 올랐습니다. 2025년 출시 당시 미국 권장가는 $1,999.99였습니다.",
-          "en": "Price shown in Roborock's official US store (checked Dec 8, 2026). The list price is $2,599.99, and the $949.99 promotion that had run since Nov 19 ended, so it is now $1,099.99. The US recommended price at launch in 2025 was $1,999.99."
+          "ko": "로보락 미국 공식 스토어 표시가(2026-12-17 확인). 정가는 $2,599.99이고, 11월 19일부터 이어지던 $949.99 프로모션이 끝난 뒤 $1,099.99를 거쳐 12월 중순 $1,299.99로 올랐습니다. 공식몰에서 소량 재고를 바로 판매 중입니다. 2025년 출시 당시 미국 권장가는 $1,999.99였습니다.",
+          "en": "Price shown in Roborock's official US store (checked Dec 17, 2026). The list price is $2,599.99; after the $949.99 promotion that had run since Nov 19 ended, the price went to $1,099.99 and then to $1,299.99 in mid-December. The official store is selling limited stock now. The US recommended price at launch in 2025 was $1,999.99."
         },
-        "source": "us.roborock.com 제품 페이지 (2026-12-03 확인)"
+        "source": {
+          "ko": "us.roborock.com 제품 페이지 (2026-12-17 확인)",
+          "en": "us.roborock.com product page (checked Dec 17, 2026)"
+        }
       },
       "url": "https://us.roborock.com/products/roborock-saros-z70",
       "urlLabel": "us.roborock.com/saros-z70"
@@ -2731,6 +2734,228 @@
       },
       "url": "https://www.wirobotics.com/",
       "urlLabel": "wirobotics.com"
+    },
+    {
+      "id": "uni-doggie",
+      "cat": "companion",
+      "maker": "Star Plus Legend × Unitree",
+      "name": "UNI-DOGGIE (MAJI)",
+      "tag": {
+        "ko": "주제이룬 IP 기획사와 유니트리가 만든 한정판 로봇 강아지",
+        "en": "Limited-run robot puppy from Jay Chou's IP house and Unitree"
+      },
+      "highlights": [
+        {
+          "ko": "19 kg · 12모터 · 최고 2 m/s",
+          "en": "19 kg · 12 motors · 2 m/s top speed"
+        },
+        {
+          "ko": "플렉시블 OLED 눈 · 코 카메라로 사진·영상",
+          "en": "Flexible OLED eyes · nose camera for photos and video"
+        },
+        {
+          "ko": "전 세계 2,000대 한정 · 43,900위안(약 $6,600)",
+          "en": "2,000 units worldwide · ¥43,900 (about $6,600)"
+        }
+      ],
+      "specs": [
+        [
+          "height",
+          {
+            "ko": "약 71 cm (서 있을 때)",
+            "en": "About 71 cm standing"
+          }
+        ],
+        [
+          "weight",
+          {
+            "ko": "약 19 kg",
+            "en": "About 19 kg"
+          }
+        ],
+        [
+          "payload",
+          {
+            "ko": "4 kg (최대 6 kg)",
+            "en": "4 kg (6 kg max)"
+          }
+        ],
+        [
+          "speed",
+          {
+            "ko": "최고 2 m/s (7.2 km/h) · 단차 16 cm · 경사 40°",
+            "en": "2 m/s (7.2 km/h) · 16 cm step · 40° slope"
+          }
+        ],
+        [
+          "battery",
+          {
+            "ko": "15,000 mAh · 약 2~4시간",
+            "en": "15,000 mAh · about 2–4 h"
+          }
+        ],
+        [
+          "eyes",
+          {
+            "ko": "앞면 플렉시블 OLED (표정 변화)",
+            "en": "Full-width flexible OLED face"
+          }
+        ],
+        [
+          "sensor",
+          {
+            "ko": "머리 뒤 터치 센서 · 코 카메라(사진·영상)",
+            "en": "Touch sensor behind the head · nose camera"
+          }
+        ],
+        [
+          "net",
+          "Wi-Fi 6 · Bluetooth 5.2 · 4G (eSIM)"
+        ],
+        [
+          "modes",
+          {
+            "ko": "스마트 추종 3.0(줄 없이 산책) · 목줄 산책",
+            "en": "Smart Companion 3.0 (off-leash) · on-leash walk"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2026-11-06 CIIE 첫 공개 · 지금 판매 중",
+            "en": "Debuted at CIIE on Nov 6, 2026 · on sale now"
+          }
+        ]
+      ],
+      "price": {
+        "status": "official",
+        "badge": {
+          "ko": "공식 판매가",
+          "en": "Official price"
+        },
+        "amount": {
+          "ko": "43,900위안 (약 $6,600)",
+          "en": "CN¥43,900 (about $6,600)"
+        },
+        "usd": 6600,
+        "note": {
+          "ko": "성룡(巨星传奇, Star Plus Legend)과 유니트리(宇树科技)가 함께 만든 첫 소비자용 컬렉터블 로봇 강아지입니다. 2026년 11월 6일 제9회 중국국제수입박람회(CIIE)에서 처음 공개했고 중국 소매가는 43,900위안, 전 세계 2,000대 한정입니다. 대만 ADATA(威刚科技)가 출시 첫날 1,000대를 사 가 절반이 이미 주문으로 묶였습니다. 홍콩 공식몰(unidoggie.com)에서는 스탠더드가 HK$51,520(약 $6,577)로 바로 받을 수 있고, 귀·관절·꼬리 색을 고르는 커스텀이 HK$93,880(약 $11,984)입니다. 얼굴은 플렉시블 OLED 화면이라 눈이 사람을 따라가고 기분에 따라 표정이 바뀌며, 코에 달린 카메라로 사진·영상을 찍고 집을 비운 동안에는 Unitree Go 앱으로 4G를 통해 조종할 수 있습니다. 스마트 추종 시스템 3.0으로 줄 없이 따라오고, 앞발로 서서 걷기·춤·사자춤 걸음·악수·넘어졌다 스스로 일어나기가 됩니다. 위 가격은 중국 소매가와 홍콩 공식몰 가격이며 배송비·세금·관세는 별도입니다.",
+          "en": "The first consumer collector robot dog built by Star Plus Legend — the Hong Kong IP company behind Jay Chou's \"Chou\" character — together with Unitree Robotics. It debuted at the 9th China International Import Expo (CIIE) in Shanghai on Nov 6, 2026 at a China retail price of ¥43,900, limited to 2,000 units worldwide. Taiwanese distributor ADATA ordered 1,000 units on day one, so half the run is already committed. The Hong Kong official store (unidoggie.com) sells the Standard edition at HK$51,520 (about $6,577) with immediate delivery, and a Custom edition with ear, joint and tail colours of your choice at HK$93,880 (about $11,984). Its face is a full-width flexible OLED screen whose eyes follow people and change expression with mood; a camera in the snout takes photos and video, and the Unitree Go app steers it over 4G while you are away from home. Smart Companion System 3.0 follows without a leash, and it can walk on its front paws, dance, do a lion-dance step, shake hands and get itself up after a fall. The prices above are the China retail price and the Hong Kong store price; shipping, tax and import duty are extra."
+        },
+        "source": {
+          "ko": "unidoggie.com · 매일경제신문 · 界面新闻 · 로보긱스 (2026-12-17 확인)",
+          "en": "unidoggie.com · NBD · Jiemian · RoboGeeks (checked Dec 17, 2026)"
+        }
+      },
+      "url": "https://unidoggie.com/",
+      "urlLabel": "unidoggie.com"
+    },
+    {
+      "id": "aidol-2-oem",
+      "availability": "upcoming",
+      "cat": "humanoid",
+      "maker": "AIDOL (Russia)",
+      "name": "AIDOL 2.0 OEM",
+      "tag": {
+        "ko": "고객 브랜드로 찍어 내는 러시아 휴머노이드 플랫폼",
+        "en": "Russian humanoid platform built to carry other brands"
+      },
+      "highlights": [
+        {
+          "ko": "175 cm · 73 kg · 33자유도 · 적재 10 kg",
+          "en": "175 cm · 73 kg · 33 DoF · 10 kg payload"
+        },
+        {
+          "ko": "최고 9 km/h · 1회 충전 6시간",
+          "en": "Up to 9 km/h · 6 hours per charge"
+        },
+        {
+          "ko": "양산가 550만 루블부터(약 $66,000) · 국산화율 81%",
+          "en": "From RUB 5.5 M at scale (about $66,000) · 81% localized"
+        }
+      ],
+      "specs": [
+        [
+          "height",
+          "175 cm"
+        ],
+        [
+          "weight",
+          "73 kg"
+        ],
+        [
+          "dof",
+          "33"
+        ],
+        [
+          "speed",
+          {
+            "ko": "최고 9 km/h (2.5 m/s)",
+            "en": "Up to 9 km/h (2.5 m/s)"
+          }
+        ],
+        [
+          "payload",
+          "10 kg"
+        ],
+        [
+          "runtime",
+          {
+            "ko": "최대 6시간",
+            "en": "Up to 6 h"
+          }
+        ],
+        [
+          "ai",
+          {
+            "ko": "자체 Smart Dialogue System · 인터넷 없이 대화 · 영상 분석",
+            "en": "Own Smart Dialogue System · talks offline · video analysis"
+          }
+        ],
+        [
+          "sensor",
+          {
+            "ko": "카메라 영상 분석(상대 인식·주변 상황)",
+            "en": "Camera video analysis (who it talks to, surroundings)"
+          }
+        ],
+        [
+          "safety",
+          {
+            "ko": "강화학습 자세 제어 · 한 발 균형 · 넘어져도 스스로 기상",
+            "en": "RL motion control · balances on one leg · gets up after a fall"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2027년 병원 물류 파일럿 · 같은 해 Custom 버전 공개 예정",
+            "en": "Hospital logistics pilot in 2027 · Custom version the same year"
+          }
+        ]
+      ],
+      "price": {
+        "status": "target",
+        "badge": {
+          "ko": "양산 목표가",
+          "en": "Target production price"
+        },
+        "amount": {
+          "ko": "550만 루블부터 (약 $66,000)",
+          "en": "From RUB 5.5 M (about $66,000)"
+        },
+        "usd": 66000,
+        "note": {
+          "ko": "러시아 로보틱스 기업 아이다올(АЙДОЛ)이 2026년 12월 15일 공개한 양산형 휴머노이드 플랫폼입니다. 완성 로봇이 아니라 OEM 베이스로, 고객이 아이다올의 기구·전자·소프트웨어를 그대로 쓰면서 외관과 말단 장비(분류용 그리퍼 등)를 자기 용도에 맞게 설계해 자기 브랜드로 파는 방식입니다. 175 cm·73 kg·33자유도에 최고 9 km/h, 적재 10 kg, 최대 6시간이며 국산화율은 81%입니다. 강화학습으로 움직임을 학습해 한 발로 균형을 잡고 바닥에서 스스로 일어나며 점프하고, VLA 모델과 전신 제어로 자연어 명령을 수행합니다. 인터넷에 연결하지 않고도 대화하는 자체 대화 시스템을 갖췄습니다. 2027년에는 병원에서 물품 운반 파일럿과 석유·가스 기업 현장 시험을 계획하고 있고, 같은 해 커스텀 버전(AIDOL 2.0 Custom)도 낼 예정입니다. 550만 루블부터는 회사가 밝힌 양산 목표가이고 실제 견적은 구성에 따라 달라집니다.",
+          "en": "A production-ready humanoid platform that the Russian robotics company AIDOL presented on Dec 15, 2026. It is not a finished robot but an OEM base: customers keep AIDOL's mechanics, electronics and software while designing their own shell and end equipment (sorting grippers, for example) to sell it under their own brand. It stands 175 cm, weighs 73 kg and has 33 degrees of freedom, reaches 9 km/h, carries 10 kg and runs up to 6 hours, with 81% of the design localized in Russia. Reinforcement learning lets it balance on one leg, get up from the floor and jump, and VLA models with whole-body control turn natural-language orders into motion. Its own dialogue system keeps talking without an internet connection. For 2027 the company plans a hospital pilot moving goods and site trials with an oil and gas company, and it will add a Custom version (AIDOL 2.0 Custom) the same year. The price from RUB 5.5 M is the company's target for serial production; a real quote depends on the configuration."
+        },
+        "source": {
+          "ko": "АЙДОЛ 발표 · Ведомости · 러시아 산업통상부 CRP · vc.ru (2026-12-17 확인)",
+          "en": "AIDOL announcement · Vedomosti · Russian industry ministry CRP · vc.ru (checked Dec 17, 2026)"
+        }
+      },
+      "url": "https://aidoltech.ru/oem",
+      "urlLabel": "aidoltech.ru/oem"
     }
   ]
 }

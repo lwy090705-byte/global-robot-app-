@@ -3,7 +3,7 @@ import type { PhotoCredit } from "./types";
 const dir = "/images/robots";
 
 /**
- * 29종 실제 제품 사진의 출처와 라이선스.
+ * 31종 실제 제품 사진의 출처와 라이선스.
  * robots-data.md(2026-12-04 조사)의 사진 출처 표를 그대로 옮겼다.
  * Wikimedia Commons CC BY-SA 4.0 사진(Optimus, aibo)은 배포 시 저작자·라이선스 표기가 필요하다.
  */
@@ -247,6 +247,22 @@ export const PHOTOS: Record<string, PhotoCredit> = {
     credit: {
       ko: "위로보틱스 제공 사진 (이투데이 2026-12-14)",
       en: "Photo provided by WIRobotics (etoday, Dec 14 2026)",
+    },
+  },
+  "uni-doggie": {
+    src: `${dir}/uni-doggie.jpg`,
+    sourceUrl: "https://unidoggie.com/",
+    credit: {
+      ko: "Star Plus Legend·Unitree 제품 사진 (The Gadgeteer 2026-11-09)",
+      en: "Star Plus Legend/Unitree product photo (The Gadgeteer, Nov 9 2026)",
+    },
+  },
+  "aidol-2-oem": {
+    src: `${dir}/aidol-2-oem.jpg`,
+    sourceUrl: "https://aidoltech.ru/oem",
+    credit: {
+      ko: "aidoltech.ru · AIDOL 2.0 OEM 공식 제품 이미지",
+      en: "aidoltech.ru · AIDOL 2.0 OEM official product image",
     },
   },
 };
