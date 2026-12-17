@@ -11,6 +11,11 @@ const PARTNER_MAIL = "lwy090705@gmail.com";
 type Props = {
   lang: Locale;
   variant?: "home" | "trend";
+  /**
+   * 다른 화면(생활 현장 추천 카드)의 CTA에서 이 모달을 열 때 올리는 신호.
+   * 값이 바뀌면 모달을 연다 — 배너 자체 동작은 그대로 둔다.
+   */
+  openSignal?: number;
 };
 
 async function copyText(text: string): Promise<boolean> {
@@ -48,7 +53,7 @@ async function copyText(text: string): Promise<boolean> {
  * 텍스트로만 만들어진다. Pi Browser에서 mailto가 막히는 경우를 위해 같은 내용을
  * 클립보드로 복사하는 버튼을 함께 둔다.
  */
-export default function PartnerCard({ lang, variant = "home" }: Props) {
+export default function PartnerCard({ lang, variant = "home", openSignal = 0 }: Props) {
   const copy = pc(lang);
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -61,6 +66,13 @@ export default function PartnerCard({ lang, variant = "home" }: Props) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!openSignal) return;
+    setOpen(true);
+    setWarn("");
+    setCopied(false);
+  }, [openSignal]);
 
   useEffect(() => {
     if (!open) return;

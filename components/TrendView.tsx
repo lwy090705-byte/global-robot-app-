@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { STATUS, t } from "@/lib/i18n";
 import { rc } from "@/lib/rankI18n";
 import type { RentalState } from "@/lib/rentalMarket";
@@ -7,7 +8,7 @@ import { DATA_UPDATED, ROBOTS, formatUsdRate } from "@/lib/robots";
 import type { PiPriceState } from "@/lib/piPrice";
 import type { Locale, PriceStatus } from "@/lib/types";
 import { usePiEnv } from "./PiProvider";
-import RoiCalculator from "./RoiCalculator";
+import FutureEconomy from "./FutureEconomy";
 import RentalBanner from "./RentalBanner";
 import RentalRanking from "./RentalRanking";
 import PartnerCard from "./PartnerCard";
@@ -42,6 +43,8 @@ export default function TrendView({ lang, piPrice, rental, favs, compare, onTogg
   const market = rc(lang);
   const official = ROBOTS.filter((r) => r.price.status === "official").length;
   const piEnv = usePiEnv();
+  /** 생활 현장 CTA에서 제휴·렌탈 문의 모달을 열기 위한 신호 */
+  const [partnerOpen, setPartnerOpen] = useState(0);
 
   const piEnvLabel = piEnv.user
     ? `${copy.piSignedIn} · @${piEnv.user.username}`
@@ -69,7 +72,7 @@ export default function TrendView({ lang, piPrice, rental, favs, compare, onTogg
         wishCount={rental.wishes.length}
       />
 
-      <PartnerCard lang={lang} variant="trend" />
+      <PartnerCard lang={lang} variant="trend" openSignal={partnerOpen} />
 
       <RentalRanking
         lang={lang}
@@ -95,7 +98,7 @@ export default function TrendView({ lang, piPrice, rental, favs, compare, onTogg
         </div>
       </div>
 
-      <RoiCalculator lang={lang} />
+      <FutureEconomy lang={lang} onContact={() => setPartnerOpen((n) => n + 1)} />
 
       {CARDS.map(([titleKey, bodyKey], i) => (
         <div className="tcard" key={titleKey}>
