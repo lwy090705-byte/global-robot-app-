@@ -588,12 +588,13 @@
         "height": "约71 cm（站立）",
         "weight": "约19 kg",
         "payload": "4 kg（最大6 kg）",
-        "speed": "最高2 m/s（7.2 km/h）·越障16 cm·坡度40°",
+        "speed": "最高2 m/s（7.2 km/h）",
         "battery": "15,000 mAh·约2~4小时",
         "eyes": "全幅柔性OLED（表情变化）",
         "sensor": "脑后触控传感器·鼻端摄像头（拍照录像）",
         "modes": "智能伴随3.0（无绳随行）·牵引散步",
-        "release": "2026-11-06 CIIE首发·正在销售"
+        "release": "2026-11-06 CIIE首发·正在销售",
+        "terrain": "越障16 cm·坡度40°"
       },
       "source": "unidoggie.com·每日经济新闻·界面新闻·RoboGeeks（2026-12-17 确认）"
     },

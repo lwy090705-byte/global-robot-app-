@@ -2783,8 +2783,15 @@
         [
           "speed",
           {
-            "ko": "최고 2 m/s (7.2 km/h) · 단차 16 cm · 경사 40°",
-            "en": "2 m/s (7.2 km/h) · 16 cm step · 40° slope"
+            "ko": "최고 2 m/s (7.2 km/h)",
+            "en": "2 m/s (7.2 km/h)"
+          }
+        ],
+        [
+          "terrain",
+          {
+            "ko": "단차 16 cm · 경사 40°",
+            "en": "16 cm step · 40° slope"
           }
         ],
         [

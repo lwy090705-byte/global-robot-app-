@@ -588,12 +588,13 @@
         "height": "約71 cm（立ち姿勢）",
         "weight": "約19 kg",
         "payload": "4 kg（最大6 kg）",
-        "speed": "最高2 m/s（7.2 km/h）・段差16 cm・坂40°",
+        "speed": "最高2 m/s（7.2 km/h）",
         "battery": "15,000 mAh・約2〜4時間",
         "eyes": "前面フレキシブルOLED（表情が変化）",
         "sensor": "頭の後ろのタッチセンサー・鼻先カメラ（写真・動画）",
         "modes": "スマート随伴3.0（ひもなし散歩）・リード散歩",
-        "release": "2026-11-06 CIIEで初公開・販売中"
+        "release": "2026-11-06 CIIEで初公開・販売中",
+        "terrain": "段差16 cm・坂40°"
       },
       "source": "unidoggie.com・毎日経済新聞・界面新聞・RoboGeeks（2026-12-17 確認）"
     },

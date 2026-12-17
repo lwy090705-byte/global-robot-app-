@@ -588,12 +588,13 @@
         "height": "Sekitar 71 cm (berdiri)",
         "weight": "Sekitar 19 kg",
         "payload": "4 kg (maksimal 6 kg)",
-        "speed": "Hingga 2 m/s (7,2 km/jam) · tanjakan 16 cm · kemiringan 40°",
+        "speed": "Hingga 2 m/s (7,2 km/jam)",
         "battery": "15.000 mAh · sekitar 2–4 jam",
         "eyes": "OLED lentur seluruh wajah (ekspresi berubah)",
         "sensor": "Sensor sentuh di belakang kepala · kamera di moncong",
         "modes": "Smart Companion 3.0 (tanpa tali) · jalan dengan tali",
-        "release": "Debut di CIIE 06-11-2026 · sudah dijual"
+        "release": "Debut di CIIE 06-11-2026 · sudah dijual",
+        "terrain": "Tanjakan 16 cm · kemiringan 40°"
       },
       "source": "unidoggie.com · NBD · Jiemian · RoboGeeks (diperiksa 17/12/2026)"
     },

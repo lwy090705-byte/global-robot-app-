@@ -591,12 +591,13 @@
         "height": "Etwa 71 cm (aufgerichtet)",
         "weight": "Etwa 19 kg",
         "payload": "4 kg (max. 6 kg)",
-        "speed": "Bis 2 m/s (7,2 km/h) · 16 cm Stufe · 40° Steigung",
+        "speed": "Bis 2 m/s (7,2 km/h)",
         "battery": "15.000 mAh · etwa 2–4 h",
         "eyes": "Durchgehendes flexibles OLED (Mimik)",
         "sensor": "Touchsensor hinter dem Kopf · Kamera in der Schnauze",
         "modes": "Smart Companion 3.0 (ohne Leine) · an der Leine",
-        "release": "Premiere auf der CIIE am 06.11.2026 · im Verkauf"
+        "release": "Premiere auf der CIIE am 06.11.2026 · im Verkauf",
+        "terrain": "16 cm Stufe · 40° Steigung"
       },
       "source": "unidoggie.com · NBD · Jiemian · RoboGeeks (geprüft 17.12.2026)"
     },

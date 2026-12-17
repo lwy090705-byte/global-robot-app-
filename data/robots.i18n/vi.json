@@ -588,12 +588,13 @@
         "height": "Khoảng 71 cm (khi đứng)",
         "weight": "Khoảng 19 kg",
         "payload": "4 kg (tối đa 6 kg)",
-        "speed": "Tối đa 2 m/s (7,2 km/h) · bậc 16 cm · dốc 40°",
+        "speed": "Tối đa 2 m/s (7,2 km/h)",
         "battery": "15.000 mAh · khoảng 2–4 giờ",
         "eyes": "OLED dẻo toàn mặt (đổi biểu cảm)",
         "sensor": "Cảm ứng sau đầu · camera ở mũi",
         "modes": "Smart Companion 3.0 (không dây) · dắt đi dạo",
-        "release": "Ra mắt tại CIIE ngày 06-11-2026 · đang bán"
+        "release": "Ra mắt tại CIIE ngày 06-11-2026 · đang bán",
+        "terrain": "Bậc 16 cm · dốc 40°"
       },
       "source": "unidoggie.com · NBD · Jiemian · RoboGeeks (kiểm tra 17/12/2026)"
     },
