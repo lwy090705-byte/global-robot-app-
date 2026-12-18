@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Los precios y las especificaciones se comprobaron en páginas oficiales y notas de prensa el 4 de diciembre de 2026; se añadieron cuatro robots el 7 de diciembre de 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu), dos el 10 de diciembre (Honghu-2, FIGUROBOT NIA), tres el 14 de diciembre (FF Nova, FF Nova Mini, ALLEX-02) y dos el 17 de diciembre (UNI-DOGGIE, AIDOL 2.0 OEM), y se corrigió el precio del Roborock Saros Z70 a $1.299,99. Los importes en yenes, rublos, euros y yuanes son conversiones aproximadas solo para el filtro de presupuesto.",
+  "checkedNote": "Los precios y las especificaciones se comprobaron en páginas oficiales y notas de prensa el 4 de diciembre de 2026; se añadieron cuatro robots el 7 de diciembre de 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu), dos el 10 de diciembre (Honghu-2, FIGUROBOT NIA), tres el 14 de diciembre (FF Nova, FF Nova Mini, ALLEX-02), dos el 17 de diciembre (UNI-DOGGIE, AIDOL 2.0 OEM) y uno el 19 de diciembre (Wyndme O1 PRO), y se corrigió el precio del Roborock Saros Z70 a $1.299,99. Los importes en yenes, rublos, euros y yuanes son conversiones aproximadas solo para el filtro de presupuesto.",
   "robots": {
     "atlas": {
       "tag": "Humanoide eléctrico industrial",
@@ -617,6 +617,32 @@
         "release": "Prueba en un hospital en 2027 · versión Custom ese mismo año"
       },
       "source": "Anuncio de AIDOL · Vedomosti · CRP del ministerio de industria ruso · vc.ru (confirmado 17-12-2026)"
+    },
+    "wyndme-o1-pro": {
+      "tag": "Robot AI con ruedas que conversa con ChatGPT y Gemini",
+      "hl": [
+        "168 × 124 × 193 mm · ≈923 g · 2 ruedas motrices + 4 de apoyo",
+        "ChatGPT y Gemini según la situación · conversación en 64 idiomas",
+        "80.900 ¥ IVA incl. (≈ 518 USD) · envío hasta finales de abril de 2027"
+      ],
+      "badge": "Precio oficial previsto",
+      "amount": "¥80.900 (IVA incl. · ≈ 518 USD)",
+      "note": "Robot compañero de IA de WYNDME, la marca de robots con IA de Kuiniu Intelligent Technology (Guangzhou) Co., Ltd., con sede en Cantón (China). Su primera venta oficial en Japón empezó en Makuake el 17 de diciembre de 2026 a las 11:00 (JST) y se prolonga hasta el 27 de febrero de 2027 a las 22:00. El precio oficial previsto es de 80.900 ¥ (impuestos incluidos); las recompensas de Makuake anunciadas son 54.980 ¥ para la oferta de lanzamiento (hasta el 21 de dic., 10:59), 56.980 ¥ superearly (200 unidades), 58.980 ¥ early (500 unidades) y 60.980 ¥ limitada de Makuake. El envío es gratuito y llega hasta finales de abril de 2027, solo dentro de Japón. Quien compre en Makuake podrá usar las seis funciones principales —conversación con IA, 64 idiomas, movimientos, reconocimiento visual, ajustes de carácter y control remoto— sin cuota mensual adicional mientras siga el servicio, con un año de garantía. Según el manual del fabricante: 168 × 124 × 193 mm, unos 923 g, 2 ruedas motrices + 4 ruedas de apoyo, sensores ToF, IMU de 6 ejes e infrarrojos, cámara HD gran angular de 105° (2 MP) con ranura SD, matriz de 6 micrófonos, altavoz de 3 W y pantalla TFT en los ojos, batería de 4.500 mAh y 11,1 V (4–8 horas), carga USB-C (5 V / 3 A, unas 4 horas) y Wi-Fi 6 de 2,4 GHz. Usa modelos de lenguaje ChatGPT o Gemini, cambiando según la situación, se activa con «Hi, WYNDME» y habla de lo que ve la cámara. Admite 64 idiomas (con variantes regionales); la app permite control remoto con vídeo en directo, invitar a la familia y apagar la cámara con un toque.",
+      "specs": {
+        "size": "168 × 124 × 193 mm",
+        "weight": "≈923 g",
+        "move": "2 ruedas motrices + 4 de apoyo",
+        "sensor": "ToF · IMU de 6 ejes · infrarrojos",
+        "camera": "Cámara HD gran angular de 105° · ranura SD",
+        "display": "Pantalla TFT en los ojos · matriz de 6 micrófonos · altavoz de 3 W",
+        "battery": "4.500 mAh · 11,1 V · 4–8 horas",
+        "charge": "USB-C (5 V / 3 A) · ≈4 h para carga completa",
+        "ai": "ChatGPT o Gemini según la situación · 64 idiomas",
+        "plan": "Sin cuota mensual (compradores de Makuake)",
+        "release": "Envío hasta finales de abril de 2027 · solo Japón",
+        "cert": "Certificación TELEC · conforme a la normativa FCC de EE. UU."
+      },
+      "source": "Comunicado de PR TIMES (17 dic 2026) · página del proyecto Makuake · manual del fabricante (verificado el 19 dic 2026)"
     }
   }
 }

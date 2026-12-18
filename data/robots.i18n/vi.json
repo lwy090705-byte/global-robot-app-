@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Giá và thông số được kiểm tra trực tiếp trên trang chính thức và thông cáo báo chí ngày 4/12/2026; ngày 7/12/2026 thêm bốn robot (XPENG IRON, AirZero, Cinnamon 2, Honghu), ngày 10/12 thêm hai (Honghu-2, FIGUROBOT NIA), ngày 14/12 thêm ba (FF Nova, FF Nova Mini, ALLEX-02) và ngày 17/12 thêm hai (UNI-DOGGIE, AIDOL 2.0 OEM), đồng thời sửa giá Roborock Saros Z70 thành 1.299,99 USD. Giá yên, rúp, euro và nhân dân tệ chỉ là quy đổi tham khảo cho bộ lọc ngân sách.",
+  "checkedNote": "Giá và thông số được kiểm tra trực tiếp trên trang chính thức và thông cáo báo chí ngày 4/12/2026; ngày 7/12/2026 thêm bốn robot (XPENG IRON, AirZero, Cinnamon 2, Honghu), ngày 10/12 thêm hai (Honghu-2, FIGUROBOT NIA), ngày 14/12 thêm ba (FF Nova, FF Nova Mini, ALLEX-02), ngày 17/12 thêm hai (UNI-DOGGIE, AIDOL 2.0 OEM) và ngày 19/12 thêm một (Wyndme O1 PRO), đồng thời sửa giá Roborock Saros Z70 thành 1.299,99 USD. Giá yên, rúp, euro và nhân dân tệ chỉ là quy đổi tham khảo cho bộ lọc ngân sách.",
   "robots": {
     "atlas": {
       "tag": "Humanoid điện công nghiệp",
@@ -617,6 +617,32 @@
         "release": "Thử nghiệm tại bệnh viện 2027 · bản Custom cùng năm"
       },
       "source": "Công bố của AIDOL · Vedomosti · CRP Bộ Công nghiệp Nga · vc.ru (kiểm tra 17/12/2026)"
+    },
+    "wyndme-o1-pro": {
+      "tag": "Robot AI có bánh trò chuyện bằng ChatGPT và Gemini",
+      "hl": [
+        "168 × 124 × 193 mm · ≈923 g · 2 bánh dẫn động + 4 bánh phụ",
+        "ChatGPT và Gemini tùy tình huống · trò chuyện 64 ngôn ngữ",
+        "80.900 yên (đã gồm thuế · ≈ 518 USD) · giao đến cuối tháng 4/2027"
+      ],
+      "badge": "Giá chính thức dự kiến",
+      "amount": "80.900 yên (đã gồm thuế · khoảng 518 USD)",
+      "note": "Robot AI đồng hành của WYNDME, thương hiệu robot AI của Kuiniu Intelligent Technology (Guangzhou) Co., Ltd. tại Quảng Châu, Trung Quốc. Đợt bán chính thức đầu tiên tại Nhật bắt đầu trên Makuake lúc 11:00 ngày 17/12/2026 (JST) và kéo dài đến 22:00 ngày 27/2/2027. Giá bán lẻ chính thức dự kiến là 80.900 yên (đã gồm thuế); các gói thưởng Makuake được công bố gồm 54.980 yên cho ưu đãi ra mắt (đến 10:59 ngày 21/12), 56.980 yên super early (200 máy), 58.980 yên early (500 máy) và 60.980 yên giới hạn Makuake. Giao hàng miễn phí, xong trước cuối tháng 4/2027, chỉ trong lãnh thổ Nhật Bản. Người mua trên Makuake dùng được 6 tính năng chính — trò chuyện AI, 64 ngôn ngữ, nhiều cử động, nhận diện hình ảnh, cài đặt tính cách và điều khiển từ xa — không mất thêm phí tháng chừng nào dịch vụ còn hoạt động, kèm bảo hành 1 năm. Theo sách hướng dẫn của hãng: 168 × 124 × 193 mm, khoảng 923 g, 2 bánh dẫn động + 4 bánh phụ, cảm biến ToF, IMU 6 trục và hồng ngoại, camera HD góc rộng 105° (2 MP) có khe thẻ SD, mảng 6 micro, loa 3 W và màn hình TFT ở mắt, pin 4.500 mAh 11,1 V (4–8 giờ), sạc USB-C (5 V / 3 A, khoảng 4 giờ đầy pin) và Wi-Fi 6 2,4 GHz. Máy dùng mô hình ngôn ngữ ChatGPT hoặc Gemini, chuyển theo tình huống, đánh thức bằng “Hi, WYNDME” và trò chuyện về những gì camera nhìn thấy. Hỗ trợ 64 ngôn ngữ (kể cả biến thể vùng); ứng dụng cho phép điều khiển từ xa kèm video trực tiếp, mời gia đình và tắt camera bằng một chạm.",
+      "specs": {
+        "size": "168 × 124 × 193 mm",
+        "weight": "≈923 g",
+        "move": "2 bánh dẫn động + 4 bánh phụ",
+        "sensor": "ToF · IMU 6 trục · hồng ngoại",
+        "camera": "Camera HD góc rộng 105° · khe thẻ SD",
+        "display": "Màn hình TFT ở mắt · mảng 6 micro · loa 3 W",
+        "battery": "4.500 mAh · 11,1 V · 4–8 giờ",
+        "charge": "USB-C (5 V / 3 A) · sạc đầy khoảng 4 giờ",
+        "ai": "ChatGPT hoặc Gemini tùy tình huống · 64 ngôn ngữ",
+        "plan": "Không phí hằng tháng (người mua trên Makuake)",
+        "release": "Giao đến cuối tháng 4/2027 · chỉ Nhật Bản",
+        "cert": "Chứng nhận TELEC · đạt quy định FCC Hoa Kỳ"
+      },
+      "source": "Thông cáo PR TIMES (17/12/2026) · trang dự án Makuake · sách hướng dẫn của hãng (kiểm tra 19/12/2026)"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Harga dan spesifikasi diperiksa langsung di halaman resmi dan siaran pers pada 4 Desember 2026; empat robot ditambahkan pada 7 Desember 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu), dua pada 10 Desember (Honghu-2, FIGUROBOT NIA), tiga pada 14 Desember (FF Nova, FF Nova Mini, ALLEX-02) dan dua pada 17 Desember (UNI-DOGGIE, AIDOL 2.0 OEM), serta harga Roborock Saros Z70 dikoreksi menjadi $1.299,99. Nilai yen, rubel, euro, dan yuan hanya konversi perkiraan untuk filter anggaran.",
+  "checkedNote": "Harga dan spesifikasi diperiksa langsung di halaman resmi dan siaran pers pada 4 Desember 2026; empat robot ditambahkan pada 7 Desember 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu), dua pada 10 Desember (Honghu-2, FIGUROBOT NIA), tiga pada 14 Desember (FF Nova, FF Nova Mini, ALLEX-02), dua pada 17 Desember (UNI-DOGGIE, AIDOL 2.0 OEM) dan satu pada 19 Desember (Wyndme O1 PRO), serta harga Roborock Saros Z70 dikoreksi menjadi $1.299,99. Nilai yen, rubel, euro, dan yuan hanya konversi perkiraan untuk filter anggaran.",
   "robots": {
     "atlas": {
       "tag": "Humanoid listrik industri",
@@ -617,6 +617,32 @@
         "release": "Uji coba di rumah sakit 2027 · versi Custom tahun yang sama"
       },
       "source": "Pengumuman AIDOL · Vedomosti · CRP Kementerian Perindustrian Rusia · vc.ru (diperiksa 17/12/2026)"
+    },
+    "wyndme-o1-pro": {
+      "tag": "Robot pendamping beroda yang mengobrol dengan ChatGPT dan Gemini",
+      "hl": [
+        "168 × 124 × 193 mm · ≈923 g · 2 roda penggerak + 4 roda bantu",
+        "ChatGPT dan Gemini sesuai situasi · obrolan 64 bahasa",
+        "¥80.900 termasuk pajak (≈ US$518) · kirim paling lambat akhir April 2027"
+      ],
+      "badge": "Harga resmi yang direncanakan",
+      "amount": "¥80.900 (termasuk pajak · ≈ US$518)",
+      "note": "Robot pendamping AI dari WYNDME, merek robot AI milik Kuiniu Intelligent Technology (Guangzhou) Co., Ltd. yang berbasis di Guangzhou, China. Penjualan resmi pertama di Jepang dimulai di Makuake pada 17 Desember 2026 pukul 11.00 (JST) hingga 27 Februari 2027 pukul 22.00. Harga ritel resmi yang direncanakan ¥80.900 (termasuk pajak); hadiah Makuake yang diumumkan adalah ¥54.980 untuk penawaran peluncuran (sampai 21 Des., 10.59), ¥56.980 super early (200 unit), ¥58.980 early (500 unit) dan ¥60.980 limited Makuake. Pengiriman gratis dan selesai paling lambat akhir April 2027, hanya di dalam Jepang. Pembeli Makuake bisa memakai enam fitur utama — obrolan AI, 64 bahasa, gerakan, pengenalan visual, pengaturan karakter dan kendali jarak jauh — tanpa biaya bulanan tambahan selama layanan berjalan, dengan garansi satu tahun. Menurut buku petunjuk pabrikan: 168 × 124 × 193 mm, sekitar 923 g, 2 roda penggerak + 4 roda bantu, sensor ToF, IMU 6 sumbu dan inframerah, kamera HD sudut lebar 105° (2 MP) dengan slot kartu SD, susunan 6 mikrofon, speaker 3 W dan layar TFT di mata, baterai 4.500 mAh 11,1 V (4–8 jam), pengisian USB-C (5 V / 3 A, sekitar 4 jam penuh) dan Wi-Fi 6 2,4 GHz. Perangkat memakai model bahasa ChatGPT atau Gemini yang berganti sesuai situasi, bangun dengan “Hi, WYNDME” dan membahas apa yang dilihat kamera. Mendukung 64 bahasa (termasuk variasi regional); aplikasi menyediakan kendali jarak jauh dengan video langsung, undangan keluarga dan mematikan kamera dengan satu ketukan.",
+      "specs": {
+        "size": "168 × 124 × 193 mm",
+        "weight": "≈923 g",
+        "move": "2 roda penggerak + 4 roda bantu",
+        "sensor": "ToF · IMU 6 sumbu · inframerah",
+        "camera": "Kamera HD sudut lebar 105° · slot kartu SD",
+        "display": "Layar TFT di mata · susunan 6 mikrofon · speaker 3 W",
+        "battery": "4.500 mAh · 11,1 V · 4–8 jam",
+        "charge": "USB-C (5 V / 3 A) · ≈4 jam penuh",
+        "ai": "ChatGPT atau Gemini sesuai situasi · 64 bahasa",
+        "plan": "Tanpa biaya bulanan (pembeli Makuake)",
+        "release": "Kirim paling lambat akhir April 2027 · hanya Jepang",
+        "cert": "Tersertifikasi TELEC · sesuai aturan FCC AS"
+      },
+      "source": "Siaran pers PR TIMES (17 Des 2026) · halaman proyek Makuake · buku petunjuk pabrikan (dicek 19 Des 2026)"
     }
   }
 }

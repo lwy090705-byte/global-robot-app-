@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf offiziellen Seiten und in Pressemitteilungen geprüft; am 7. Dezember 2026 kamen vier Roboter hinzu (XPENG IRON, AirZero, Cinnamon 2, Honghu), am 10. Dezember zwei (Honghu-2, FIGUROBOT NIA), am 14. Dezember drei (FF Nova, FF Nova Mini, ALLEX-02) und am 17. Dezember zwei (UNI-DOGGIE, AIDOL 2.0 OEM); der Preis des Roborock Saros Z70 wurde auf 1.299,99 $ korrigiert. Yen-, Rubel-, Euro- und Yuan-Beträge sind grobe Umrechnungen nur für den Budgetfilter.",
+  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf offiziellen Seiten und in Pressemitteilungen geprüft; am 7. Dezember 2026 kamen vier Roboter hinzu (XPENG IRON, AirZero, Cinnamon 2, Honghu), am 10. Dezember zwei (Honghu-2, FIGUROBOT NIA), am 14. Dezember drei (FF Nova, FF Nova Mini, ALLEX-02) und am 17. Dezember zwei (UNI-DOGGIE, AIDOL 2.0 OEM) und am 19. Dezember einer (Wyndme O1 PRO); der Preis des Roborock Saros Z70 wurde auf 1.299,99 $ korrigiert. Yen-, Rubel-, Euro- und Yuan-Beträge sind grobe Umrechnungen nur für den Budgetfilter.",
   "robots": {
     "atlas": {
       "tag": "Industrieller elektrischer Humanoide",
@@ -620,6 +620,32 @@
         "release": "Kliniktest 2027 · Custom-Version im selben Jahr"
       },
       "source": "AIDOL-Ankündigung · Vedomosti · CRP des russischen Industrieministeriums · vc.ru (geprüft 17.12.2026)"
+    },
+    "wyndme-o1-pro": {
+      "tag": "Rollender KI-Begleiter mit ChatGPT und Gemini",
+      "hl": [
+        "168 × 124 × 193 mm · ≈923 g · 2 Antriebsräder + 4 Stützräder",
+        "ChatGPT und Gemini je nach Situation · Gespräche in 64 Sprachen",
+        "80.900 ¥ inkl. Steuer (≈ 518 $) · Versand bis Ende April 2027"
+      ],
+      "badge": "Offizieller geplanter Preis",
+      "amount": "80.900 ¥ (inkl. Steuer · ≈ 518 $)",
+      "note": "KI-Begleitroboter der KI-Robotermarke WYNDME von Kuiniu Intelligent Technology (Guangzhou) Co., Ltd. mit Sitz in Guangzhou, China. Der erste offizielle Verkauf in Japan begann am 17. Dezember 2026 um 11:00 Uhr (JST) auf Makuake und läuft bis zum 27. Februar 2027 um 22:00 Uhr. Der geplante reguläre Preis beträgt 80.900 ¥ inkl. Steuer; die Makuake-Prämien wurden mit 54.980 ¥ für das Startangebot (bis 21. Dez., 10:59), 56.980 ¥ Super-Early (200 Stück), 58.980 ¥ Early (500 Stück) und 60.980 ¥ Makuake-Limited genannt. Der Versand ist kostenlos und dauert bis Ende April 2027, nur innerhalb Japans. Käufer über Makuake können die sechs Hauptfunktionen — KI-Gespräch, 64 Sprachen, Bewegungen, visuelle Erkennung, Charaktereinstellungen und Fernbedienung — ohne zusätzliche Monatsgebühr nutzen, solange der Dienst läuft, und erhalten ein Jahr Garantie. Laut Herstellerhandbuch: 168 × 124 × 193 mm, etwa 923 g, 2 Antriebsräder + 4 Stützräder, ToF-, 6-Achsen-IMU- und Infrarotsensoren, 105°-Weitwinkel-HD-Kamera (2 MP) mit SD-Kartenslot, 6-Mikrofon-Array, 3-W-Lautsprecher und TFT-Augen-Display, 4.500 mAh 11,1 V (4–8 Stunden), USB-C-Laden (5 V / 3 A, etwa 4 Stunden bis voll) und 2,4-GHz-Wi-Fi 6. Es nutzt die Sprachmodelle ChatGPT oder Gemini, je nach Situation gewechselt, weckt mit „Hi, WYNDME“ und spricht über das, was die Kamera sieht. Es unterstützt 64 Sprachen (inkl. regionaler Varianten); die App bietet Fernsteuerung mit Live-Video, Familieneinladung und Kamera-Aus per Tipp.",
+      "specs": {
+        "size": "168 × 124 × 193 mm",
+        "weight": "≈923 g",
+        "move": "2 Antriebsräder + 4 Stützräder",
+        "sensor": "ToF · 6-Achsen-IMU · Infrarot",
+        "camera": "105°-Weitwinkel-HD-Kamera · SD-Slot",
+        "display": "TFT-Augen-Display · 6-Mikrofon-Array · 3-W-Lautsprecher",
+        "battery": "4.500 mAh · 11,1 V · 4–8 Stunden",
+        "charge": "USB-C (5 V / 3 A) · ca. 4 Stunden bis voll",
+        "ai": "ChatGPT oder Gemini je nach Situation · 64 Sprachen",
+        "plan": "Keine Monatsgebühr (Makuake-Käufer)",
+        "release": "Versand bis Ende April 2027 · nur Japan",
+        "cert": "TELEC-zertifiziert · FCC-konform (USA)"
+      },
+      "source": "PR-TIMES-Pressemitteilung (17. Dez. 2026) · Makuake-Projektseite · Herstellerhandbuch (geprüft am 19. Dez. 2026)"
     }
   }
 }

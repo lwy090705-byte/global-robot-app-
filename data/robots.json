@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "checkedNote": {
-    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu), 2026-12-10에 2종(Honghu-2·FIGUROBOT NIA), 2026-12-14에 3종(FF Nova·FF Nova Mini·ALLEX-02), 2026-12-17에 2종(UNI-DOGGIE·AIDOL 2.0 OEM)을 더했고 Roborock Saros Z70 가격을 $1,299.99로 바로잡았습니다. 엔·루블·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
-    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four robots added on Dec 7, 2026 (XPeng IRON, AirZero, Cinnamon 2, Honghu), two on Dec 10 (Honghu-2, FIGUROBOT NIA), three on Dec 14 (FF Nova, FF Nova Mini, ALLEX-02) and two on Dec 17 (UNI-DOGGIE, AIDOL 2.0 OEM); the Roborock Saros Z70 price was corrected to $1,299.99. Yen, rouble, euro and yuan amounts are rough conversions used only for the budget filter."
+    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu), 2026-12-10에 2종(Honghu-2·FIGUROBOT NIA), 2026-12-14에 3종(FF Nova·FF Nova Mini·ALLEX-02), 2026-12-17에 2종(UNI-DOGGIE·AIDOL 2.0 OEM), 2026-12-19에 1종(Wyndme O1 PRO)을 더했고 Roborock Saros Z70 가격을 $1,299.99로 바로잡았습니다. 엔·루블·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
+    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four robots added on Dec 7, 2026 (XPeng IRON, AirZero, Cinnamon 2, Honghu), two on Dec 10 (Honghu-2, FIGUROBOT NIA), three on Dec 14 (FF Nova, FF Nova Mini, ALLEX-02), two on Dec 17 (UNI-DOGGIE, AIDOL 2.0 OEM) and one on Dec 19 (Wyndme O1 PRO); the Roborock Saros Z70 price was corrected to $1,299.99. Yen, rouble, euro and yuan amounts are rough conversions used only for the budget filter."
   },
   "robots": [
     {
@@ -2963,6 +2963,143 @@
       },
       "url": "https://aidoltech.ru/oem",
       "urlLabel": "aidoltech.ru/oem"
+    },
+    {
+      "id": "wyndme-o1-pro",
+      "availability": "upcoming",
+      "cat": "companion",
+      "maker": "Kuiniu Intelligent Technology",
+      "name": "Wyndme O1 PRO",
+      "tag": {
+        "ko": "ChatGPT·Gemini로 대화하는 바퀴형 AI 로봇",
+        "en": "Wheeled AI companion that chats with ChatGPT and Gemini"
+      },
+      "highlights": [
+        {
+          "ko": "168×124×193 mm · 약 923 g · 구동바퀴 2 + 보조바퀴 4",
+          "en": "168 × 124 × 193 mm · about 923 g · 2 drive + 4 support wheels"
+        },
+        {
+          "ko": "ChatGPT·Gemini 상황별 전환 · 64개 언어 대화",
+          "en": "ChatGPT and Gemini switched as needed · 64-language chat"
+        },
+        {
+          "ko": "80,900엔(세금 포함 · 약 $518) · 2027년 4월 말까지 배송",
+          "en": "¥80,900 tax incl. (≈ $518) · ships by late April 2027"
+        }
+      ],
+      "specs": [
+        [
+          "size",
+          {
+            "ko": "168 × 124 × 193 mm",
+            "en": "168 × 124 × 193 mm"
+          }
+        ],
+        [
+          "weight",
+          {
+            "ko": "약 923 g",
+            "en": "About 923 g"
+          }
+        ],
+        [
+          "move",
+          {
+            "ko": "구동바퀴 2 + 보조바퀴 4",
+            "en": "2 drive + 4 support wheels"
+          }
+        ],
+        [
+          "sensor",
+          {
+            "ko": "ToF · 6축 IMU · 적외선 센서",
+            "en": "ToF · 6-axis IMU · infrared"
+          }
+        ],
+        [
+          "camera",
+          {
+            "ko": "105° 광각 HD 카메라 · SD 카드 슬롯",
+            "en": "105° wide-angle HD camera · SD card slot"
+          }
+        ],
+        [
+          "display",
+          {
+            "ko": "TFT 눈 화면 · 6마이크 어레이 · 3W 스피커",
+            "en": "TFT eye display · 6-mic array · 3 W speaker"
+          }
+        ],
+        [
+          "battery",
+          {
+            "ko": "4,500 mAh · 11.1 V · 4~8시간",
+            "en": "4,500 mAh · 11.1 V · 4–8 hours"
+          }
+        ],
+        [
+          "charge",
+          {
+            "ko": "USB-C (5 V / 3 A) · 약 4시간 완충",
+            "en": "USB-C (5 V / 3 A) · about 4 h to full"
+          }
+        ],
+        [
+          "net",
+          "2.4 GHz Wi-Fi 6"
+        ],
+        [
+          "ai",
+          {
+            "ko": "ChatGPT · Gemini 상황별 전환 · 64개 언어",
+            "en": "ChatGPT or Gemini switched as needed · 64 languages"
+          }
+        ],
+        [
+          "plan",
+          {
+            "ko": "월 구독료 0원 (Makuake 구매자)",
+            "en": "No monthly fee (Makuake backers)"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2027년 4월 말까지 배송 · 일본 국내 한정",
+            "en": "Ships by late April 2027 · Japan only"
+          }
+        ],
+        [
+          "cert",
+          {
+            "ko": "TELEC 인증 · 미국 FCC 규정 적합",
+            "en": "TELEC certified · FCC compliant"
+          }
+        ]
+      ],
+      "price": {
+        "status": "official",
+        "badge": {
+          "ko": "공식 판매 예정가",
+          "en": "Official planned price"
+        },
+        "amount": {
+          "ko": "¥80,900 (세금 포함 · 약 $518)",
+          "en": "¥80,900 (tax incl. · ≈ $518)"
+        },
+        "usd": 518,
+        "note": {
+          "ko": "중국 광저우의 奎牛智能科技(광저우)유한회사(Kuiniu Intelligent Technology)가 펼치는 AI 로봇 브랜드 WYNDME(ワイミー)의 AI 컴패니언 로봇입니다. 2026년 12월 17일 11시(JST)부터 일본 Makuake에서 선행 판매를 시작해 2027년 2월 27일 22시까지 진행합니다. 일반 판매 예정가는 80,900엔(세금 포함)이고 Makuake 리워드는 공개기념 54,980엔(12월 21일 10:59까지)·초얼리 56,980엔(200대 한정)·얼리 58,980엔(500대 한정)·Makuake 한정 60,980엔으로 안내했습니다. 배송은 2027년 4월 말까지 무료이며 일본 국내만 배송합니다. Makuake 구매자는 AI 대화·64개 언어·다양한 동작·시각 인식·캐릭터 설정·원격 조작 6개 주요 기능을 추가 월 요금 없이(서비스가 계속되는 동안) 쓸 수 있고 1년 품질 보증이 붙습니다. 제조사 사용설명서 기준 스펙은 168×124×193 mm·약 923 g, 구동바퀴 2개+보조바퀴 4개, ToF·6축 IMU·적외선 센서, 105° 광각 HD 카메라(200만 화소)·SD 카드 슬롯, 6마이크 어레이·3W 스피커·TFT 눈 화면, 4,500 mAh·11.1 V(4~8시간), USB-C(5 V·3 A, 약 4시간 완충), 2.4 GHz Wi-Fi 6입니다. ChatGPT 또는 Gemini 대형 언어 모델을 상황에 따라 전환하며 'Hi, WYNDME'로 깨워 대화하고, 카메라로 앞의 물체를 인식해 이야기합니다. 64개 언어(지역 변형 포함)를 지원하며 앱에서 라이브 영상을 보며 원격 조작·가족 초대·카메라 원터치 끄기를 할 수 있습니다.",
+          "en": "An AI companion robot from WYNDME, the AI robot brand of Kuiniu Intelligent Technology (Guangzhou) Co., Ltd. in Guangzhou, China. Its first official sale in Japan began on Makuake on Dec 17, 2026 at 11:00 JST and runs until Feb 27, 2027 at 22:00. The planned regular retail price is ¥80,900 (tax included); Makuake rewards were announced at ¥54,980 for the launch offer (until Dec 21, 10:59), ¥56,980 super early (200 units), ¥58,980 early (500 units) and ¥60,980 Makuake limited. Delivery is free and finishes by the end of April 2027, Japan only. Makuake buyers can use the six main features — AI chat, 64 languages, movement actions, visual recognition, character settings and remote control — with no extra monthly fee for as long as the service continues, and get a one-year warranty. Manufacturer manual specs: 168 × 124 × 193 mm, about 923 g, 2 drive wheels + 4 support wheels, ToF, 6-axis IMU and infrared sensors, a 105° wide-angle HD camera (2 MP) with SD card slot, 6-microphone array, 3 W speaker and TFT eye display, 4,500 mAh 11.1 V battery (4–8 hours), USB-C charging (5 V / 3 A, about 4 hours to full) and 2.4 GHz Wi-Fi 6. It uses ChatGPT or Gemini large language models, switched according to the situation, wakes with 'Hi, WYNDME' and can talk about what its camera sees. It supports 64 languages (including regional variants), and the app offers live-video remote control, family invitations and one-tap camera off."
+        },
+        "source": {
+          "ko": "PR TIMES 보도자료(2026-12-17) · Makuake 프로젝트 페이지 · 제조사 사용설명서 (2026-12-19 확인)",
+          "en": "PR TIMES release (Dec 17, 2026) · Makuake project page · manufacturer user manual (checked Dec 19, 2026)"
+        }
+      },
+      "url": "https://www.makuake.com/project/wyndme/",
+      "urlLabel": "makuake.com/project/wyndme"
     }
   ]
 }

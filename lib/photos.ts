@@ -3,7 +3,7 @@ import type { PhotoCredit } from "./types";
 const dir = "/images/robots";
 
 /**
- * 31종 실제 제품 사진의 출처와 라이선스.
+ * 32종 실제 제품 사진의 출처와 라이선스.
  * robots-data.md(2026-12-04 조사)의 사진 출처 표를 그대로 옮겼다.
  * Wikimedia Commons CC BY-SA 4.0 사진(Optimus, aibo)은 배포 시 저작자·라이선스 표기가 필요하다.
  */
@@ -263,6 +263,14 @@ export const PHOTOS: Record<string, PhotoCredit> = {
     credit: {
       ko: "aidoltech.ru · AIDOL 2.0 OEM 공식 제품 이미지",
       en: "aidoltech.ru · AIDOL 2.0 OEM official product image",
+    },
+  },
+  "wyndme-o1-pro": {
+    src: `${dir}/wyndme-o1-pro.jpg`,
+    sourceUrl: "https://prtimes.jp/main/html/rd/p/000000001.000196457.html",
+    credit: {
+      ko: "奎牛智能科技 · Wyndme O1 PRO 공식 제품 이미지 (PR TIMES 2026-12-17)",
+      en: "Kuiniu Intelligent Technology · Wyndme O1 PRO official product image (PR TIMES, Dec 17 2026)",
     },
   },
 };
