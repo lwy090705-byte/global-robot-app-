@@ -14365,6 +14365,7 @@ body:has(.bd3) .siteFooter {
 }
 
 /* ───────────────────────── 마스터 통계 (후원 탭 버튼 · /admin) ───────────────────────── */
+
 .masterLink {
   display: inline-flex;
   align-items: center;
@@ -14374,11 +14375,11 @@ body:has(.bd3) .siteFooter {
   letter-spacing: -0.01em;
   padding: 4px 10px;
   border-radius: 999px;
-  color: #ffe9b8;
+  color: #7a5200;
   text-decoration: none;
-  border: 1px solid rgba(255, 215, 126, 0.55);
-  background: linear-gradient(180deg, rgba(96, 64, 14, 0.72), rgba(40, 26, 8, 0.82));
-  box-shadow: 0 0 12px rgba(255, 196, 84, 0.18);
+  border: 1px solid rgba(156, 106, 8, 0.45);
+  background: linear-gradient(180deg, #fff6d8, #ffe6a8);
+  box-shadow: 0 4px 12px rgba(156, 106, 8, 0.18);
   white-space: nowrap;
 }
 
@@ -14406,7 +14407,7 @@ body:has(.bd3) .siteFooter {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--cyan);
+  color: #0b84c2;
 }
 
 .grAdmHead h1 {
@@ -14414,14 +14415,14 @@ body:has(.bd3) .siteFooter {
   font-size: 22px;
   line-height: 1.2;
   font-weight: 900;
-  color: #fff;
+  color: #0a2440;
   letter-spacing: -0.02em;
 }
 
 .grAdmSub {
   margin: 0;
   font-size: 11px;
-  color: var(--dim);
+  color: #33567c;
 }
 
 .grAdmHeadActs {
@@ -14437,36 +14438,37 @@ body:has(.bd3) .siteFooter {
   height: 30px;
   padding: 0 10px;
   border-radius: 10px;
-  border: 1px solid var(--line);
-  background: rgba(16, 52, 96, 0.5);
-  color: var(--text);
+  border: 1px solid rgba(16, 110, 190, 0.3);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0a2440;
   font-size: 11px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  box-shadow: 0 4px 10px rgba(24, 72, 130, 0.1);
 }
 
 .grAdmCard {
-  border: 1px solid rgba(84, 170, 255, 0.3);
+  border: 1px solid rgba(20, 100, 180, 0.16);
   border-radius: 18px;
   padding: 14px;
   margin-bottom: 12px;
-  background: linear-gradient(180deg, rgba(12, 40, 76, 0.86), rgba(4, 17, 38, 0.9));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 30px rgba(24, 72, 130, 0.1), inset 0 1px 0 #fff;
 }
 
 .grAdmCard h2 {
   margin: 0 0 4px;
   font-size: 14px;
   font-weight: 800;
-  color: #fff;
+  color: #0a2440;
 }
 
 .grAdmHint {
   margin: 0 0 10px;
   font-size: 10.5px;
   line-height: 1.5;
-  color: var(--dim2);
+  color: #5f7d9b;
 }
 
 .grAdmMsg {
@@ -14476,12 +14478,12 @@ body:has(.bd3) .siteFooter {
   gap: 8px;
   text-align: center;
   font-size: 12.5px;
-  color: var(--dim);
+  color: #33567c;
   padding: 26px 14px;
 }
 
 .grAdmMsg b {
-  color: #fff;
+  color: #0a2440;
   font-size: 13.5px;
 }
 
@@ -14491,17 +14493,21 @@ body:has(.bd3) .siteFooter {
 }
 
 .grAdmMsg.bad {
-  border-color: rgba(255, 130, 130, 0.4);
-  background: rgba(96, 24, 24, 0.24);
-  color: #ffd6d6;
+  border-color: rgba(210, 60, 60, 0.35);
+  background: rgba(255, 236, 236, 0.9);
+  color: #8a1f1f;
+}
+
+.grAdmMsg.bad b {
+  color: #8a1f1f;
 }
 
 .grAdmSpin {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2.5px solid rgba(140, 205, 255, 0.25);
-  border-top-color: var(--cyan);
+  border: 2.5px solid rgba(20, 110, 190, 0.2);
+  border-top-color: #0b84c2;
   animation: grAdmSpin 0.8s linear infinite;
 }
 
@@ -14520,27 +14526,28 @@ body:has(.bd3) .siteFooter {
   margin: 0 0 10px;
   font-size: 11.5px;
   line-height: 1.65;
-  color: var(--dim);
+  color: #33567c;
 }
 
 .grAdmLogin p b {
-  color: #fff;
+  color: #0a2440;
 }
 
 .grAdmNote {
   font-size: 11px;
   line-height: 1.5;
-  border: 1px dashed rgba(120, 225, 255, 0.36);
+  border: 1px dashed rgba(16, 110, 190, 0.35);
   border-radius: 11px;
   padding: 8px 10px;
   margin-bottom: 10px;
-  color: #9fc4ea;
+  color: #33567c;
+  background: rgba(238, 248, 255, 0.8);
 }
 
 .grAdmNote.bad {
-  color: #ffc9c9;
-  border-color: rgba(255, 130, 130, 0.4);
-  background: rgba(96, 24, 24, 0.24);
+  color: #8a1f1f;
+  border-color: rgba(210, 60, 60, 0.4);
+  background: rgba(255, 236, 236, 0.9);
 }
 
 .grAdmBtn {
@@ -14550,12 +14557,13 @@ body:has(.bd3) .siteFooter {
   height: 36px;
   padding: 0 14px;
   border-radius: 11px;
-  border: 1px solid rgba(92, 234, 255, 0.55);
-  background: linear-gradient(180deg, rgba(63, 139, 255, 0.75), rgba(24, 76, 168, 0.85));
+  border: 1px solid rgba(16, 90, 170, 0.35);
+  background: linear-gradient(180deg, #3f97ee, #1a66c6);
   color: #fff;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+  box-shadow: 0 6px 16px rgba(20, 110, 200, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .grAdmBtn:disabled {
@@ -14566,14 +14574,14 @@ body:has(.bd3) .siteFooter {
 .grAdmPw {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px dashed rgba(140, 205, 255, 0.25);
+  border-top: 1px dashed rgba(20, 100, 180, 0.22);
 }
 
 .grAdmPw label {
   display: block;
   font-size: 11px;
   font-weight: 700;
-  color: var(--dim);
+  color: #33567c;
   margin-bottom: 6px;
 }
 
@@ -14588,9 +14596,9 @@ body:has(.bd3) .siteFooter {
   height: 36px;
   padding: 0 10px;
   border-radius: 11px;
-  border: 1px solid var(--line);
-  background: rgba(6, 22, 46, 0.8);
-  color: #fff;
+  border: 1px solid rgba(16, 110, 190, 0.3);
+  background: #fff;
+  color: #0a2440;
   font-size: 13px;
   outline: none;
 }
@@ -14603,28 +14611,28 @@ body:has(.bd3) .siteFooter {
 }
 
 .grAdmStat {
-  border: 1px solid rgba(84, 170, 255, 0.3);
+  border: 1px solid rgba(20, 100, 180, 0.16);
   border-radius: 16px;
   padding: 12px 12px 11px;
-  background: linear-gradient(180deg, rgba(12, 40, 76, 0.86), rgba(4, 17, 38, 0.9));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 30px rgba(24, 72, 130, 0.1), inset 0 1px 0 #fff;
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
 
-.grAdmStat.hero {
-  border-color: rgba(92, 234, 255, 0.55);
+.grAdmStat.grAdmStatHero {
+  border-color: rgba(20, 140, 220, 0.5);
   background:
-    radial-gradient(120% 100% at 100% 0%, rgba(92, 234, 255, 0.18), transparent 62%),
-    linear-gradient(180deg, rgba(12, 44, 84, 0.92), rgba(4, 17, 38, 0.92));
+    radial-gradient(120% 100% at 100% 0%, rgba(92, 196, 255, 0.35), transparent 62%),
+    linear-gradient(180deg, #ffffff, #eaf6ff);
 }
 
 .grAdmStat span {
   font-size: 10.5px;
   font-weight: 700;
-  color: var(--dim);
+  color: #33567c;
   letter-spacing: -0.01em;
 }
 
@@ -14632,19 +14640,19 @@ body:has(.bd3) .siteFooter {
   font-size: 26px;
   line-height: 1.15;
   font-weight: 900;
-  color: #fff;
+  color: #0a2440;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
-.grAdmStat.hero b {
-  color: var(--cyan2);
+.grAdmStat.grAdmStatHero b {
+  color: #0a6da6;
 }
 
 .grAdmStat i {
   font-style: normal;
   font-size: 10px;
-  color: var(--dim2);
+  color: #5f7d9b;
 }
 
 .grAdmSources {
@@ -14667,20 +14675,20 @@ body:has(.bd3) .siteFooter {
 .grAdmSourceTop b {
   font-size: 12px;
   font-weight: 800;
-  color: #fff;
+  color: #0a2440;
 }
 
 .grAdmSourceTop span {
   font-size: 11px;
   font-weight: 700;
-  color: var(--cyan2);
+  color: #0a6da6;
   font-variant-numeric: tabular-nums;
 }
 
 .grAdmBar {
   height: 8px;
   border-radius: 999px;
-  background: rgba(120, 180, 255, 0.14);
+  background: rgba(20, 110, 190, 0.12);
   overflow: hidden;
 }
 
@@ -14689,7 +14697,7 @@ body:has(.bd3) .siteFooter {
   height: 100%;
   min-width: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #3f8bff, #5ceaff);
+  background: linear-gradient(90deg, #3f8bff, #2ac6f0);
 }
 
 .grAdmSourceNums {
@@ -14697,7 +14705,7 @@ body:has(.bd3) .siteFooter {
   flex-wrap: wrap;
   gap: 4px 10px;
   font-size: 10px;
-  color: var(--dim2);
+  color: #5f7d9b;
   font-variant-numeric: tabular-nums;
 }
 
@@ -14720,7 +14728,7 @@ body:has(.bd3) .siteFooter {
 .grAdmColVal {
   font-size: 9px;
   font-weight: 800;
-  color: var(--cyan2);
+  color: #0a6da6;
   height: 12px;
   line-height: 12px;
   font-variant-numeric: tabular-nums;
@@ -14733,7 +14741,7 @@ body:has(.bd3) .siteFooter {
   display: flex;
   align-items: flex-end;
   border-radius: 6px;
-  background: rgba(120, 180, 255, 0.1);
+  background: rgba(20, 110, 190, 0.1);
   overflow: hidden;
 }
 
@@ -14741,13 +14749,13 @@ body:has(.bd3) .siteFooter {
   display: block;
   width: 100%;
   border-radius: 6px 6px 0 0;
-  background: linear-gradient(180deg, #5ceaff, #3f8bff);
+  background: linear-gradient(180deg, #42c6f0, #1668d8);
   min-height: 2px;
 }
 
 .grAdmColDate {
   font-size: 8px;
-  color: var(--dim2);
+  color: #5f7d9b;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -14756,8 +14764,9 @@ body:has(.bd3) .siteFooter {
   margin-top: 10px;
   max-height: 220px;
   overflow-y: auto;
-  border: 1px solid rgba(84, 170, 255, 0.22);
+  border: 1px solid rgba(20, 100, 180, 0.16);
   border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
 }
 
 .grAdmTable {
@@ -14771,14 +14780,14 @@ body:has(.bd3) .siteFooter {
 .grAdmTable td {
   padding: 6px 9px;
   text-align: right;
-  border-bottom: 1px solid rgba(84, 170, 255, 0.14);
+  border-bottom: 1px solid rgba(20, 100, 180, 0.12);
 }
 
 .grAdmTable th {
   position: sticky;
   top: 0;
-  background: rgba(10, 34, 68, 0.96);
-  color: var(--dim);
+  background: #eef8ff;
+  color: #33567c;
   font-weight: 700;
   font-size: 10px;
 }
@@ -14789,11 +14798,11 @@ body:has(.bd3) .siteFooter {
 }
 
 .grAdmTable td {
-  color: var(--text);
+  color: #0a2440;
 }
 
 .grAdmTable tr.today td {
-  color: var(--cyan2);
+  color: #0a6da6;
   font-weight: 800;
 }
 
@@ -14801,5 +14810,5 @@ body:has(.bd3) .siteFooter {
   margin: 2px 2px 0;
   font-size: 10px;
   line-height: 1.6;
-  color: var(--dim2);
+  color: #5f7d9b;
 }

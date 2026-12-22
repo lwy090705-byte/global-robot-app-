@@ -291,7 +291,7 @@ export default function AdminPage() {
       {phase === "ready" && stats ? (
         <>
           <section className="grAdmStats" aria-label="방문 요약">
-            <div className="grAdmStat hero">
+            <div className="grAdmStat grAdmStatHero">
               <span>오늘 방문 (UV)</span>
               <b>{fmt(stats.daily)}</b>
               <i>페이지뷰 {fmt(stats.pvToday)}</i>
