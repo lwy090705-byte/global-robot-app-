@@ -36,6 +36,8 @@ type PiEnv = {
   user: PiUser | null;
   signingIn: boolean;
   authError: string | null;
+  /** 서버(/v2/me)가 Pi username을 마스터(@Wylee090705)로 확인한 경우에만 true */
+  isMaster: boolean;
   login: () => void;
   /** 서명 쿠키로 발급된 결제 권한 */
   entitlements: Entitlements;
@@ -52,6 +54,7 @@ const PiEnvContext = createContext<PiEnv>({
   user: null,
   signingIn: false,
   authError: null,
+  isMaster: false,
   login: () => {},
   entitlements: emptyEntitlements(),
   entitlementsReady: false,
@@ -194,6 +197,7 @@ export function PiProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<PiUser | null>(null);
   const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [isMaster, setIsMaster] = useState(false);
   const [entitlements, setEntitlements] = useState<Entitlements>(emptyEntitlements);
   const [entitlementsReady, setEntitlementsReady] = useState(false);
   const [payingProductId, setPayingProductId] = useState<ProductId | null>(null);
@@ -280,6 +284,14 @@ export function PiProvider({ children }: { children: ReactNode }) {
           if (alive.current) {
             setUser(verified);
             setAuthError(null);
+          }
+          // 마스터 세션(서명 쿠키) — 서버가 이 accessToken을 /v2/me로 다시 검증해
+          // 허용된 마스터 username일 때만 발급한다. 일반 사용자는 403이므로 화면에 아무 변화가 없다.
+          try {
+            const masterRes = await postJson("/api/admin/auth", { accessToken });
+            if (alive.current) setIsMaster(masterRes.ok && masterRes.data?.master === true);
+          } catch {
+            /* 마스터 확인 실패는 앱 사용에 영향 없음 */
           }
         } catch {
           if (alive.current) setAuthError("pi_login_unverified");
@@ -465,6 +477,7 @@ export function PiProvider({ children }: { children: ReactNode }) {
         user,
         signingIn,
         authError,
+        isMaster,
         login,
         entitlements,
         entitlementsReady,

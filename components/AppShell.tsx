@@ -17,6 +17,7 @@ import RankPanel from "./RankPanel";
 import ReportModal from "./ReportModal";
 import SiteFooter from "./SiteFooter";
 import IntroSplash from "./IntroSplash";
+import VisitTracker from "./VisitTracker";
 import RentalBanner from "./RentalBanner";
 import { RankProvider, useRank } from "./RankProvider";
 import { PiProvider, usePiEnv } from "./PiProvider";
@@ -322,6 +323,7 @@ function AppShell() {
 
   return (
     <>
+      <VisitTracker />
       <div className="shell">
         {view !== "design" && view !== "missions" ? (
         <header className="hero">

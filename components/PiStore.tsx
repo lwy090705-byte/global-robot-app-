@@ -95,6 +95,11 @@ export default function PiStore({ lang }: { lang: Locale }) {
           {owned.supporter ? <span className="ownedTag">💠 {t(lang).supporterBadge}</span> : null}
           {owned.premium ? <span className="ownedTag">✦ {tx(copy.premiumBadge, lang)}</span> : null}
           {pi.user ? <span className="storeUser">@{pi.user.username}</span> : null}
+          {pi.isMaster ? (
+            <a className="masterLink" href="/admin">
+              👑 마스터 통계
+            </a>
+          ) : null}
         </div>
       </div>
 

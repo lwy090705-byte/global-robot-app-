@@ -14363,3 +14363,443 @@ body:has(.bd3) .siteFooter {
     grid-template-columns: 1fr;
   }
 }
+
+/* ───────────────────────── 마스터 통계 (후원 탭 버튼 · /admin) ───────────────────────── */
+.masterLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #ffe9b8;
+  text-decoration: none;
+  border: 1px solid rgba(255, 215, 126, 0.55);
+  background: linear-gradient(180deg, rgba(96, 64, 14, 0.72), rgba(40, 26, 8, 0.82));
+  box-shadow: 0 0 12px rgba(255, 196, 84, 0.18);
+  white-space: nowrap;
+}
+
+.masterLink:active {
+  transform: scale(0.97);
+}
+
+.grAdmPage {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 14px 44px;
+}
+
+.grAdmHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.grAdmKicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+}
+
+.grAdmHead h1 {
+  margin: 4px 0 3px;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.grAdmSub {
+  margin: 0;
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.grAdmHeadActs {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.grAdmGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(16, 52, 96, 0.5);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.grAdmCard {
+  border: 1px solid rgba(84, 170, 255, 0.3);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: linear-gradient(180deg, rgba(12, 40, 76, 0.86), rgba(4, 17, 38, 0.9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.grAdmCard h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.grAdmHint {
+  margin: 0 0 10px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--dim2);
+}
+
+.grAdmMsg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--dim);
+  padding: 26px 14px;
+}
+
+.grAdmMsg b {
+  color: #fff;
+  font-size: 13.5px;
+}
+
+.grAdmMsg p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.grAdmMsg.bad {
+  border-color: rgba(255, 130, 130, 0.4);
+  background: rgba(96, 24, 24, 0.24);
+  color: #ffd6d6;
+}
+
+.grAdmSpin {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(140, 205, 255, 0.25);
+  border-top-color: var(--cyan);
+  animation: grAdmSpin 0.8s linear infinite;
+}
+
+@keyframes grAdmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.grAdmLogin h2 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.grAdmLogin p {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--dim);
+}
+
+.grAdmLogin p b {
+  color: #fff;
+}
+
+.grAdmNote {
+  font-size: 11px;
+  line-height: 1.5;
+  border: 1px dashed rgba(120, 225, 255, 0.36);
+  border-radius: 11px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  color: #9fc4ea;
+}
+
+.grAdmNote.bad {
+  color: #ffc9c9;
+  border-color: rgba(255, 130, 130, 0.4);
+  background: rgba(96, 24, 24, 0.24);
+}
+
+.grAdmBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(92, 234, 255, 0.55);
+  background: linear-gradient(180deg, rgba(63, 139, 255, 0.75), rgba(24, 76, 168, 0.85));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.grAdmBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.grAdmPw {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(140, 205, 255, 0.25);
+}
+
+.grAdmPw label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+
+.grAdmPw > div {
+  display: flex;
+  gap: 6px;
+}
+
+.grAdmPw input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: rgba(6, 22, 46, 0.8);
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+}
+
+.grAdmStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.grAdmStat {
+  border: 1px solid rgba(84, 170, 255, 0.3);
+  border-radius: 16px;
+  padding: 12px 12px 11px;
+  background: linear-gradient(180deg, rgba(12, 40, 76, 0.86), rgba(4, 17, 38, 0.9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.grAdmStat.hero {
+  border-color: rgba(92, 234, 255, 0.55);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(92, 234, 255, 0.18), transparent 62%),
+    linear-gradient(180deg, rgba(12, 44, 84, 0.92), rgba(4, 17, 38, 0.92));
+}
+
+.grAdmStat span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--dim);
+  letter-spacing: -0.01em;
+}
+
+.grAdmStat b {
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.grAdmStat.hero b {
+  color: var(--cyan2);
+}
+
+.grAdmStat i {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--dim2);
+}
+
+.grAdmSources {
+  display: grid;
+  gap: 10px;
+}
+
+.grAdmSource {
+  display: grid;
+  gap: 5px;
+}
+
+.grAdmSourceTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.grAdmSourceTop b {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.grAdmSourceTop span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan2);
+  font-variant-numeric: tabular-nums;
+}
+
+.grAdmBar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(120, 180, 255, 0.14);
+  overflow: hidden;
+}
+
+.grAdmBar i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3f8bff, #5ceaff);
+}
+
+.grAdmSourceNums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 10px;
+  color: var(--dim2);
+  font-variant-numeric: tabular-nums;
+}
+
+.grAdmChart {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 3px;
+  align-items: end;
+  padding: 6px 2px 2px;
+}
+
+.grAdmCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.grAdmColVal {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--cyan2);
+  height: 12px;
+  line-height: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grAdmColTrack {
+  width: 100%;
+  max-width: 20px;
+  height: 84px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 6px;
+  background: rgba(120, 180, 255, 0.1);
+  overflow: hidden;
+}
+
+.grAdmColTrack i {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #5ceaff, #3f8bff);
+  min-height: 2px;
+}
+
+.grAdmColDate {
+  font-size: 8px;
+  color: var(--dim2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.grAdmTableWrap {
+  margin-top: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid rgba(84, 170, 255, 0.22);
+  border-radius: 12px;
+}
+
+.grAdmTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grAdmTable th,
+.grAdmTable td {
+  padding: 6px 9px;
+  text-align: right;
+  border-bottom: 1px solid rgba(84, 170, 255, 0.14);
+}
+
+.grAdmTable th {
+  position: sticky;
+  top: 0;
+  background: rgba(10, 34, 68, 0.96);
+  color: var(--dim);
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.grAdmTable th:first-child,
+.grAdmTable td:first-child {
+  text-align: left;
+}
+
+.grAdmTable td {
+  color: var(--text);
+}
+
+.grAdmTable tr.today td {
+  color: var(--cyan2);
+  font-weight: 800;
+}
+
+.grAdmFoot {
+  margin: 2px 2px 0;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--dim2);
+}
