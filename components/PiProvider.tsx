@@ -423,6 +423,23 @@ export function PiProvider({ children }: { children: ReactNode }) {
     void refreshEntitlements();
   }, [refreshEntitlements]);
 
+  /* 이미 마스터 서명 쿠키를 가진 브라우저(예: /admin을 한 번 연 뒤)는 바로 마스터로 인식한다. */
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/admin/session", { cache: "no-store" })
+      .then(async (res) => {
+        const data: unknown = await res.json().catch(() => null);
+        const record = typeof data === "object" && data !== null ? (data as Record<string, unknown>) : null;
+        if (!cancelled && res.ok && record && record.master === true) setIsMaster(true);
+      })
+      .catch(() => {
+        /* 일반 방문자는 401 — 아무 영향 없음 */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
 
