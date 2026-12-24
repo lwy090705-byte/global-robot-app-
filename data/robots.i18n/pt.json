@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Os preços e as especificações foram verificados em páginas oficiais e comunicados em 4 de dezembro de 2026; entraram quatro robôs em 7 de dezembro de 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu), dois em 10 de dezembro (Honghu-2, FIGUROBOT NIA), três em 14 de dezembro (FF Nova, FF Nova Mini, ALLEX-02), dois em 17 de dezembro (UNI-DOGGIE, AIDOL 2.0 OEM) e um em 19 de dezembro (Wyndme O1 PRO), e o preço do Roborock Saros Z70 foi corrigido para US$ 1.299,99. Valores em ienes, rublos, euros e yuans são conversões aproximadas apenas para o filtro de orçamento.",
+  "checkedNote": "Os preços e as especificações foram verificados em páginas oficiais e comunicados em 4 de dezembro de 2026; entraram quatro robôs em 7 de dezembro de 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu), dois em 10 de dezembro (Honghu-2, FIGUROBOT NIA), três em 14 de dezembro (FF Nova, FF Nova Mini, ALLEX-02), dois em 17 de dezembro (UNI-DOGGIE, AIDOL 2.0 OEM) e um em 19 de dezembro (Wyndme O1 PRO); em 25 de dezembro de 2026 entrou mais um (Zeroth WALL·E) e o preço do Roborock Saros Z70 foi atualizado para o preço da promoção de Natal de US$ 1.099,99. Valores em ienes, rublos, euros e yuans são conversões aproximadas apenas para o filtro de orçamento.",
   "robots": {
     "atlas": {
       "tag": "Humanoide elétrico industrial",
@@ -103,16 +103,16 @@
         "Sucção de 22.000 Pa",
         "Base de lavagem com água a 80 °C"
       ],
-      "badge": "Preço oficial · Em promoção",
-      "amount": "US$ 1.299,99 (de US$ 2.599,99)",
-      "note": "Preço da loja oficial da Roborock nos EUA (verificado em 17/12/2026). O preço de tabela é US$ 2.599,99; com o fim da promoção de US$ 949,99 que valia desde 19 de novembro, passou a US$ 1.099,99 e subiu para US$ 1.299,99 em meados de dezembro. A loja oficial vende agora um estoque pequeno. No lançamento, em 2025, o preço sugerido nos EUA era US$ 1.999,99.",
+      "badge": "Preço oficial · Promoção de Natal",
+      "amount": "US$ 1.099,99 (de US$ 2.599,99)",
+      "note": "Preço da loja oficial da Roborock nos EUA (verificado em 25/12/2026). O preço de tabela é US$ 2.599,99 e, de 11 a 27 de dezembro, na ação principal da promoção de Natal, o produto sai por US$ 1.099,99; após a promoção pode voltar ao preço de tabela. Com o fim da promoção de US$ 949,99 que valia desde 19 de novembro, ficou em US$ 1.299,99 por um tempo antes de cair para o preço da promoção. A loja oficial vende agora um estoque pequeno. No lançamento, em 2025, o preço sugerido nos EUA era US$ 1.999,99.",
       "specs": {
         "arm": "OmniGrip de 5 eixos · até 300 g",
         "battery": "6.400 mAh · cerca de 2 h 15",
         "dock": "Lavagem a 80 °C · secagem com ar quente · esvaziamento automático",
         "nav": "StarSight 2.0 · LiDAR 3D"
       },
-      "source": "Página de produto us.roborock.com (verificado em 17/12/2026)"
+      "source": "Página de produto e página de ofertas de Natal da us.roborock.com (verificado em 25/12/2026)"
     },
     "x8pro": {
       "tag": "Aspirador robô que se lava com rolo",
@@ -643,6 +643,28 @@
         "cert": "Certificado TELEC · em conformidade com a FCC (EUA)"
       },
       "source": "Release do PR TIMES (17 dez. 2026) · página do projeto no Makuake · manual do fabricante (verificado em 19 dez. 2026)"
+    },
+    "zeroth-walle": {
+      "tag": "Robô companheiro WALL·E com licença oficial Disney",
+      "hl": [
+        "383 × 328 × 419 mm · cerca de 9,5 kg · réplica 1:1 de 42 cm",
+        "13 graus de liberdade (sobrancelhas, olhos, cabeça, pescoço, braços, esteiras) · esteiras",
+        "LiDAR 2D, grande angular, iToF, ultrassom · mapeamento autônomo e recarga"
+      ],
+      "badge": "Preço oficial · Só China",
+      "amount": "CN¥ 12.888 (lançamento)",
+      "note": "Robô companheiro com licença oficial da Disney da Zeroth (元点机器人), marca da Joyin na China, apresentado e lançado em 22 de dezembro de 2026 no evento «Plano de adoção do WALL·E». A Zeroth tem a licença exclusiva da Disney para a China, e o robô é vendido só lá, pelo miniprograma do WeChat da Zeroth e pela loja oficial da Zeroth no JD.com. O preço é o de lançamento limitado de 12.888 CNY; cerca de US$ 1.800 é uma conversão aproximada apenas para o filtro de orçamento. Não é vendido nos EUA; lá a Zeroth oferece a irmã sem licença Disney, W1, anunciada por US$ 5.599 na CES 2026. Com cerca de 42 cm de altura (383 × 328 × 419 mm) e cerca de 9,5 kg, reproduz 1:1 o WALL·E do filme: corpo pintado com spray e envelhecido, com desgaste nas bordas e painéis retocado à mão, e esteiras montadas elo a elo. Seus 13 graus de liberdade em sobrancelhas, olhos, cabeça, pescoço, braços e esteiras permitem inclinar a cabeça, girar os olhos, esticar o pescoço e levantar os braços. LiDAR 2D, câmera grande angular, sensores iToF (desvio de obstáculos e detecção de desníveis) e sensor ultrassônico garantem mapeamento autônomo, desvio de obstáculos e degraus e retorno automático à base de recarga. Na segurança há embreagem nos braços, parada de emergência por toque na base do pescoço, esteiras fechadas e detecção de seres vivos. Traz um pacote de voz original aprovado pela Disney e mais de 100 efeitos sonoros eletrônicos originais, e a Zeroth destaca um crescimento em quatro fases: explorar a casa, formar as próprias ideias, desenvolver personalidade e sair para a rua; a última fase (seguimento autônomo ao ar livre e interação social) ainda é um plano futuro. O app cria um álbum automático chamado «WALL·E Notes» (瓦力手记), e a empresa diz que planeja abrir pacotes de movimento e voz em uma comunidade de desenvolvedores.",
+      "specs": {
+        "weight": "≈ 9,5 kg",
+        "sensor": "LiDAR 2D · grande angular · iToF · ultrassom",
+        "move": "Esteiras segmentadas",
+        "nav": "Mapeamento SLAM autônomo · detecção de desnível · recarga automática",
+        "display": "Display LED de segmentos no peito",
+        "ai": "Pacote de voz Disney · mais de 100 efeitos originais · crescimento em 4 fases",
+        "safety": "Estrutura de embreagem · parada de emergência · detecção de seres vivos",
+        "release": "Lançado em 22-12-2026 na China · só China"
+      },
+      "source": "Apresentação oficial da Zeroth (22-12-2026) · Geekpark, ifanr, Leikeji, Gasgoo (verificado em 25/12/2026)"
     }
   }
 }

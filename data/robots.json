@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-25",
   "checkedNote": {
-    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu), 2026-12-10에 2종(Honghu-2·FIGUROBOT NIA), 2026-12-14에 3종(FF Nova·FF Nova Mini·ALLEX-02), 2026-12-17에 2종(UNI-DOGGIE·AIDOL 2.0 OEM), 2026-12-19에 1종(Wyndme O1 PRO)을 더했고 Roborock Saros Z70 가격을 $1,299.99로 바로잡았습니다. 엔·루블·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
-    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four robots added on Dec 7, 2026 (XPeng IRON, AirZero, Cinnamon 2, Honghu), two on Dec 10 (Honghu-2, FIGUROBOT NIA), three on Dec 14 (FF Nova, FF Nova Mini, ALLEX-02), two on Dec 17 (UNI-DOGGIE, AIDOL 2.0 OEM) and one on Dec 19 (Wyndme O1 PRO); the Roborock Saros Z70 price was corrected to $1,299.99. Yen, rouble, euro and yuan amounts are rough conversions used only for the budget filter."
+    "ko": "가격·스펙은 2026년 12월 4일 공식 페이지·공식 보도자료를 직접 확인한 값이며, 2026-12-07에 4종(XPENG IRON·AirZero·Cinnamon 2·Honghu), 2026-12-10에 2종(Honghu-2·FIGUROBOT NIA), 2026-12-14에 3종(FF Nova·FF Nova Mini·ALLEX-02), 2026-12-17에 2종(UNI-DOGGIE·AIDOL 2.0 OEM), 2026-12-19에 1종(Wyndme O1 PRO)을 더했고, 2026-12-25에 1종(Zeroth WALL·E)을 더하고 Roborock Saros Z70 가격을 크리스마스 세일가 $1,099.99로 바꿨습니다. 엔·루블·유로·위안 가격은 예산 필터용 참고 환산이며 실제 결제 금액과 다를 수 있습니다.",
+    "en": "Prices and specs were checked against official pages and press releases on Dec 4, 2026, with four robots added on Dec 7, 2026 (XPeng IRON, AirZero, Cinnamon 2, Honghu), two on Dec 10 (Honghu-2, FIGUROBOT NIA), three on Dec 14 (FF Nova, FF Nova Mini, ALLEX-02), two on Dec 17 (UNI-DOGGIE, AIDOL 2.0 OEM) and one on Dec 19 (Wyndme O1 PRO); on Dec 25, 2026, one was added (Zeroth WALL·E) and the Roborock Saros Z70 price was updated to the Christmas Sale price of $1,099.99. Yen, rouble, euro and yuan amounts are rough conversions used only for the budget filter."
   },
   "robots": [
     {
@@ -525,21 +525,21 @@
       "price": {
         "status": "official",
         "badge": {
-          "ko": "공식가 · 할인",
-          "en": "Official · on sale"
+          "ko": "공식가 · 크리스마스 세일",
+          "en": "Official · Christmas Sale"
         },
         "amount": {
-          "ko": "$1,299.99 (정가 $2,599.99)",
-          "en": "$1,299.99 (list $2,599.99)"
+          "ko": "$1,099.99 (크리스마스 세일 · 정가 $2,599.99)",
+          "en": "$1,099.99 (Christmas Sale · list $2,599.99)"
         },
-        "usd": 1299.99,
+        "usd": 1099.99,
         "note": {
-          "ko": "로보락 미국 공식 스토어 표시가(2026-12-17 확인). 정가는 $2,599.99이고, 11월 19일부터 이어지던 $949.99 프로모션이 끝난 뒤 $1,099.99를 거쳐 12월 중순 $1,299.99로 올랐습니다. 공식몰에서 소량 재고를 바로 판매 중입니다. 2025년 출시 당시 미국 권장가는 $1,999.99였습니다.",
-          "en": "Price shown in Roborock's official US store (checked Dec 17, 2026). The list price is $2,599.99; after the $949.99 promotion that had run since Nov 19 ended, the price went to $1,099.99 and then to $1,299.99 in mid-December. The official store is selling limited stock now. The US recommended price at launch in 2025 was $1,999.99."
+          "ko": "로보락 미국 공식 스토어 표시가(2026-12-25 확인). 정가는 $2,599.99이고, 12월 11일~27일 크리스마스 세일(Main Event) 기간에 $1,099.99로 판매 중입니다. 세일이 끝나면 정가로 돌아갈 수 있습니다. 11월 19일부터 이어지던 $949.99 프로모션이 끝난 뒤 한동안 $1,299.99였다가 세일가로 내려왔습니다. 공식몰에서 소량 재고를 바로 판매 중입니다. 2025년 출시 당시 미국 권장가는 $1,999.99였습니다.",
+          "en": "Price shown in Roborock's official US store (checked Dec 25, 2026). The list price is $2,599.99, and it is on sale for $1,099.99 during the Christmas Sale main event, Dec 11–27; the price may return to list when the sale ends. After the $949.99 promotion that began Nov 19 ended, it stayed at $1,299.99 for a while before dropping to the sale price. The official store is selling limited stock now. The US recommended price at launch in 2025 was $1,999.99."
         },
         "source": {
-          "ko": "us.roborock.com 제품 페이지 (2026-12-17 확인)",
-          "en": "us.roborock.com product page (checked Dec 17, 2026)"
+          "ko": "us.roborock.com 제품 페이지·크리스마스 세일 페이지 (2026-12-25 확인)",
+          "en": "us.roborock.com product page and Christmas Sale page (checked Dec 25, 2026)"
         }
       },
       "url": "https://us.roborock.com/products/roborock-saros-z70",
@@ -3100,6 +3100,118 @@
       },
       "url": "https://www.makuake.com/project/wyndme/",
       "urlLabel": "makuake.com/project/wyndme"
+    },
+    {
+      "id": "zeroth-walle",
+      "cat": "companion",
+      "maker": "Zeroth · Joyin",
+      "name": "WALL·E",
+      "tag": {
+        "ko": "영화 속 월-E를 그대로 옮긴 디즈니 정품 반려 로봇",
+        "en": "Disney-licensed WALL·E companion robot"
+      },
+      "highlights": [
+        {
+          "ko": "383×328×419 mm · 약 9.5 kg · 42 cm 1:1 복제",
+          "en": "383 × 328 × 419 mm · about 9.5 kg · 42 cm 1:1 replica"
+        },
+        {
+          "ko": "13 자유도(눈썹·눈·머리·목·팔·트랙) · 분절 트랙 구동",
+          "en": "13 DoF (eyebrows, eyes, head, neck, arms, treads) · segmented treads"
+        },
+        {
+          "ko": "2D 라이다·광각 카메라·iToF·초음파 · 자율 맵핑·자동 충전",
+          "en": "2D LiDAR, wide-angle camera, iToF, ultrasonic · mapping · auto-charging"
+        }
+      ],
+      "specs": [
+        [
+          "size",
+          "383 × 328 × 419 mm"
+        ],
+        [
+          "weight",
+          {
+            "ko": "약 9.5 kg",
+            "en": "About 9.5 kg"
+          }
+        ],
+        [
+          "dof",
+          "13 DoF"
+        ],
+        [
+          "sensor",
+          {
+            "ko": "2D 라이다 · 광각 카메라 · iToF · 초음파",
+            "en": "2D LiDAR · wide-angle camera · iToF · ultrasonic"
+          }
+        ],
+        [
+          "move",
+          {
+            "ko": "분절 트랙(캐터필러) 구동",
+            "en": "Segmented treads (caterpillar drive)"
+          }
+        ],
+        [
+          "nav",
+          {
+            "ko": "자율 SLAM 맵핑 · 낙하 감지 · 자동 충전 도크",
+            "en": "Autonomous SLAM mapping · drop detection · auto-charging dock"
+          }
+        ],
+        [
+          "display",
+          {
+            "ko": "가슴 LED 세그먼트 디스플레이",
+            "en": "Chest LED segment display"
+          }
+        ],
+        [
+          "ai",
+          {
+            "ko": "디즈니 정품 음성 팩 · 원본 효과음 100여 종 · 4단계 성장",
+            "en": "Disney original voice pack · 100+ original sound effects · 4-stage growth"
+          }
+        ],
+        [
+          "safety",
+          {
+            "ko": "클러치 구조 · 접촉 비상정지 · 생명체 인식",
+            "en": "Clutch mechanism · touch emergency stop · living-being recognition"
+          }
+        ],
+        [
+          "release",
+          {
+            "ko": "2026-12-22 중국 출시 · 중국 한정",
+            "en": "Launched Dec 22, 2026 · China only"
+          }
+        ]
+      ],
+      "price": {
+        "status": "official",
+        "badge": {
+          "ko": "공식 판매가 · 중국 한정",
+          "en": "Official · China only"
+        },
+        "amount": {
+          "ko": "¥12,888 (출시 한정가 · 약 $1,800)",
+          "en": "CN¥12,888 (launch price · ≈ $1,800)"
+        },
+        "usd": 1800,
+        "note": {
+          "ko": "중국 元点机器人(Zeroth, 乐享科技/Joyin旗下)가 2026년 12월 22일 '瓦力领养计划' 발표회에서 공개하고 같은 날 출시한 디즈니·픽셀 애니메이션 『월-E(WALL·E)』 공식 라이선스 반려 로봇입니다. 디즈니 IP의 중국 내 독점 라이선스를 확보해 판매도 중국 한정이며, 元点机器人 위챗 미니프로그램과 징둥(JD) Zeroth 플래그십 스토어에서 살 수 있습니다. 가격은 출시 기념 한정가 12,888위안이고 약 $1,800은 예산 필터용 참고 환산입니다. 미국에서는 팔지 않으며, 미국에서는 디즈니 라이선스가 없는 자매 모델 W1을 CES 2026에서 $5,599로 예고했습니다. 높이 약 42 cm(383×328×419 mm)·약 9.5 kg으로 영화 속 월-E를 1:1로 복제했고, 본체는 스프레이로 낡은 느낌을 낸 뒤 가장자리와 패널 마모를 손으로 그려 넣었으며 트랙은 한 마디씩 조립했습니다. 눈썹·눈·머리·목·팔·트랙에 13개 자유도가 있어 고개를 갸웃거리거나 눈을 굴리고 목을 늘리고 팔을 드는 동작을 합니다. 2D 라이다, 광각 카메라, iToF(장애물 회피·낙하 감지), 초음파 센서로 스스로 맵을 만들고 장애물과 단차를 피하며 자동 충전 도크로 돌아갑니다. 안전을 위해 팔에 클러치 구조, 목 아래 접촉 비상정지, 트랙 안쪽 밀폐, 생명체 인식 기능을 넣었습니다. 디즈니가 승인한 원본 음성 팩과 100종이 넘는 원본 전자음 효과를 담았고, '집 탐색 → 스스로 생각 → 성격 형성 → 집 밖으로'의 4단계 성장을 내세웁니다. 마지막 단계(실외 자율 추종·사회적 상호작용)는 아직 미래 계획입니다. 짝이 되는 앱은 '瓦力手记'라는 자동 앨범을 만들고, 제조사는 개발자 생태계에 동작·음성 패키지를 공개할 계획이라고 밝혔습니다.",
+          "en": "An officially Disney-licensed companion robot from Zeroth (元点机器人), a brand under Joyin in China, unveiled and released on Dec 22, 2026 at its \"WALL·E Adoption Plan\" launch event. Zeroth holds the exclusive domestic Disney IP license in China, and the robot is sold only in China through the Zeroth WeChat mini program and the JD.com Zeroth flagship store. The price is an introductory limited price of ¥12,888 (CNY); about $1,800 is a rough conversion used only for the budget filter. It is not sold in the US; there Zeroth offers the non-Disney sister model W1, announced at $5,599 at CES 2026. At about 42 cm tall (383 × 328 × 419 mm) and about 9.5 kg, it recreates WALL·E from the film 1:1: the body is spray-painted for a weathered look and then hand-finished with wear on the edges and panels, and the treads are assembled link by link. Its 13 degrees of freedom across eyebrows, eyes, head, neck, arms and treads let it tilt its head, roll its eyes, extend its neck and raise its arms. A 2D LiDAR, wide-angle camera, iToF sensors (obstacle avoidance and drop detection) and an ultrasonic sensor give it autonomous mapping, obstacle and drop avoidance and automatic return to its charging dock. Safety features include a clutch mechanism in the arms, a touch emergency stop at the base of the neck, enclosed treads and living-being recognition. It carries a Disney-approved original voice pack and more than 100 original electronic sound effects, and Zeroth describes four growth stages: exploring the home, forming its own ideas, developing a personality and heading outdoors — the last stage (outdoor autonomous following and social interaction) is still a future plan. Its companion app builds an automatic album called \"WALL·E Notes\" (瓦力手记), and Zeroth says it plans to open motion and voice packs through a developer community."
+        },
+        "source": {
+          "ko": "元点机器人 공식 발표(2026-12-22) · 极客公园·爱范儿·雷科技·盖世汽车 (2026-12-25 확인)",
+          "en": "Zeroth official launch (Dec 22, 2026) · Geekpark, ifanr, Leikeji, Gasgoo (checked Dec 25, 2026)"
+        }
+      },
+      "url": "https://www.zeroth0.com/zh-hans",
+      "urlLabel": "zeroth0.com"
     }
   ]
 }

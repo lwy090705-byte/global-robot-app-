@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf offiziellen Seiten und in Pressemitteilungen geprüft; am 7. Dezember 2026 kamen vier Roboter hinzu (XPENG IRON, AirZero, Cinnamon 2, Honghu), am 10. Dezember zwei (Honghu-2, FIGUROBOT NIA), am 14. Dezember drei (FF Nova, FF Nova Mini, ALLEX-02) und am 17. Dezember zwei (UNI-DOGGIE, AIDOL 2.0 OEM) und am 19. Dezember einer (Wyndme O1 PRO); der Preis des Roborock Saros Z70 wurde auf 1.299,99 $ korrigiert. Yen-, Rubel-, Euro- und Yuan-Beträge sind grobe Umrechnungen nur für den Budgetfilter.",
+  "checkedNote": "Preise und Daten wurden am 4. Dezember 2026 direkt auf offiziellen Seiten und in Pressemitteilungen geprüft; am 7. Dezember 2026 kamen vier Roboter hinzu (XPENG IRON, AirZero, Cinnamon 2, Honghu), am 10. Dezember zwei (Honghu-2, FIGUROBOT NIA), am 14. Dezember drei (FF Nova, FF Nova Mini, ALLEX-02) und am 17. Dezember zwei (UNI-DOGGIE, AIDOL 2.0 OEM) und am 19. Dezember einer (Wyndme O1 PRO); am 25. Dezember 2026 kam einer hinzu (Zeroth WALL·E) und der Preis des Roborock Saros Z70 wurde auf den Weihnachtsangebotspreis von 1.099,99 $ aktualisiert. Yen-, Rubel-, Euro- und Yuan-Beträge sind grobe Umrechnungen nur für den Budgetfilter.",
   "robots": {
     "atlas": {
       "tag": "Industrieller elektrischer Humanoide",
@@ -103,16 +103,16 @@
         "22.000 Pa Saugkraft",
         "Waschstation mit 80 °C heißem Wasser"
       ],
-      "badge": "Offizieller Preis · Rabatt",
-      "amount": "1.299,99 $ (Listenpreis 2.599,99 $)",
-      "note": "Preis im offiziellen US-Store von Roborock (geprüft 17.12.2026). Listenpreis 2.599,99 $; nach dem Ende der Aktion zu 949,99 $, die seit dem 19. November lief, lag der Preis bei 1.099,99 $ und stieg Mitte Dezember auf 1.299,99 $. Der offizielle Store verkauft derzeit einen kleinen Restbestand. Zum Marktstart 2025 lag die US-Empfehlung bei 1.999,99 $.",
+      "badge": "Offizieller Preis · Weihnachtsangebot",
+      "amount": "1.099,99 $ (statt 2.599,99 $)",
+      "note": "Preis im offiziellen US-Store von Roborock (geprüft 25.12.2026). Listenpreis 2.599,99 $; im Hauptzeitraum des Weihnachtsangebots vom 11. bis 27. Dezember kostet er 1.099,99 $. Nach Ende der Aktion kann der Preis wieder auf den Listenpreis steigen. Nach dem Ende der Aktion zu 949,99 $, die seit dem 19. November lief, lag der Preis eine Weile bei 1.299,99 $ und sank dann auf den Angebotspreis. Der offizielle Store verkauft derzeit einen kleinen Restbestand. Zum Marktstart 2025 lag die US-Empfehlung bei 1.999,99 $.",
       "specs": {
         "arm": "5-Achs-OmniGrip · bis 300 g",
         "battery": "6.400 mAh · etwa 2 h 15",
         "dock": "Waschen bei 80 °C · Warmlufttrocknung · automatische Entleerung",
         "nav": "StarSight 2.0 · 3D-LiDAR"
       },
-      "source": "Produktseite us.roborock.com (geprüft 17.12.2026)"
+      "source": "Produktseite und Weihnachtsangebotsseite von us.roborock.com (geprüft 25.12.2026)"
     },
     "x8pro": {
       "tag": "Saugroboter, der sich mit einer Walze selbst wäscht",
@@ -646,6 +646,28 @@
         "cert": "TELEC-zertifiziert · FCC-konform (USA)"
       },
       "source": "PR-TIMES-Pressemitteilung (17. Dez. 2026) · Makuake-Projektseite · Herstellerhandbuch (geprüft am 19. Dez. 2026)"
+    },
+    "zeroth-walle": {
+      "tag": "WALL·E als lizenzierter Disney-Begleitroboter",
+      "hl": [
+        "383 × 328 × 419 mm · ca. 9,5 kg · 1:1-Nachbau mit 42 cm",
+        "13 Freiheitsgrade (Brauen, Augen, Kopf, Hals, Arme, Ketten) · Kettenantrieb",
+        "2D-LiDAR, Weitwinkelkamera, iToF, Ultraschall · autonomes Kartieren und Laden"
+      ],
+      "badge": "Offizieller Preis · Nur China",
+      "amount": "12.888 CNY (Einführung, 1.800 $)",
+      "note": "Offiziell von Disney lizenzierter Begleitroboter von Zeroth (元点机器人), einer Marke von Joyin in China, vorgestellt und veröffentlicht am 22. Dezember 2026 auf dem Launch-Event „WALL·E-Adoptionsplan“. Zeroth besitzt die exklusive Disney-Lizenz für China, und der Roboter wird ausschließlich dort verkauft – über das WeChat-Miniprogramm von Zeroth und den Zeroth-Flagship-Store auf JD.com. Der Preis ist der limitierte Einführungspreis von 12.888 CNY; rund 1.800 $ sind nur eine grobe Umrechnung für den Budgetfilter. In den USA wird er nicht verkauft; dort bietet Zeroth die Schwester ohne Disney-Lizenz, W1, an, die auf der CES 2026 mit 5.599 $ angekündigt wurde. Mit etwa 42 cm Höhe (383 × 328 × 419 mm) und etwa 9,5 kg bildet er den WALL·E aus dem Film 1:1 nach: Der Körper wird gespritzt und künstlich gealtert, Kanten und Paneele werden von Hand nachgetragen, die Ketten werden Glied für Glied montiert. Seine 13 Freiheitsgrade in Augenbrauen, Augen, Kopf, Hals, Armen und Ketten lassen ihn den Kopf schief legen, die Augen rollen, den Hals strecken und die Arme heben. 2D-LiDAR, Weitwinkelkamera, iToF-Sensoren (Hindernis- und Stufenerkennung) und ein Ultraschallsensor ermöglichen autonomes Kartieren, Ausweichen vor Hindernissen und Stufen sowie die automatische Rückkehr zur Ladestation. Zur Sicherheit gehören eine Kupplungsmechanik in den Armen, ein Berührungs-Notstopp am Halsansatz, geschlossene Ketten und Lebewesen-Erkennung. An Bord sind ein von Disney freigegebenes Original-Sprachpaket und über 100 originale elektronische Klangeffekte; Zeroth beschreibt vier Wachstumsstufen: das Zuhause erkunden, eigene Ideen entwickeln, eine Persönlichkeit ausbilden und nach draußen gehen – die letzte Stufe (autonomes Folgen im Freien und soziale Interaktion) ist noch ein Zukunftsplan. Die App erstellt ein automatisches Album namens „WALL·E Notes“ (瓦力手记), und das Unternehmen will Bewegungs- und Sprachpakete über eine Entwickler-Community öffnen.",
+      "specs": {
+        "weight": "ca. 9,5 kg",
+        "sensor": "2D-LiDAR · Weitwinkelkamera · iToF · Ultraschallsensor",
+        "move": "Gegliederter Kettenantrieb",
+        "nav": "Autonomes SLAM-Kartieren · Stufenerkennung · automatische Ladestation",
+        "display": "LED-Segmentanzeige an der Brust",
+        "ai": "Disney-Sprachpaket · über 100 Originaltöne · 4 Wachstumsstufen",
+        "safety": "Kupplungsmechanik · Notstopp bei Berührung · Lebewesen-Erkennung",
+        "release": "Am 22.12.2026 in China gestartet · nur China"
+      },
+      "source": "Zeroth-Produktvorstellung (22.12.2026) · Geekpark, ifanr, Leikeji, Gasgoo (geprüft 25.12.2026)"
     }
   }
 }

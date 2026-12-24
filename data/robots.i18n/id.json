@@ -1,5 +1,5 @@
 {
-  "checkedNote": "Harga dan spesifikasi diperiksa langsung di halaman resmi dan siaran pers pada 4 Desember 2026; empat robot ditambahkan pada 7 Desember 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu), dua pada 10 Desember (Honghu-2, FIGUROBOT NIA), tiga pada 14 Desember (FF Nova, FF Nova Mini, ALLEX-02), dua pada 17 Desember (UNI-DOGGIE, AIDOL 2.0 OEM) dan satu pada 19 Desember (Wyndme O1 PRO), serta harga Roborock Saros Z70 dikoreksi menjadi $1.299,99. Nilai yen, rubel, euro, dan yuan hanya konversi perkiraan untuk filter anggaran.",
+  "checkedNote": "Harga dan spesifikasi diperiksa langsung di halaman resmi dan siaran pers pada 4 Desember 2026; empat robot ditambahkan pada 7 Desember 2026 (XPENG IRON, AirZero, Cinnamon 2, Honghu), dua pada 10 Desember (Honghu-2, FIGUROBOT NIA), tiga pada 14 Desember (FF Nova, FF Nova Mini, ALLEX-02), dua pada 17 Desember (UNI-DOGGIE, AIDOL 2.0 OEM) dan satu pada 19 Desember (Wyndme O1 PRO); pada 25 Desember 2026 ditambahkan satu lagi (Zeroth WALL·E) dan harga Roborock Saros Z70 diperbarui ke harga promo Natal $1.099,99. Nilai yen, rubel, euro, dan yuan hanya konversi perkiraan untuk filter anggaran.",
   "robots": {
     "atlas": {
       "tag": "Humanoid listrik industri",
@@ -103,16 +103,16 @@
         "Daya hisap 22.000 Pa",
         "Dok cuci air panas 80 °C"
       ],
-      "badge": "Harga resmi · Diskon",
-      "amount": "$1.299,99 (harga daftar $2.599,99)",
-      "note": "Harga di toko resmi Roborock AS (diperiksa 17/12/2026). Harga daftar $2.599,99; setelah promo $949,99 yang berjalan sejak 19 November berakhir, harganya $1.099,99 lalu naik menjadi $1.299,99 pada pertengahan Desember. Toko resmi kini menjual stok terbatas. Saat diluncurkan pada 2025, harga yang disarankan di AS adalah $1.999,99.",
+      "badge": "Harga resmi · Promo Natal",
+      "amount": "$1.099,99 (Natal · daftar $2.599,99)",
+      "note": "Harga di toko resmi Roborock AS (diperiksa 25/12/2026). Harga daftar $2.599,99 dan pada acara utama promo Natal 11–27 Desember dijual seharga $1.099,99; setelah promo berakhir harga bisa kembali ke harga daftar. Setelah promo $949,99 yang berjalan sejak 19 November berakhir, harganya bertahan di $1.299,99 untuk sementara lalu turun ke harga promo. Toko resmi kini menjual stok terbatas. Saat diluncurkan pada 2025, harga yang disarankan di AS adalah $1.999,99.",
       "specs": {
         "arm": "OmniGrip 5 sumbu · hingga 300 g",
-        "battery": "6.400 mAh · sekitar 2 jam 15 menit",
+        "battery": "6.400 mAh · 2 jam 15 menit",
         "dock": "Cuci air 80 °C · kering udara panas · buang debu otomatis",
         "nav": "StarSight 2.0 · LiDAR 3D"
       },
-      "source": "Halaman produk us.roborock.com (diperiksa 17/12/2026)"
+      "source": "Halaman produk dan halaman promo Natal us.roborock.com (diperiksa 25/12/2026)"
     },
     "x8pro": {
       "tag": "Robot penyedot debu yang mencuci diri dengan roller",
@@ -643,6 +643,28 @@
         "cert": "Tersertifikasi TELEC · sesuai aturan FCC AS"
       },
       "source": "Siaran pers PR TIMES (17 Des 2026) · halaman proyek Makuake · buku petunjuk pabrikan (dicek 19 Des 2026)"
+    },
+    "zeroth-walle": {
+      "tag": "Robot pendamping WALL·E berlisensi resmi Disney",
+      "hl": [
+        "383 × 328 × 419 mm · sekitar 9,5 kg · replika 1:1 setinggi 42 cm",
+        "13 derajat kebebasan (alis, mata, kepala, leher, lengan, roda rantai) · penggerak rantai",
+        "LiDAR 2D, kamera sudut lebar, iToF, ultrasonik · pemetaan mandiri dan pengisian otomatis"
+      ],
+      "badge": "Harga resmi · Hanya Tiongkok",
+      "amount": "CN¥12.888 (harga rilis · ≈ US$1.800)",
+      "note": "Robot pendamping berlisensi resmi Disney dari Zeroth (元点机器人), merek di bawah Joyin (Tiongkok), yang diperkenalkan dan dijual pada 22 Desember 2026 di acara «Rencana Adopsi WALL·E». Zeroth memegang lisensi eksklusif Disney untuk Tiongkok, jadi robot ini hanya dijual di sana, melalui miniprogram WeChat Zeroth dan toko flagship Zeroth di JD.com. Harganya adalah harga rilis terbatas 12.888 CNY; sekitar US$ 1.800 hanya konversi perkiraan untuk filter anggaran. Tidak dijual di AS; di sana Zeroth menawarkan saudaranya tanpa lisensi Disney, W1, yang diumumkan seharga US$ 5.599 di CES 2026. Tinggi sekitar 42 cm (383 × 328 × 419 mm) dan berat sekitar 9,5 kg, robot ini mereplikasi WALL·E di film 1:1: bodinya disemprot cat agar tampak tua lalu detail aus di tepi dan panel dilukis tangan, sedangkan roda rantainya dirakit bagian demi bagian. 13 derajat kebebasan di alis, mata, kepala, leher, lengan, dan roda rantai membuatnya bisa memiringkan kepala, memutar mata, memanjangkan leher, dan mengangkat lengan. LiDAR 2D, kamera sudut lebar, sensor iToF (menghindari halangan dan mendeteksi beda ketinggian), serta sensor ultrasonik memberinya pemetaan mandiri, penghindaran halangan dan tepi, serta kembali otomatis ke dok pengisian. Fitur keselamatannya mencakup struktur kopling di lengan, stop darurat sentuh di pangkal leher, roda rantai tertutup, dan deteksi makhluk hidup. Ia membawa paket suara asli yang disetujui Disney dan lebih dari 100 efek suara elektronik asli, serta Zeroth menyebut pertumbuhan 4 tahap: menjelajah rumah, punya ide sendiri, membentuk kepribadian, dan keluar rumah — tahap terakhir (mengikuti mandiri di luar ruangan dan interaksi sosial) masih rencana masa depan. Aplikasi pendampingnya membuat album otomatis «WALL·E Notes» (瓦力手记), dan perusahaan mengatakan berencana membuka paket gerakan dan suara lewat komunitas pengembang.",
+      "specs": {
+        "weight": "≈ 9,5 kg",
+        "sensor": "LiDAR 2D · kamera sudut lebar · iToF · sensor ultrasonik",
+        "move": "Penggerak roda rantai tersegmentasi",
+        "nav": "Pemetaan SLAM mandiri · deteksi beda ketinggian · dok pengisian otomatis",
+        "display": "Layar LED segmen di dada",
+        "ai": "Paket suara Disney · 100+ efek suara asli · tumbuh dalam 4 tahap",
+        "safety": "Struktur kopling · stop darurat saat disentuh · deteksi makhluk hidup",
+        "release": "Rilis 22-12-2026 di Tiongkok · hanya Tiongkok"
+      },
+      "source": "Peluncuran resmi Zeroth (22-12-2026) · Geekpark, ifanr, Leikeji, Gasgoo (diperiksa 25/12/2026)"
     }
   }
 }
